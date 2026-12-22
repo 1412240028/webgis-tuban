@@ -1,0 +1,42 @@
+{
+  "sektor": "industri",
+  "status_data": "parsial",
+  "catatan": [
+    "Rincian jumlah IKM per 20 kecamatan yang terbaru belum tersedia. Jangan dibaca sebagai peringkat seluruh kecamatan.",
+    "Data per kecamatan di bawah berasal dari peta persebaran IKM tahun 2017 yang dimuat dalam Kajian Pengembangan Kompetensi Industri Kabupaten Tuban (Agustus 2024). Hanya kecamatan dengan jumlah terbanyak pada tiap kategori yang tercatat.",
+    "Total kabupaten 2023 dan 2024 berasal dari RPJMD dan tidak dirinci per kecamatan.",
+    "Untuk membuat peta per kecamatan, tambahkan baris baru pada 'data' dengan kecamatan, tahun, dan jumlah unitnya setelah tabel terbaru dari dinas diperoleh."
+  ],
+  "ringkasan_kabupaten": [
+    {
+      "tahun": 2023,
+      "jumlah_ikm": 7820,
+      "sumber": "RPJMD Kabupaten Tuban 2025-2029 (Dinas Tenaga Kerja dan Perindustrian Kabupaten Tuban, 2025)"
+    },
+    {
+      "tahun": 2024,
+      "jumlah_ikm": 7567,
+      "sumber": "RPJMD Kabupaten Tuban 2025-2029 (Dinas Tenaga Kerja dan Perindustrian Kabupaten Tuban, 2025)"
+    }
+  ],
+  "sumber_per_kecamatan": {
+    "dokumen": "Laporan Kajian Pengembangan Kompetensi Industri Kabupaten Tuban",
+    "disusun": "Agustus 2024",
+    "tahun_data_peta": 2017,
+    "instansi_data": "Dinas Tenaga Kerja dan Perindustrian"
+  },
+  "data": [
+    {
+      "kecamatan": "Kerek",
+      "tahun": 2017,
+      "sorotan": "industri_kecil_terbanyak",
+      "industri_kecil_unit": 1034
+    },
+    {
+      "kecamatan": "Plumpang",
+      "tahun": 2017,
+      "sorotan": "industri_menengah_terbanyak",
+      "industri_menengah_unit": 17
+    }
+  ]
+}

@@ -1,0 +1,684 @@
+[
+ {
+  "no": 1,
+  "nama": "Agro Wisata Jeruk",
+  "kecamatan": "Montong",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 3,
+  "nama": "Makam Syekh Jalaludin Kyai Makam Dowo",
+  "kecamatan": "Tuban",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 4,
+  "nama": "Pasir Putih Remen",
+  "kecamatan": "Jenu",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 5,
+  "nama": "Bukit Wisata Ngandong",
+  "kecamatan": "Grabagan",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 6,
+  "nama": "Air Hangat Sumber Beji",
+  "kecamatan": "Bangilan",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 7,
+  "nama": "Wisata Event, Kolam Renang, Camping Ground, Mata Air",
+  "kecamatan": "Soko",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 9,
+  "nama": "Makam Barat Ketigo",
+  "kecamatan": "Semanding",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 10,
+  "nama": "Pemandian Bektiharjo",
+  "kecamatan": "Semanding",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 13,
+  "nama": "Makam Syekh Abdul Jabar",
+  "kecamatan": "Singgahan",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 14,
+  "nama": "Pantai Klero",
+  "kecamatan": "Palang",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 15,
+  "nama": "Desa Budaya Sukorejo",
+  "kecamatan": "Parengan",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 16,
+  "nama": "Gunung Uceng",
+  "kecamatan": "Kenduruan",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 17,
+  "nama": "Sendang Beron",
+  "kecamatan": "Rengel",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 18,
+  "nama": "Makam Sunan Geseng",
+  "kecamatan": "Semanding",
+  "alasan": "kandidat kurang meyakinkan",
+  "kandidat": [
+   {
+    "ref": "way/982058420",
+    "nama_osm": "Makam Sunan Bonang",
+    "skor": 0.5,
+    "lat": -6.8945877,
+    "lng": 112.0633076,
+    "posisi": "1.0 km di luar batas kecamatan"
+   },
+   {
+    "ref": "way/1093940459",
+    "nama_osm": "Makam Sunan Jogobelo",
+    "skor": 0.5,
+    "lat": -6.8968267,
+    "lng": 112.0802867,
+    "posisi": "483 m dari batas kecamatan (tepi/pesisir)"
+   }
+  ]
+ },
+ {
+  "no": 19,
+  "nama": "Camping Grund, Kolam Renang",
+  "kecamatan": "Soko",
+  "alasan": "kandidat kurang meyakinkan",
+  "kandidat": [
+   {
+    "ref": "node/7723634797",
+    "nama_osm": "Kolam Renang Bintang",
+    "skor": 0.4,
+    "lat": -7.0315426,
+    "lng": 112.0916724,
+    "posisi": "14.2 km di luar batas kecamatan"
+   },
+   {
+    "ref": "way/980995647",
+    "nama_osm": "Kolam Renang Pahlawan",
+    "skor": 0.4,
+    "lat": -6.9097648,
+    "lng": 112.0769152,
+    "posisi": "20.4 km di luar batas kecamatan"
+   },
+   {
+    "ref": "way/1190482589",
+    "nama_osm": "Kolam Renang Sentono",
+    "skor": 0.4,
+    "lat": -6.7808856,
+    "lng": 111.7854497,
+    "posisi": "31.6 km di luar batas kecamatan"
+   }
+  ]
+ },
+ {
+  "no": 20,
+  "nama": "Pantai Gadon",
+  "kecamatan": "Tambakboyo",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 21,
+  "nama": "Tebing Pelangi",
+  "kecamatan": "Montong",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 22,
+  "nama": "Rest Area Ngawun",
+  "kecamatan": "Parengan",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 24,
+  "nama": "Air Terjun Bongok",
+  "kecamatan": "Montong",
+  "alasan": "kandidat kurang meyakinkan",
+  "kandidat": [
+   {
+    "ref": "node/9707428048",
+    "nama_osm": "Air Terjun Banyulangse",
+    "skor": 0.5,
+    "lat": -6.9199452,
+    "lng": 112.0035199,
+    "posisi": "4.8 km di luar batas kecamatan"
+   }
+  ]
+ },
+ {
+  "no": 25,
+  "nama": "Wisata Kedung Sari",
+  "kecamatan": "Merakurak",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 26,
+  "nama": "Makam Raden Arya Dandang Wacono",
+  "kecamatan": "Semanding",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 27,
+  "nama": "Wisata Kali Pelang",
+  "kecamatan": "Merakurak",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 28,
+  "nama": "Wisata Negeri atas Air",
+  "kecamatan": "Soko",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 29,
+  "nama": "Wisata Bukit Surotongko",
+  "kecamatan": "Parengan",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 30,
+  "nama": "Kampung Air",
+  "kecamatan": "Merakurak",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 31,
+  "nama": "Air Hangat Prataan",
+  "kecamatan": "Parengan",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 32,
+  "nama": "Agro Park Klumpit",
+  "kecamatan": "Soko",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 33,
+  "nama": "Pantai Semilir",
+  "kecamatan": "Jenu",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 34,
+  "nama": "Makam Syekh Maulana Ishaq Almaghribi",
+  "kecamatan": "Semanding",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 35,
+  "nama": "Silowo",
+  "kecamatan": "Merakurak",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 36,
+  "nama": "Kampung Londo",
+  "kecamatan": "Senori",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 37,
+  "nama": "Sendang Asmoro",
+  "kecamatan": "Semanding",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 38,
+  "nama": "Wisata Embung",
+  "kecamatan": "Rengel",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 39,
+  "nama": "Plezier Tuban Wonderland",
+  "kecamatan": "Jenu",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 40,
+  "nama": "Air Terjun Nglirip",
+  "kecamatan": "Singgahan",
+  "alasan": "kandidat kurang meyakinkan",
+  "kandidat": [
+   {
+    "ref": "node/9707428048",
+    "nama_osm": "Air Terjun Banyulangse",
+    "skor": 0.5,
+    "lat": -6.9199452,
+    "lng": 112.0035199,
+    "posisi": "21.8 km di luar batas kecamatan"
+   }
+  ]
+ },
+ {
+  "no": 41,
+  "nama": "Alun-Alun Kota Tuban",
+  "kecamatan": "Tuban",
+  "alasan": "kandidat kurang meyakinkan",
+  "kandidat": [
+   {
+    "ref": "relation/21938982",
+    "nama_osm": "Alun-Alun Kabupaten Tuban",
+    "skor": 0.5,
+    "lat": -6.8950916,
+    "lng": 112.0652271,
+    "posisi": "di dalam batas kecamatan"
+   },
+   {
+    "ref": "way/1124817140",
+    "nama_osm": "Benteng VOC Kota Tuban",
+    "skor": 0.4,
+    "lat": -6.7807892,
+    "lng": 111.9190401,
+    "posisi": "14.7 km di luar batas kecamatan"
+   }
+  ]
+ },
+ {
+  "no": 42,
+  "nama": "Wisata Batik Margo Makmur",
+  "kecamatan": "Kerek",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 43,
+  "nama": "Bektiharjo (Wisata Watu Ondo)",
+  "kecamatan": "Semanding",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 44,
+  "nama": "Wisata Agro Kandangan Park",
+  "kecamatan": "Parengan",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 46,
+  "nama": "Pantai Sowan",
+  "kecamatan": "Bancar",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 47,
+  "nama": "Kampung Batik Sumur Gung",
+  "kecamatan": "Tuban",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 48,
+  "nama": "Makam Mbah Singo Negoro",
+  "kecamatan": "Montong",
+  "alasan": "kandidat kurang meyakinkan",
+  "kandidat": [
+   {
+    "ref": "way/1193299912",
+    "nama_osm": "Makam Mbah Wijoyokusumo",
+    "skor": 0.4,
+    "lat": -7.0823685,
+    "lng": 112.1088573,
+    "posisi": "18.4 km di luar batas kecamatan"
+   },
+   {
+    "ref": "way/1363681396",
+    "nama_osm": "Makam Mbah Surojiwo",
+    "skor": 0.4,
+    "lat": -6.8785437,
+    "lng": 112.0297015,
+    "posisi": "9.9 km di luar batas kecamatan"
+   }
+  ]
+ },
+ {
+  "no": 49,
+  "nama": "Jati Wangi",
+  "kecamatan": "Merakurak",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 50,
+  "nama": "Kebun Klengkeng",
+  "kecamatan": "Merakurak",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 52,
+  "nama": "Makam Astana Kajongan",
+  "kecamatan": "Tuban",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 53,
+  "nama": "Makam Tundung Musuh",
+  "kecamatan": "Palang",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 54,
+  "nama": "Pantai Panduri",
+  "kecamatan": "Jenu",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 55,
+  "nama": "Nganget",
+  "kecamatan": "Singgahan",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 56,
+  "nama": "Taman Kota Abhipraya",
+  "kecamatan": "Semanding",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 57,
+  "nama": "Wisata Edukasi Anyaman Bambu",
+  "kecamatan": "Plumpang",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 58,
+  "nama": "Desa Rengel (Wisata Event)",
+  "kecamatan": "Rengel",
+  "alasan": "kandidat kurang meyakinkan",
+  "kandidat": [
+   {
+    "ref": "way/1169830052",
+    "nama_osm": "Indomaret Rengel",
+    "skor": 0.5,
+    "lat": -7.0621702,
+    "lng": 112.0038632,
+    "posisi": "di dalam batas kecamatan"
+   },
+   {
+    "ref": "way/1173622900",
+    "nama_osm": "GPdI Rengel",
+    "skor": 0.5,
+    "lat": -7.0648349,
+    "lng": 112.0039502,
+    "posisi": "di dalam batas kecamatan"
+   },
+   {
+    "ref": "way/1174194478",
+    "nama_osm": "Pasar Desa Rengel",
+    "skor": 0.5,
+    "lat": -7.0619207,
+    "lng": 112.0032455,
+    "posisi": "di dalam batas kecamatan"
+   }
+  ]
+ },
+ {
+  "no": 59,
+  "nama": "Makam Pangeran Atasangin",
+  "kecamatan": "Semanding",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 60,
+  "nama": "Goa Ngerong",
+  "kecamatan": "Rengel",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 61,
+  "nama": "Wisata Kota Lama",
+  "kecamatan": "Semanding",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 62,
+  "nama": "Agro Wisata Belimbing Madu",
+  "kecamatan": "Palang",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 63,
+  "nama": "Sumber Green Agrowisata",
+  "kecamatan": "Jatirogo",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 64,
+  "nama": "Pantai Dermaga",
+  "kecamatan": "Jenu",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 65,
+  "nama": "Sumberarum Park",
+  "kecamatan": "Kerek",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 67,
+  "nama": "Petilasan Tapakan Mbok Ngandong Asri",
+  "kecamatan": "Grabagan",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 68,
+  "nama": "Makam Andong Wilis",
+  "kecamatan": "Palang",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 70,
+  "nama": "Makam Sunan Bejagung Lor",
+  "kecamatan": "Semanding",
+  "alasan": "kandidat kurang meyakinkan",
+  "kandidat": [
+   {
+    "ref": "way/982058420",
+    "nama_osm": "Makam Sunan Bonang",
+    "skor": 0.4,
+    "lat": -6.8945877,
+    "lng": 112.0633076,
+    "posisi": "1.0 km di luar batas kecamatan"
+   },
+   {
+    "ref": "way/1093940459",
+    "nama_osm": "Makam Sunan Jogobelo",
+    "skor": 0.4,
+    "lat": -6.8968267,
+    "lng": 112.0802867,
+    "posisi": "483 m dari batas kecamatan (tepi/pesisir)"
+   }
+  ]
+ },
+ {
+  "no": 72,
+  "nama": "Pantai Sumur Pawon",
+  "kecamatan": "Jenu",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 73,
+  "nama": "Makam Asmoro Qondi",
+  "kecamatan": "Palang",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 74,
+  "nama": "Kedung Semurup",
+  "kecamatan": "Merakurak",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 75,
+  "nama": "Makam Sayid Abdullah",
+  "kecamatan": "Kerek",
+  "alasan": "kandidat kurang meyakinkan",
+  "kandidat": [
+   {
+    "ref": "way/1191660135",
+    "nama_osm": "Makam Mbah Abdullah Sajad",
+    "skor": 0.4,
+    "lat": -6.7802638,
+    "lng": 111.7846716,
+    "posisi": "8.0 km di luar batas kecamatan"
+   }
+  ]
+ },
+ {
+  "no": 76,
+  "nama": "Suruan Eco Park",
+  "kecamatan": "Merakurak",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 77,
+  "nama": "Sumber Air dan Kolam",
+  "kecamatan": "Soko",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 78,
+  "nama": "Makam Sunan Bejagung Kidul",
+  "kecamatan": "Semanding",
+  "alasan": "kandidat kurang meyakinkan",
+  "kandidat": [
+   {
+    "ref": "way/982058420",
+    "nama_osm": "Makam Sunan Bonang",
+    "skor": 0.4,
+    "lat": -6.8945877,
+    "lng": 112.0633076,
+    "posisi": "1.0 km di luar batas kecamatan"
+   },
+   {
+    "ref": "way/1093940459",
+    "nama_osm": "Makam Sunan Jogobelo",
+    "skor": 0.4,
+    "lat": -6.8968267,
+    "lng": 112.0802867,
+    "posisi": "483 m dari batas kecamatan (tepi/pesisir)"
+   }
+  ]
+ },
+ {
+  "no": 80,
+  "nama": "Air Terjun Gajahan",
+  "kecamatan": "Tambakboyo",
+  "alasan": "kandidat kurang meyakinkan",
+  "kandidat": [
+   {
+    "ref": "node/9707428048",
+    "nama_osm": "Air Terjun Banyulangse",
+    "skor": 0.5,
+    "lat": -6.9199452,
+    "lng": 112.0035199,
+    "posisi": "16.3 km di luar batas kecamatan"
+   }
+  ]
+ },
+ {
+  "no": 81,
+  "nama": "Sendang Wangi",
+  "kecamatan": "Merakurak",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 82,
+  "nama": "Makam Tumenggung Aryo Tejo",
+  "kecamatan": "Parengan",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 83,
+  "nama": "Makam Brawijaya Pamungkas",
+  "kecamatan": "Semanding",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ },
+ {
+  "no": 84,
+  "nama": "Pantai Kelapa",
+  "kecamatan": "Palang",
+  "alasan": "tidak ada kandidat",
+  "kandidat": []
+ }
+]

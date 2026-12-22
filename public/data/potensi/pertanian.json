@@ -1,0 +1,112 @@
+
+{
+  "sektor": "pertanian",
+  "komoditas": "padi",
+  "tahun": 2024,
+  "satuan_luas": "hektare",
+  "satuan_produksi": "ton",
+  "indikator": "produksi_padi_ton",
+  "sumber": "BPS Kabupaten Tuban, bersumber dari Dinas Pertanian dan Ketahanan Pangan Kabupaten Tuban",
+  "data": [
+    {
+      "kecamatan": "Kenduruan",
+      "luas_panen_ha": 2555,
+      "produksi_padi_ton": 13173
+    },
+    {
+      "kecamatan": "Bangilan",
+      "luas_panen_ha": 4497,
+      "produksi_padi_ton": 26393
+    },
+    {
+      "kecamatan": "Senori",
+      "luas_panen_ha": 5363,
+      "produksi_padi_ton": 31650
+    },
+    {
+      "kecamatan": "Singgahan",
+      "luas_panen_ha": 6816,
+      "produksi_padi_ton": 41496
+    },
+    {
+      "kecamatan": "Montong",
+      "luas_panen_ha": 3322,
+      "produksi_padi_ton": 20329
+    },
+    {
+      "kecamatan": "Parengan",
+      "luas_panen_ha": 3958,
+      "produksi_padi_ton": 23988
+    },
+    {
+      "kecamatan": "Soko",
+      "luas_panen_ha": 14459,
+      "produksi_padi_ton": 94307
+    },
+    {
+      "kecamatan": "Rengel",
+      "luas_panen_ha": 7017,
+      "produksi_padi_ton": 44825
+    },
+    {
+      "kecamatan": "Grabagan",
+      "luas_panen_ha": 1009,
+      "produksi_padi_ton": 5306
+    },
+    {
+      "kecamatan": "Plumpang",
+      "luas_panen_ha": 10480,
+      "produksi_padi_ton": 69634
+    },
+    {
+      "kecamatan": "Widang",
+      "luas_panen_ha": 16844,
+      "produksi_padi_ton": 111710
+    },
+    {
+      "kecamatan": "Palang",
+      "luas_panen_ha": 3991,
+      "produksi_padi_ton": 26081
+    },
+    {
+      "kecamatan": "Semanding",
+      "luas_panen_ha": 1737,
+      "produksi_padi_ton": 10085
+    },
+    {
+      "kecamatan": "Tuban",
+      "luas_panen_ha": 1268,
+      "produksi_padi_ton": 7411
+    },
+    {
+      "kecamatan": "Jenu",
+      "luas_panen_ha": 4509,
+      "produksi_padi_ton": 26352
+    },
+    {
+      "kecamatan": "Merakurak",
+      "luas_panen_ha": 6586,
+      "produksi_padi_ton": 40329
+    },
+    {
+      "kecamatan": "Kerek",
+      "luas_panen_ha": 3781,
+      "produksi_padi_ton": 23263
+    },
+    {
+      "kecamatan": "Tambakboyo",
+      "luas_panen_ha": 2532,
+      "produksi_padi_ton": 13083
+    },
+    {
+      "kecamatan": "Jatirogo",
+      "luas_panen_ha": 3584,
+      "produksi_padi_ton": 20870
+    },
+    {
+      "kecamatan": "Bancar",
+      "luas_panen_ha": 5217,
+      "produksi_padi_ton": 30951
+    }
+  ]
+}

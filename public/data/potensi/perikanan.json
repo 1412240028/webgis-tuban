@@ -1,0 +1,101 @@
+
+{
+  "sektor": "perikanan",
+  "subsektor": "perikanan_budidaya",
+  "tahun": 2021,
+  "indikator": "produksi_perikanan_budidaya_ton",
+  "satuan": "ton",
+  "wilayah": "Kabupaten Tuban",
+  "jumlah_kecamatan": 20,
+  "sumber": {
+    "instansi": "BPS",
+    "tahun_publikasi": 2022,
+    "dokumen": "Laporan Kajian Model Pengelolaan BUMDes dalam Membangun Perekonomian Desa di Kabupaten Tuban",
+    "tabel": "Tabel 4.8. Potensi Perikanan di Kabupaten Tuban berdasarkan Kecamatan, 2021",
+    "halaman": 69,
+    "url": "https://siseva.tubankab.go.id/penelitian/laporan-kajian-model-pengelolaan-bumdes-dalam-membangun-perekonomian-desa-di-kabupaten-tuban-1699413524.pdf"
+  },
+  "catatan": "Data produksi perikanan budidaya tahun 2021 berdasarkan kecamatan. Sumber pada dokumen: BPS, 2022.",
+  "data": [
+    {
+      "kecamatan": "Kenduruan",
+      "produksi_perikanan_budidaya_ton": 113.90
+    },
+    {
+      "kecamatan": "Bangilan",
+      "produksi_perikanan_budidaya_ton": 439.27
+    },
+    {
+      "kecamatan": "Senori",
+      "produksi_perikanan_budidaya_ton": 341.34
+    },
+    {
+      "kecamatan": "Singgahan",
+      "produksi_perikanan_budidaya_ton": 684.70
+    },
+    {
+      "kecamatan": "Montong",
+      "produksi_perikanan_budidaya_ton": 475.55
+    },
+    {
+      "kecamatan": "Parengan",
+      "produksi_perikanan_budidaya_ton": 300.80
+    },
+    {
+      "kecamatan": "Soko",
+      "produksi_perikanan_budidaya_ton": 1460.70
+    },
+    {
+      "kecamatan": "Rengel",
+      "produksi_perikanan_budidaya_ton": 3213.92
+    },
+    {
+      "kecamatan": "Grabagan",
+      "produksi_perikanan_budidaya_ton": 76.94
+    },
+    {
+      "kecamatan": "Plumpang",
+      "produksi_perikanan_budidaya_ton": 6985.02
+    },
+    {
+      "kecamatan": "Widang",
+      "produksi_perikanan_budidaya_ton": 9226.80
+    },
+    {
+      "kecamatan": "Palang",
+      "produksi_perikanan_budidaya_ton": 5213.02
+    },
+    {
+      "kecamatan": "Semanding",
+      "produksi_perikanan_budidaya_ton": 730.00
+    },
+    {
+      "kecamatan": "Tuban",
+      "produksi_perikanan_budidaya_ton": 565.00
+    },
+    {
+      "kecamatan": "Jenu",
+      "produksi_perikanan_budidaya_ton": 7395.08
+    },
+    {
+      "kecamatan": "Merakurak",
+      "produksi_perikanan_budidaya_ton": 2243.00
+    },
+    {
+      "kecamatan": "Kerek",
+      "produksi_perikanan_budidaya_ton": 458.00
+    },
+    {
+      "kecamatan": "Tambakboyo",
+      "produksi_perikanan_budidaya_ton": 1599.52
+    },
+    {
+      "kecamatan": "Jatirogo",
+      "produksi_perikanan_budidaya_ton": 58.50
+    },
+    {
+      "kecamatan": "Bancar",
+      "produksi_perikanan_budidaya_ton": 2586.74
+    }
+  ]
+}

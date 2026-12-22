@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#102a2e" />
+  <meta
+    name="description"
+    content="Sistem Informasi Geografis Potensi Wilayah Kabupaten Tuban — Pertanian, Perikanan, Industri, dan Pariwisata."
+  />
+
+  <title>WebGIS Kabupaten Tuban — Peta Potensi Wilayah</title>
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <button
+          id="sidebar-toggle"
+          class="icon-btn topbar-menu-btn"
+          type="button"
+          aria-label="Tampilkan atau sembunyikan panel kontrol"
+          aria-expanded="true"
+          title="Panel Layer &amp; Informasi"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <line x1="9" y1="4" x2="9" y2="20" />
+          </svg>
+        </button>
+
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+            <line x1="8" y1="2" x2="8" y2="18" />
+            <line x1="16" y1="6" x2="16" y2="22" />
+          </svg>
+        </div>
+
+        <div class="brand-text">
+          <h1>WebGIS Kabupaten Tuban</h1>
+          <span class="brand-sub">Peta Potensi Wilayah &middot; Jawa Timur</span>
+        </div>
+      </div>
+
+      <!-- INTEGRATED SEARCH -->
+      <div class="topbar-search" role="search">
+        <div class="search-field">
+          <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.2" y2="16.2" />
+          </svg>
+          <input
+            type="text"
+            id="kecamatan-search"
+            placeholder="Cari kecamatan atau destinasi wisata..."
+            aria-label="Cari kecamatan atau destinasi wisata"
+            aria-autocomplete="list"
+            aria-controls="search-results"
+            autocomplete="off"
+          />
+          <button
+            id="search-clear"
+            class="search-clear-btn"
+            type="button"
+            aria-label="Hapus pencarian"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+          <div id="search-results" class="search-dropdown" role="listbox" hidden></div>
+        </div>
+      </div>
+
+      <!-- RIGHT ACTIONS -->
+      <div class="topbar-actions">
+        <button id="show-all-button" class="topbar-btn" type="button" title="Tampilkan seluruh wilayah Kabupaten Tuban">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+          </svg>
+          <span>Semua Wilayah</span>
+        </button>
+
+        <button id="reset-map" class="topbar-btn topbar-btn-subtle" type="button" title="Reset pilihan dan layer tematik">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- WORKSPACE -->
+    <div class="workspace">
+
+      <!-- DOCKED SIDEBAR -->
+      <aside id="sidebar" class="sidebar" aria-label="Panel kontrol dan informasi wilayah">
+
+        <!-- SUMMARY STRIP -->
+        <div class="summary-strip">
+          <div class="summary-item">
+            <span class="summary-value" id="stat-districts">—</span>
+            <span class="summary-label">Kecamatan</span>
+          </div>
+          <div class="summary-sep"></div>
+          <div class="summary-item">
+            <span class="summary-value" id="stat-destinations">—</span>
+            <span class="summary-label">Destinasi</span>
+          </div>
+          <div class="summary-sep"></div>
+          <div class="summary-item">
+            <span class="summary-value" id="stat-active-layer">Admin</span>
+            <span class="summary-label">Layer Aktif</span>
+          </div>
+        </div>
+
+        <!-- PANEL TABS -->
+        <div class="panel-tabs" role="tablist" aria-label="Navigasi panel">
+          <button
+            id="tab-layers"
+            class="panel-tab is-active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="pane-layers"
+          >
+            Layer
+          </button>
+          <button
+            id="tab-info"
+            class="panel-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="pane-info"
+          >
+            Informasi
+            <span id="info-dot" class="tab-dot" hidden></span>
+          </button>
+        </div>
+
+        <!-- TAB: LAYER -->
+        <div id="pane-layers" class="panel-body" role="tabpanel" aria-labelledby="tab-layers">
+          <div class="panel-group">
+            <div class="group-header">
+              <h2>Layer Tematik</h2>
+              <span class="group-hint">Pilih satu</span>
+            </div>
+
+            <div class="layer-list">
+              <label class="layer-item">
+                <input type="checkbox" id="agriculture-layer" />
+                <span class="layer-swatch layer-swatch-agri" aria-hidden="true"></span>
+                <span class="layer-meta">
+                  <span class="layer-name">Pertanian</span>
+                  <span class="layer-desc">Produksi padi (ton)</span>
+                </span>
+                <span class="layer-year">2024</span>
+              </label>
+
+              <label class="layer-item">
+                <input type="checkbox" id="fishery-layer" />
+                <span class="layer-swatch layer-swatch-fish" aria-hidden="true"></span>
+                <span class="layer-meta">
+                  <span class="layer-name">Perikanan</span>
+                  <span class="layer-desc">Perikanan budidaya (ton)</span>
+                </span>
+                <span class="layer-year">2021</span>
+              </label>
+
+              <label class="layer-item">
+                <input type="checkbox" id="industry-layer" />
+                <span class="layer-swatch layer-swatch-ind" aria-hidden="true"></span>
+                <span class="layer-meta">
+                  <span class="layer-name">Industri (IKM)</span>
+                  <span class="layer-desc">Data kecamatan parsial</span>
+                </span>
+                <span class="layer-year">2017–24</span>
+              </label>
+
+              <label class="layer-item">
+                <input type="checkbox" id="tourism-layer" />
+                <span class="layer-swatch layer-swatch-tour" aria-hidden="true"></span>
+                <span class="layer-meta">
+                  <span class="layer-name">Pariwisata</span>
+                  <span class="layer-desc">Sebaran &amp; titik destinasi</span>
+                </span>
+                <span class="layer-year">2025</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="panel-group">
+            <div class="group-header">
+              <h2>Overlay Peta</h2>
+            </div>
+
+            <div class="overlay-toggles">
+              <label class="switch-row">
+                <span class="switch-label">Label nama kecamatan</span>
+                <input type="checkbox" id="toggle-labels" class="switch-input" />
+                <span class="switch-track" aria-hidden="true"></span>
+              </label>
+
+              <label class="switch-row" id="tourism-points-row" hidden>
+                <span class="switch-label">Titik destinasi wisata</span>
+                <input type="checkbox" id="toggle-tourism-points" class="switch-input" checked />
+                <span class="switch-track" aria-hidden="true"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="panel-group">
+            <div class="group-header">
+              <h2>Peta Dasar</h2>
+            </div>
+
+            <div class="basemap-grid" role="radiogroup" aria-label="Pilih peta dasar">
+              <button type="button" class="basemap-card is-active" data-basemap="positron" role="radio" aria-checked="true">
+                <span class="bm-thumb bm-positron" aria-hidden="true"></span>
+                <span>Bersih</span>
+              </button>
+              <button type="button" class="basemap-card" data-basemap="osm" role="radio" aria-checked="false">
+                <span class="bm-thumb bm-osm" aria-hidden="true"></span>
+                <span>OSM</span>
+              </button>
+              <button type="button" class="basemap-card" data-basemap="satellite" role="radio" aria-checked="false">
+                <span class="bm-thumb bm-satellite" aria-hidden="true"></span>
+                <span>Satelit</span>
+              </button>
+              <button type="button" class="basemap-card" data-basemap="topo" role="radio" aria-checked="false">
+                <span class="bm-thumb bm-topo" aria-hidden="true"></span>
+                <span>Topografi</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-group">
+            <div class="group-header">
+              <h2>Performa</h2>
+              <span class="group-hint" id="perf-active-badge">Standar</span>
+            </div>
+
+            <div class="perf-segmented" role="radiogroup" aria-label="Mode performa perangkat">
+              <button type="button" class="perf-btn is-active" data-perf-mode="auto" role="radio" aria-checked="true">
+                Otomatis
+              </button>
+              <button type="button" class="perf-btn" data-perf-mode="standard" role="radio" aria-checked="false">
+                Standar
+              </button>
+              <button type="button" class="perf-btn" data-perf-mode="lite" role="radio" aria-checked="false">
+                Ringan
+              </button>
+            </div>
+
+            <p class="perf-status" id="perf-status">
+              Mendeteksi kemampuan perangkat...
+            </p>
+
+            <div class="overlay-toggles perf-toggles">
+              <label class="switch-row">
+                <span class="switch-label">Sembunyikan peta dasar (hemat RAM)</span>
+                <input type="checkbox" id="toggle-hide-basemap" class="switch-input" />
+                <span class="switch-track" aria-hidden="true"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="panel-footnote">
+            <p>Batas administrasi bersumber dari data wilayah Kabupaten Tuban. Warna tematik disesuaikan agar kontras terhadap peta dasar.</p>
+          </div>
+        </div>
+
+        <!-- TAB: INFORMASI -->
+        <div id="pane-info" class="panel-body" role="tabpanel" aria-labelledby="tab-info" hidden>
+          <div id="region-info" class="region-info">
+            <div class="empty-state">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <p>Belum ada fitur dipilih</p>
+              <small>Klik poligon kecamatan atau titik destinasi pada peta, atau gunakan kolom pencarian di atas.</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEGACY HIDDEN HOOKS REMOVED; DYNAMIC LEGEND LIVES ON MAP -->
+      </aside>
+
+      <!-- MOBILE BACKDROP -->
+      <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+      <!-- FULL-BLEED MAP CANVAS -->
+      <main class="map-stage" aria-label="Peta interaktif Kabupaten Tuban">
+        <div id="map"></div>
+
+        <!-- FLOATING MAP CONTROLS (TOP RIGHT) -->
+        <div class="map-controls" aria-label="Kontrol peta">
+          <button id="ctrl-zoom-in" class="map-ctrl-btn" type="button" aria-label="Perbesar peta" title="Perbesar">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+          </button>
+          <button id="ctrl-zoom-out" class="map-ctrl-btn" type="button" aria-label="Perkecil peta" title="Perkecil">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+          </button>
+          <div class="map-ctrl-sep"></div>
+          <button id="ctrl-fit" class="map-ctrl-btn" type="button" aria-label="Zoom ke seluruh Kabupaten Tuban" title="Seluruh Wilayah">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-6 9 6v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z" />
+              <polyline points="9 21 9 13 15 13 15 21" />
+            </svg>
+          </button>
+          <button id="ctrl-labels" class="map-ctrl-btn" type="button" aria-label="Tampilkan label kecamatan" aria-pressed="false" title="Label Kecamatan">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z" />
+              <circle cx="7" cy="7" r="1.2" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- FLOATING CARTOGRAPHIC LEGEND -->
+        <section id="map-legend" class="map-legend" aria-label="Legenda peta" hidden>
+          <button id="legend-toggle" class="legend-header" type="button" aria-expanded="true">
+            <span id="legend-title">Legenda</span>
+            <svg class="legend-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div id="legend-body" class="legend-body">
+            <p id="legend-description" class="legend-desc"></p>
+            <div id="legend-items" class="legend-items"></div>
+            <p id="legend-note" class="legend-note"></p>
+          </div>
+        </section>
+
+        <!-- MOBILE QUICK LAYER BUTTON -->
+        <button id="mobile-panel-fab" class="mobile-fab" type="button" aria-label="Buka panel layer dan informasi">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 17 12 22 22 17" />
+            <polyline points="2 12 12 17 22 12" />
+          </svg>
+          <span>Layer &amp; Info</span>
+        </button>
+
+        <!-- TELEMETRY STATUS BAR -->
+        <footer class="statusbar">
+          <div class="status-left">
+            <span class="status-item status-mono" id="cursor-coords" title="Koordinat kursor (WGS 84)">
+              -6.9600, 111.8900
+            </span>
+            <span class="status-divider"></span>
+            <span class="status-item status-mono" id="zoom-level" title="Tingkat zoom">Z10</span>
+            <span class="status-divider"></span>
+            <div id="scale-slot" class="scale-slot"></div>
+          </div>
+          <div class="status-right" id="attribution-slot">
+            <span class="status-attr">Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap &middot; EPSG:4326</span>
+          </div>
+        </footer>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- MAIN JAVASCRIPT -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
