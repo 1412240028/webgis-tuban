@@ -137,7 +137,7 @@ Seluruh data tematik disimpan sebagai JSON statis di `public/data/potensi/` dan 
 
 ```mermaid
 flowchart LR
-    subgraph Data["public/data/"]
+    subgraph Data["public/data"]
         G1["kecamatan-tuban.geojson (1,52 MB)"]
         G2["kecamatan-tuban-ringan.geojson (82,9 KB)"]
         D1["pertanian.json"]
@@ -147,26 +147,35 @@ flowchart LR
     end
 
     subgraph App["src/main.js (Vite + Leaflet)"]
-        Perf["Deteksi & Mode Performa"]
-        Load["Promise.allSettled Loader + geoCache"]
+        Perf["Deteksi dan Mode Performa"]
+        Load["Loader Promise.allSettled + geoCache"]
         Search["Pencarian Terpadu"]
         Layers["4 Modul Sektor Tematik"]
     end
 
-    subgraph Map["Leaflet Panes & UI"]
+    subgraph View["Leaflet Panes dan UI"]
         BM["Basemap Tile Layer (4 Pilihan)"]
         Poly["Poligon Administrasi (Canvas)"]
-        PInd["Pane: industry-points (z: 655)"]
-        PTour["Pane: tourism-points (z: 650)"]
-        UI["Sidebar Tab · Floating Legend · Status Bar"]
+        PInd["Pane industry-points (z-index 655)"]
+        PTour["Pane tourism-points (z-index 650)"]
+        UI["Sidebar Tab, Legend, Status Bar"]
     end
 
-    G1 & G2 --> Perf --> Load
-    D1 & D2 & D3 & D4 --> Load
-    Load --> Layers & Search
-    Layers --> Poly & PInd & PTour
-    BM --> Map
-    Layers & Search --> UI
+    G1 --> Perf
+    G2 --> Perf
+    Perf --> Load
+    Perf --> BM
+    D1 --> Load
+    D2 --> Load
+    D3 --> Load
+    D4 --> Load
+    Load --> Layers
+    Load --> Search
+    Layers --> Poly
+    Layers --> PInd
+    Layers --> PTour
+    Layers --> UI
+    Search --> UI
 ```
 
 ---
