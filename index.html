@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#102a2e" />
   <meta
     name="description"
-    content="Sistem Informasi Geografis Potensi Wilayah Kabupaten Tuban — Pertanian, Perikanan, Industri, dan Pariwisata."
+    content="Sistem Informasi Geografis Potensi Wilayah Kabupaten Tuban — Pertanian, Perikanan, Geologi &amp; Pertambangan, Industri, dan Pariwisata."
   />
 
   <title>WebGIS Kabupaten Tuban — Peta Potensi Wilayah</title>
@@ -61,8 +61,8 @@
           <input
             type="text"
             id="kecamatan-search"
-            placeholder="Cari kecamatan, wisata, atau industri..."
-            aria-label="Cari kecamatan, destinasi wisata, atau industri"
+            placeholder="Cari kecamatan, wisata, industri, atau geologi..."
+            aria-label="Cari kecamatan, destinasi wisata, industri, atau objek geologi"
             aria-autocomplete="list"
             aria-controls="search-results"
             autocomplete="off"
@@ -181,6 +181,16 @@
               </label>
 
               <label class="layer-item">
+                <input type="checkbox" id="geology-layer" />
+                <span class="layer-swatch layer-swatch-geo" aria-hidden="true"></span>
+                <span class="layer-meta">
+                  <span class="layer-name">Geologi &amp; Pertambangan</span>
+                  <span class="layer-desc">Karst, mineral &amp; mata air</span>
+                </span>
+                <span class="layer-year">Karst</span>
+              </label>
+
+              <label class="layer-item">
                 <input type="checkbox" id="industry-layer" />
                 <span class="layer-swatch layer-swatch-ind" aria-hidden="true"></span>
                 <span class="layer-meta">
@@ -211,6 +221,12 @@
               <label class="switch-row">
                 <span class="switch-label">Label nama kecamatan</span>
                 <input type="checkbox" id="toggle-labels" class="switch-input" />
+                <span class="switch-track" aria-hidden="true"></span>
+              </label>
+
+              <label class="switch-row" id="geology-points-row" hidden>
+                <span class="switch-label">Titik mata air, karst &amp; mineral</span>
+                <input type="checkbox" id="toggle-geology-points" class="switch-input" checked />
                 <span class="switch-track" aria-hidden="true"></span>
               </label>
 

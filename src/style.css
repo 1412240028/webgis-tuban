@@ -349,6 +349,11 @@ select {
   color: #9a3412;
 }
 
+.search-option-tag.tag-geology {
+  background: #f5ebe0;
+  color: #7c4a1e;
+}
+
 .search-empty {
   padding: 14px 12px;
   font-size: 12px;
@@ -600,6 +605,11 @@ select {
 .layer-swatch-fish {
   background: linear-gradient(180deg, #1e40af 0%, #60a5fa 55%, #dbeafe 100%);
   border: 1px solid #2563eb44;
+}
+
+.layer-swatch-geo {
+  background: linear-gradient(180deg, #7c4a1e 0%, #c9a273 50%, #6b8f9e 50%, #cbd5c0 100%);
+  border: 1px solid #7c4a1e44;
 }
 
 .layer-swatch-ind {
@@ -939,6 +949,10 @@ select {
   color: #c2410c;
 }
 
+.inspector-kicker.is-geology {
+  color: #7c4a1e;
+}
+
 .chip-list {
   display: flex;
   flex-wrap: wrap;
@@ -957,6 +971,56 @@ select {
 
 .object-list-btn.is-industry:hover {
   background: #fff7ed;
+}
+
+.object-list-btn.is-geology:hover {
+  background: #faf5ef;
+}
+
+.strata-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-200);
+  border-radius: var(--radius-sm);
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.strata-item {
+  padding: 6px 9px;
+  border-bottom: 1px solid var(--line-100);
+  background: var(--surface);
+}
+
+.strata-item:last-child {
+  border-bottom: none;
+}
+
+.strata-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.strata-head strong {
+  font-size: 11px;
+  color: var(--ink-900);
+}
+
+.strata-head span {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: #7c4a1e;
+  white-space: nowrap;
+}
+
+.strata-item small {
+  display: block;
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--ink-500);
+  margin-top: 1px;
 }
 
 .legend-marker-dot {
@@ -1765,6 +1829,10 @@ select {
 
 .popup-label.is-industry {
   color: #c2410c;
+}
+
+.popup-label.is-geology {
+  color: #7c4a1e;
 }
 
 .map-popup h3 {

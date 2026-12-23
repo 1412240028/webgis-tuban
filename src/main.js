@@ -129,10 +129,13 @@ const geoCache = {};
 let selectedLayer = null;
 let selectedDestination = null;
 let selectedIndustryObject = null;
+let selectedGeologyObject = null;
 let fullBounds = null;
 let currentBasemapKey = 'positron';
 let currentBasemapGroup = null;
 let labelsVisible = false;
+let geologyPointsVisible = true;
+let geologyCategoryFilter = 'semua';
 let industryPointsVisible = true;
 let industryCategoryFilter = 'semua';
 let tourismPointsVisible = true;
@@ -140,6 +143,7 @@ let searchActiveIndex = -1;
 let currentSearchItems = [];
 let districtNames = [];
 const districtLabelLayer = L.layerGroup();
+const geologyMarkerMap = new Map();
 const industryMarkerMap = new Map();
 const tourismMarkerMap = new Map();
 
@@ -171,6 +175,8 @@ const statDestinations = document.getElementById('stat-destinations');
 const statActiveLayer = document.getElementById('stat-active-layer');
 
 const toggleLabelsInput = document.getElementById('toggle-labels');
+const toggleGeologyPointsInput = document.getElementById('toggle-geology-points');
+const geologyPointsRow = document.getElementById('geology-points-row');
 const toggleIndustryPointsInput = document.getElementById('toggle-industry-points');
 const industryPointsRow = document.getElementById('industry-points-row');
 const toggleTourismPointsInput = document.getElementById('toggle-tourism-points');
@@ -536,6 +542,337 @@ const fishery = createQuantileSector({
     `;
   },
 });
+
+// ========================================
+// SEKTOR: GEOLOGI & PERTAMBANGAN (zona karst + mineral + mata air)
+// ========================================
+
+const GEOLOGY_ZONES = {
+  karst_prioritas: {
+    color: '#9a6b3e',
+    label: 'Karst & tambang prioritas',
+    short: 'Prioritas dokumen',
+  },
+  karst_sekunder: {
+    color: '#c9a273',
+    label: 'Karst, batugamping & dolomit',
+    short: 'Karst sekunder',
+  },
+  pesisir_mineral: {
+    color: '#6b8f9e',
+    label: 'Pesisir & pasir kuarsa',
+    short: 'Pesisir / Ngrayong',
+  },
+  perbukitan_transisi: {
+    color: '#9aa592',
+    label: 'Perbukitan transisi Rembang',
+    short: 'Transisi Rembang',
+  },
+  aluvium_dataran: {
+    color: '#cbd5c0',
+    label: 'Endapan aluvium Bengawan Solo',
+    short: 'Aluvium',
+  },
+};
+
+const GEOLOGY_OBJECT_CATEGORIES = {
+  mata_air_karst: { color: '#0284c7', label: 'Mata air & sungai karst' },
+  fitur_karst_gua: { color: '#78350f', label: 'Fitur karst & gua' },
+  potensi_mineral: { color: '#b45309', label: 'Prospek mineral' },
+};
+
+const geology = {
+  name: 'geologi',
+  shortLabel: 'Geologi',
+  url: `${BASE}data/potensi/geologi.json`,
+  checkboxId: 'geology-layer',
+  hoverColor: '#5c3415',
+  legend: {
+    title: 'Geologi & Pertambangan',
+    description: 'Zona Pegunungan Kapur Utara (Zona Rembang), prospek mineral, fitur karst/gua, dan mata air terverifikasi.',
+    note: 'Data bersifat kualitatif-deskriptif tanpa estimasi tonase atau IUP fiktif. Sebagian titik prospek mineral memakai pendekatan desa atau centroid kecamatan.',
+  },
+
+  active: false,
+  loaded: false,
+  items: new Map(),
+  objects: [],
+  objectsByDistrict: new Map(),
+  meta: {},
+  markers: null,
+
+  item(name) {
+    return this.items.get(normalizeName(name));
+  },
+
+  zoneOf(name) {
+    return GEOLOGY_ZONES[this.item(name)?.zona_geologi];
+  },
+
+  colorFor(name) {
+    return this.zoneOf(name)?.color ?? NO_DATA_COLOR;
+  },
+
+  tooltipValue(name) {
+    const item = this.item(name);
+    const z = this.zoneOf(name);
+    const count = (this.objectsByDistrict.get(normalizeName(name)) || []).length;
+    const base = z ? (item?.prioritas_dokumen ? `${z.label} ★` : z.label) : 'Belum ada klasifikasi';
+    return count > 0 ? `${base} · ${count} titik` : base;
+  },
+
+  hasCoordinates(o) {
+    return (
+      o.lat != null &&
+      o.lng != null &&
+      Number.isFinite(Number(o.lat)) &&
+      Number.isFinite(Number(o.lng))
+    );
+  },
+
+  async load() {
+    const json = await fetchJSON(this.url, this.name);
+    if (!Array.isArray(json.data) || json.data.length === 0) {
+      throw new Error('Format data geologi tidak valid.');
+    }
+
+    this.meta = json;
+    this.items.clear();
+    this.objectsByDistrict.clear();
+
+    json.data.forEach((item) => {
+      if (item.kecamatan) this.items.set(normalizeName(item.kecamatan), item);
+    });
+
+    this.objects = Array.isArray(json.objek_geologi)
+      ? json.objek_geologi.filter((o) => o.nama && o.kecamatan)
+      : [];
+
+    this.objects.forEach((o) => {
+      const key = normalizeName(o.kecamatan);
+      const list = this.objectsByDistrict.get(key) || [];
+      list.push(o);
+      this.objectsByDistrict.set(key, list);
+    });
+
+    this.buildMarkers();
+    this.loaded = true;
+  },
+
+  buildMarkers() {
+    this.markers = L.layerGroup();
+    geologyMarkerMap.clear();
+
+    const renderer = L.svg({ pane: 'geology-points' });
+
+    this.objects
+      .filter(
+        (o) =>
+          this.hasCoordinates(o) &&
+          (geologyCategoryFilter === 'semua' || o.kategori === geologyCategoryFilter)
+      )
+      .forEach((o) => {
+        const cat = GEOLOGY_OBJECT_CATEGORIES[o.kategori] || {
+          color: '#7c4a1e',
+          label: 'Geologi',
+        };
+        const radius = o.kategori === 'mata_air_karst' && o.debit_l_detik ? 7.5 : o.kategori === 'potensi_mineral' ? 6.5 : 6;
+
+        const marker = L.circleMarker([Number(o.lat), Number(o.lng)], {
+          renderer,
+          pane: 'geology-points',
+          radius,
+          color: '#ffffff',
+          weight: isLiteMode ? 1.2 : 1.8,
+          fillColor: cat.color,
+          fillOpacity: 0.94,
+        });
+
+        if (!isLiteMode) {
+          const extra = o.debit_l_detik ? ` · ${o.debit_l_detik}` : '';
+          marker.bindTooltip(
+            `${escapeHTML(o.nama)}<span class="district-tooltip-val">${escapeHTML(cat.label)}${escapeHTML(extra)}</span>`,
+            { direction: 'top', offset: [0, -radius], className: 'district-tooltip' }
+          );
+        }
+
+        marker.bindPopup(() => buildGeologyObjectPopup(o), {
+          autoPanPadding: [30, 30],
+          maxWidth: 295,
+        });
+
+        marker.on('click', () => {
+          focusGeologyObject(o, { zoom: false, popup: false });
+        });
+
+        marker.addTo(this.markers);
+        geologyMarkerMap.set(o.id, marker);
+      });
+  },
+
+  syncPointsVisibility() {
+    if (!this.markers) return;
+    if (this.active && geologyPointsVisible) {
+      this.markers.addTo(map);
+    } else {
+      this.markers.remove();
+    }
+  },
+
+  onToggle(active) {
+    if (geologyPointsRow) geologyPointsRow.hidden = !active;
+    this.syncPointsVisibility();
+  },
+
+  filteredObjects() {
+    if (geologyCategoryFilter === 'semua') return this.objects;
+    return this.objects.filter((o) => o.kategori === geologyCategoryFilter);
+  },
+
+  applyCategoryFilter(category) {
+    geologyCategoryFilter = category;
+    this.markers?.remove();
+    this.buildMarkers();
+    this.syncPointsVisibility();
+    if (!selectedLayer && !selectedGeologyObject && !selectedIndustryObject && !selectedDestination) {
+      renderEmptyState();
+    }
+  },
+
+  legendHTML() {
+    const used = new Set([...this.items.values()].map((item) => item.zona_geologi));
+
+    const areaRows = Object.entries(GEOLOGY_ZONES)
+      .filter(([key]) => used.has(key))
+      .map(([, z]) => legendRow(z.color, z.label, ''));
+
+    const pointRows = Object.entries(GEOLOGY_OBJECT_CATEGORIES)
+      .filter(([key]) => this.objects.some((o) => o.kategori === key))
+      .map(
+        ([, c]) => `
+          <div class="potential-legend-item">
+            <span class="legend-marker-dot" style="background:${c.color}"></span>
+            <span>${escapeHTML(c.label)}</span>
+          </div>`
+      );
+
+    const priorityCount = [...this.items.values()].filter((i) => i.prioritas_dokumen).length;
+    const springCount = this.objects.filter((o) => o.kategori === 'mata_air_karst').length;
+    const mineralCount = this.objects.filter((o) => o.kategori === 'potensi_mineral').length;
+
+    return `
+      ${areaRows.join('')}
+      ${
+        pointRows.length
+          ? `<div class="legend-section-gap">
+              <span class="legend-summary-label">Titik Objek (${this.objects.length})</span>
+              <div class="legend-items" style="margin-top:4px">${pointRows.join('')}</div>
+            </div>`
+          : ''
+      }
+      <div class="legend-summary">
+        <span class="legend-summary-label">Ringkasan Geologi</span>
+        <div class="legend-summary-row">
+          <span>Kecamatan prioritas</span>
+          <strong>${formatNumber(priorityCount)} kec.</strong>
+        </div>
+        <div class="legend-summary-row">
+          <span>Mata air / sumber karst</span>
+          <strong>${formatNumber(springCount)} titik</strong>
+        </div>
+        <div class="legend-summary-row">
+          <span>Prospek mineral</span>
+          <strong>${formatNumber(mineralCount)} titik</strong>
+        </div>
+        <small class="data-source">Sumber: Badan Geologi ESDM, BRIN, Pringgoprawiro (1983), RTRW Kab. Tuban &amp; literatur akademik.</small>
+      </div>
+    `;
+  },
+
+  objectListHTML(list, interactive) {
+    return `
+      <ul class="object-list">
+        ${list
+          .map((o) => {
+            const cat = GEOLOGY_OBJECT_CATEGORIES[o.kategori] || { label: 'Geologi' };
+            const inner = `
+              <span class="object-list-name">${escapeHTML(o.nama)}<em>${escapeHTML(cat.label)} &middot; Kec. ${escapeHTML(o.kecamatan)}</em></span>
+              ${o.debit_l_detik ? `<span class="object-list-val">${escapeHTML(o.debit_l_detik.replace(' L/detik', ' L/d'))}</span>` : ''}
+            `;
+            if (interactive) {
+              return `<li><button type="button" class="object-list-btn is-geology" data-geo-id="${escapeHTML(o.id)}">${inner}</button></li>`;
+            }
+            return `<li><div class="object-list-static">${inner}</div></li>`;
+          })
+          .join('')}
+      </ul>
+    `;
+  },
+
+  detailHTML(name, variant) {
+    const item = this.item(name);
+    const zone = this.zoneOf(name);
+    const objs = this.objectsByDistrict.get(normalizeName(name)) || [];
+    const source = 'Badan Geologi ESDM, BRIN, Pringgoprawiro (1983) &amp; RTRW Kab. Tuban.';
+
+    if (!item || !zone) {
+      return variant === 'popup'
+        ? `<div class="popup-divider"></div><p class="popup-section-title">Geologi &amp; Pertambangan</p><p>Belum ada klasifikasi geologi rinci.</p>`
+        : `<div class="sector-block"><div class="sector-block-title"><span>Geologi &amp; Pertambangan</span></div><p class="detail-text">Belum ada klasifikasi geologi rinci untuk kecamatan ini.</p></div>`;
+    }
+
+    if (variant === 'popup') {
+      return `
+        <div class="popup-divider"></div>
+        <p class="popup-section-title">Geologi &middot; ${escapeHTML(zone.label)}</p>
+        <p><strong>Formasi:</strong> ${escapeHTML(item.formasi_dominan)}</p>
+        <p>${escapeHTML(item.keterangan)}</p>
+        ${objs.length ? `<p><strong>Titik terdata:</strong> ${objs.length} lokasi</p>${this.objectListHTML(objs, false)}` : ''}
+        <small>Sumber: ${source}</small>
+      `;
+    }
+
+    return `
+      <div class="sector-block">
+        <div class="sector-block-title">
+          <span>Geologi &amp; Karst</span>
+          ${classBadgeHTML(zone.color, item.prioritas_dokumen ? 'Prioritas Dokumen' : zone.short)}
+        </div>
+        <div class="kv-table">
+          <div class="kv-row">
+            <span>Zona Geologi</span>
+            <strong>${escapeHTML(zone.label)}</strong>
+          </div>
+          <div class="kv-row">
+            <span>Formasi Dominan</span>
+            <strong>${escapeHTML(item.formasi_dominan)}</strong>
+          </div>
+        </div>
+        <p class="detail-text">${escapeHTML(item.keterangan)}</p>
+        ${
+          item.karakteristik_karst
+            ? `<p class="detail-text"><strong>Morfologi:</strong> ${escapeHTML(item.karakteristik_karst)}</p>`
+            : ''
+        }
+        ${
+          Array.isArray(item.potensi_mineral) && item.potensi_mineral.length
+            ? `<div class="chip-list">${item.potensi_mineral.map((p) => `<span class="info-chip">${escapeHTML(p)}</span>`).join('')}</div>`
+            : ''
+        }
+        ${
+          objs.length
+            ? `<div class="sector-block-title" style="margin-top:2px">
+                <span>Titik Geologi &amp; Mata Air (${objs.length})</span>
+                <span style="font-weight:400;text-transform:none;letter-spacing:0">Klik untuk zoom</span>
+              </div>
+              ${this.objectListHTML(objs, true)}`
+            : ''
+        }
+        <small class="data-source">Sumber: ${source}</small>
+      </div>
+    `;
+  },
+};
 
 // ========================================
 // SEKTOR: INDUSTRI (zonasi + IKM + titik industri)
@@ -1225,7 +1562,7 @@ const tourism = {
 // DAFTAR SEKTOR
 // ========================================
 
-const sectors = { agriculture, fishery, industry, tourism };
+const sectors = { agriculture, fishery, geology, industry, tourism };
 
 Object.values(sectors).forEach((sector) => {
   sector.checkbox = document.getElementById(sector.checkboxId);
@@ -1324,11 +1661,13 @@ document.querySelectorAll('.basemap-card').forEach((card) => {
   });
 });
 
-// Titik wisata & industri di pane sendiri agar selalu di atas poligon
+// Titik wisata, industri & geologi di pane sendiri agar selalu di atas poligon
 map.createPane('tourism-points');
 map.getPane('tourism-points').style.zIndex = 650;
 map.createPane('industry-points');
 map.getPane('industry-points').style.zIndex = 655;
+map.createPane('geology-points');
+map.getPane('geology-points').style.zIndex = 660;
 
 // Telemetry live coordinates (di-throttle agar ringan di perangkat rendah) & zoom
 map.on('mousemove', (event) => {
@@ -1361,6 +1700,11 @@ function setLabelsVisible(visible) {
 
 toggleLabelsInput?.addEventListener('change', (e) => setLabelsVisible(e.target.checked));
 ctrlLabels?.addEventListener('click', () => setLabelsVisible(!labelsVisible));
+
+toggleGeologyPointsInput?.addEventListener('change', (e) => {
+  geologyPointsVisible = e.target.checked;
+  geology.syncPointsVisibility();
+});
 
 toggleIndustryPointsInput?.addEventListener('change', (e) => {
   industryPointsVisible = e.target.checked;
@@ -1453,6 +1797,27 @@ function buildDistrictPopup(layer) {
   `;
 }
 
+function buildGeologyObjectPopup(o) {
+  const cat = GEOLOGY_OBJECT_CATEGORIES[o.kategori] || { label: 'Geologi' };
+  const coordsText = geology.hasCoordinates(o)
+    ? `${Number(o.lat).toFixed(5)}, ${Number(o.lng).toFixed(5)}`
+    : '-';
+
+  return `
+    <div class="map-popup">
+      <span class="popup-label is-geology">${escapeHTML(cat.label)}</span>
+      <h3>${escapeHTML(o.nama)}</h3>
+      <div class="popup-divider"></div>
+      <p><strong>Fitur/Komoditas:</strong> ${escapeHTML(o.komoditas_fitur ?? '-')}</p>
+      <p><strong>Formasi:</strong> ${escapeHTML(o.formasi ?? '-')}</p>
+      ${o.debit_l_detik ? `<p><strong>Debit:</strong> ${escapeHTML(o.debit_l_detik)}</p>` : ''}
+      <p><strong>Lokasi:</strong> ${escapeHTML(o.desa_kelurahan ?? '-')}, Kec. ${escapeHTML(o.kecamatan)}</p>
+      <p><strong>Koordinat:</strong> <span class="kv-mono">${coordsText}</span></p>
+      ${o.sumber ? `<small>Sumber: ${escapeHTML(o.sumber)}</small>` : ''}
+    </div>
+  `;
+}
+
 function buildIndustryObjectPopup(o) {
   const cat = INDUSTRY_OBJECT_CATEGORIES[o.kategori] || { label: 'Industri' };
   const coordsText = industry.hasCoordinates(o)
@@ -1491,6 +1856,138 @@ function buildDestinationPopup(o) {
       ${o.koordinat_sumber ? `<small>Sumber koordinat: ${escapeHTML(o.koordinat_sumber)}</small>` : ''}
     </div>
   `;
+}
+
+function renderGeologyOverview() {
+  infoDot.hidden = false;
+  const framework = geology.meta.kerangka_geologi || {};
+  const strata = Array.isArray(framework.stratigrafi_utama) ? framework.stratigrafi_utama : [];
+  const reg = geology.meta.regulasi_dan_isu || {};
+  const priorityCount = [...geology.items.values()].filter((i) => i.prioritas_dokumen).length;
+  const springCount = geology.objects.filter((o) => o.kategori === 'mata_air_karst').length;
+  const mineralCount = geology.objects.filter((o) => o.kategori === 'potensi_mineral').length;
+  const caveCount = geology.objects.filter((o) => o.kategori === 'fitur_karst_gua').length;
+
+  const filtered = geology.filteredObjects();
+  const catPills = [
+    { key: 'semua', label: `Semua (${geology.objects.length})`, color: null },
+    ...Object.entries(GEOLOGY_OBJECT_CATEGORIES)
+      .filter(([key]) => geology.objects.some((o) => o.kategori === key))
+      .map(([key, c]) => ({
+        key,
+        label: `${c.label} (${geology.objects.filter((o) => o.kategori === key).length})`,
+        color: c.color,
+      })),
+  ];
+
+  regionInfo.innerHTML = `
+    <div class="inspector-card">
+      <div class="inspector-head">
+        <div class="inspector-head-row">
+          <span class="inspector-kicker is-geology">Ringkasan Geologi &amp; Tambang</span>
+        </div>
+        <h3>Zona Rembang / Karst Tuban</h3>
+        <p class="inspector-sub">${escapeHTML(framework.zona_fisiografi || 'Pegunungan Kapur Utara')} &middot; ${escapeHTML(framework.cekungan || 'Cekungan Jawa Timur Utara')}</p>
+      </div>
+
+      <div class="kpi-grid-2">
+        <div class="kpi-tile">
+          <span class="kpi-tile-label">Prioritas Dokumen</span>
+          <strong class="kpi-tile-value">${formatNumber(priorityCount)} kec.</strong>
+          <span class="kpi-tile-sub">20/20 kecamatan dipetakan</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-tile-label">Mata Air Karst</span>
+          <strong class="kpi-tile-value">${formatNumber(springCount)}</strong>
+          <span class="kpi-tile-sub">Termasuk Goa Ngerong &amp; Beron</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-tile-label">Prospek Mineral</span>
+          <strong class="kpi-tile-value">${formatNumber(mineralCount)}</strong>
+          <span class="kpi-tile-sub">Kapur, kalsit, dolomit, kuarsa</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-tile-label">Fitur Karst &amp; Gua</span>
+          <strong class="kpi-tile-value">${formatNumber(caveCount)}</strong>
+          <span class="kpi-tile-sub">Endokarst &amp; eksokarst</span>
+        </div>
+      </div>
+
+      ${framework.ringkasan ? `<p class="detail-text">${escapeHTML(framework.ringkasan)}</p>` : ''}
+
+      <div class="sector-block">
+        <div class="sector-block-title">
+          <span>Filter Titik Geologi</span>
+          <span style="font-weight:400;text-transform:none;letter-spacing:0">${filtered.length} titik</span>
+        </div>
+        <div class="filter-pills" role="group" aria-label="Filter kategori geologi">
+          ${catPills
+            .map(
+              (p) => `
+                <button type="button" class="filter-pill ${geologyCategoryFilter === p.key ? 'is-active' : ''}" data-geo-cat="${escapeHTML(p.key)}">
+                  ${p.color ? `<span class="filter-pill-dot" style="background:${p.color}"></span>` : ''}
+                  ${escapeHTML(p.label)}
+                </button>`
+            )
+            .join('')}
+        </div>
+        ${geology.objectListHTML(filtered, true)}
+      </div>
+
+      ${
+        strata.length
+          ? `<div class="sector-block">
+              <div class="sector-block-title">
+                <span>Stratigrafi Utama (${strata.length})</span>
+                <span style="font-weight:400;text-transform:none;letter-spacing:0">Tua → Muda</span>
+              </div>
+              <div class="strata-list">
+                ${strata
+                  .map(
+                    (s) => `
+                      <div class="strata-item">
+                        <div class="strata-head">
+                          <strong>${escapeHTML(s.formasi)}</strong>
+                          <span>${escapeHTML(s.umur)}</span>
+                        </div>
+                        <small>${escapeHTML(s.litologi)}. <em>${escapeHTML(s.signifikansi)}</em></small>
+                      </div>`
+                  )
+                  .join('')}
+              </div>
+              <small class="data-source">Sumber: ${escapeHTML(framework.sumber || 'Pringgoprawiro (1983); Badan Geologi ESDM')}.</small>
+            </div>`
+          : ''
+      }
+
+      ${
+        reg.catatan_status_kbak
+          ? `<div class="sector-block">
+              <div class="sector-block-title"><span>Status KBAK &amp; Regulasi</span></div>
+              <p class="detail-text">${escapeHTML(reg.catatan_status_kbak)}</p>
+              ${
+                Array.isArray(reg.isu_strategis) && reg.isu_strategis.length
+                  ? `<ul class="compact-list">${reg.isu_strategis.map((i) => `<li>${escapeHTML(i)}</li>`).join('')}</ul>`
+                  : ''
+              }
+            </div>`
+          : ''
+      }
+    </div>
+  `;
+
+  regionInfo.querySelectorAll('[data-geo-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      geology.applyCategoryFilter(btn.dataset.geoCat);
+    });
+  });
+
+  regionInfo.querySelectorAll('[data-geo-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const obj = geology.objects.find((o) => o.id === btn.dataset.geoId);
+      if (obj) focusGeologyObject(obj, { zoom: true, popup: true });
+    });
+  });
 }
 
 function renderIndustryOverview() {
@@ -1650,6 +2147,14 @@ function renderIndustryOverview() {
     });
   });
 
+  regionInfo.querySelectorAll('[data-geo-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.geoId;
+      const obj = geology.objects.find((o) => o.id === id);
+      if (obj) focusGeologyObject(obj, { zoom: true, popup: true });
+    });
+  });
+
   regionInfo.querySelectorAll('[data-ind-id]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const obj = industry.objects.find((o) => o.id === btn.dataset.indId);
@@ -1659,6 +2164,11 @@ function renderIndustryOverview() {
 }
 
 function renderEmptyState() {
+  if (geology.active && geology.loaded) {
+    renderGeologyOverview();
+    return;
+  }
+
   if (industry.active && industry.loaded) {
     renderIndustryOverview();
     return;
@@ -1693,7 +2203,7 @@ function renderDistrictInspector() {
       <div class="inspector-head">
         <div class="inspector-head-row">
           <span class="inspector-kicker">Kecamatan</span>
-          <button type="button" class="inspector-clear" id="inspector-clear-btn">${industry.active ? 'Ringkasan industri' : 'Hapus pilihan'}</button>
+          <button type="button" class="inspector-clear" id="inspector-clear-btn">${geology.active ? 'Ringkasan geologi' : industry.active ? 'Ringkasan industri' : 'Hapus pilihan'}</button>
         </div>
         <h3>${escapeHTML(name)}</h3>
         <p class="inspector-sub">Kab. ${escapeHTML(properties.kab_kota)}, ${escapeHTML(properties.provinsi)}</p>
@@ -1724,12 +2234,97 @@ function renderDistrictInspector() {
     });
   });
 
+  regionInfo.querySelectorAll('[data-geo-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.geoId;
+      const obj = geology.objects.find((o) => o.id === id);
+      if (obj) focusGeologyObject(obj, { zoom: true, popup: true });
+    });
+  });
+
   regionInfo.querySelectorAll('[data-ind-id]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.dataset.indId;
       const obj = industry.objects.find((o) => o.id === id);
       if (obj) focusIndustryObject(obj, { zoom: true, popup: true });
     });
+  });
+}
+
+function renderGeologyObjectInspector(o) {
+  infoDot.hidden = false;
+  const cat = GEOLOGY_OBJECT_CATEGORIES[o.kategori] || { color: '#7c4a1e', label: 'Geologi' };
+  const hasCoords = geology.hasCoordinates(o);
+  const coordsStr = hasCoords ? `${Number(o.lat).toFixed(6)}, ${Number(o.lng).toFixed(6)}` : '-';
+  const gmapsUrl = hasCoords
+    ? `https://www.google.com/maps?q=${encodeURIComponent(`${o.lat},${o.lng}`)}`
+    : null;
+
+  regionInfo.innerHTML = `
+    <div class="inspector-card">
+      <div class="inspector-head">
+        <div class="inspector-head-row">
+          <span class="inspector-kicker is-geology">${escapeHTML(cat.label)}</span>
+          <button type="button" class="inspector-clear" id="inspector-geo-back-btn">Kembali ke kec.</button>
+        </div>
+        <h3>${escapeHTML(o.nama)}</h3>
+        <p class="inspector-sub">${escapeHTML(o.desa_kelurahan ?? '-')}, Kec. ${escapeHTML(o.kecamatan)}</p>
+      </div>
+
+      ${
+        o.debit_l_detik
+          ? `<div class="metric-highlight">
+              <span class="metric-label">Debit Tercatat (Literatur)</span>
+              <span class="metric-value" style="font-size:17px">${escapeHTML(o.debit_l_detik)}</span>
+            </div>`
+          : ''
+      }
+
+      <div class="kv-table">
+        <div class="kv-row">
+          <span>Fitur / Komoditas</span>
+          <strong>${escapeHTML(o.komoditas_fitur ?? '-')}</strong>
+        </div>
+        <div class="kv-row">
+          <span>Formasi</span>
+          <strong>${escapeHTML(o.formasi ?? '-')}</strong>
+        </div>
+        <div class="kv-row">
+          <span>Koordinat</span>
+          <strong class="kv-mono">${coordsStr}</strong>
+        </div>
+      </div>
+
+      ${o.keterangan ? `<p class="detail-text">${escapeHTML(o.keterangan)}</p>` : ''}
+
+      ${
+        hasCoords
+          ? `<div class="action-row">
+              <button type="button" class="btn-secondary" id="copy-geo-coords-btn">Salin koordinat</button>
+              <a class="btn-secondary" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Buka di Maps</a>
+            </div>`
+          : ''
+      }
+
+      ${o.sumber ? `<small class="data-source"><strong>Sumber data:</strong> ${escapeHTML(o.sumber)}</small>` : ''}
+      ${o.koordinat_sumber ? `<small class="data-source"><strong>Sumber koordinat:</strong> ${escapeHTML(o.koordinat_sumber)}</small>` : ''}
+    </div>
+  `;
+
+  document.getElementById('inspector-geo-back-btn')?.addEventListener('click', () => {
+    selectedGeologyObject = null;
+    selectDistrict(o.kecamatan, { zoom: false, popup: false, openInfo: true });
+  });
+
+  const copyBtn = document.getElementById('copy-geo-coords-btn');
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(coordsStr);
+      copyBtn.textContent = 'Tersalin';
+      setTimeout(() => { copyBtn.textContent = 'Salin koordinat'; }, 1500);
+    } catch {
+      copyBtn.textContent = coordsStr;
+    }
   });
 }
 
@@ -1972,6 +2567,7 @@ function selectDistrict(name, { zoom = true, popup = true, openInfo = false } = 
 
   selectedDestination = null;
   selectedIndustryObject = null;
+  selectedGeologyObject = null;
   const previous = selectedLayer;
   selectedLayer = layer;
 
@@ -2009,6 +2605,7 @@ function focusDestination(o, { zoom = true, popup = true } = {}) {
 
   selectedDestination = o;
   selectedIndustryObject = null;
+  selectedGeologyObject = null;
 
   // Tandai kecamatan tempat destinasi berada
   const distLayer = findDistrictLayer(o.kecamatan);
@@ -2036,6 +2633,52 @@ function focusDestination(o, { zoom = true, popup = true } = {}) {
   setActiveTab('info');
 }
 
+function focusGeologyObject(o, { zoom = true, popup = true } = {}) {
+  if (!geology.active && geology.loaded) {
+    setActiveSector('geology');
+  }
+
+  if (!geologyPointsVisible) {
+    geologyPointsVisible = true;
+    if (toggleGeologyPointsInput) toggleGeologyPointsInput.checked = true;
+  }
+
+  if (geologyCategoryFilter !== 'semua' && geologyCategoryFilter !== o.kategori) {
+    geologyCategoryFilter = 'semua';
+    geology.markers?.remove();
+    geology.buildMarkers();
+  }
+  geology.syncPointsVisibility();
+
+  selectedGeologyObject = o;
+  selectedIndustryObject = null;
+  selectedDestination = null;
+
+  const distLayer = findDistrictLayer(o.kecamatan);
+  if (distLayer) {
+    const previous = selectedLayer;
+    selectedLayer = distLayer;
+    if (previous && previous !== distLayer) applyLayerStyle(previous);
+    applyLayerStyle(distLayer);
+  }
+
+  if (geology.hasCoordinates(o)) {
+    const latlng = [Number(o.lat), Number(o.lng)];
+    if (zoom) {
+      map.setView(latlng, Math.max(map.getZoom(), 13), { animate: !isLiteMode });
+    }
+    const marker = geologyMarkerMap.get(o.id);
+    if (marker && popup) {
+      marker.openPopup();
+    }
+  }
+
+  searchInput.value = o.nama;
+  searchClear.hidden = false;
+  renderGeologyObjectInspector(o);
+  setActiveTab('info');
+}
+
 function focusIndustryObject(o, { zoom = true, popup = true } = {}) {
   if (!industry.active && industry.loaded) {
     setActiveSector('industry');
@@ -2056,6 +2699,7 @@ function focusIndustryObject(o, { zoom = true, popup = true } = {}) {
 
   selectedIndustryObject = o;
   selectedDestination = null;
+  selectedGeologyObject = null;
 
   const distLayer = findDistrictLayer(o.kecamatan);
   if (distLayer) {
@@ -2087,6 +2731,7 @@ function clearSelection() {
   selectedLayer = null;
   selectedDestination = null;
   selectedIndustryObject = null;
+  selectedGeologyObject = null;
 
   if (previous) applyLayerStyle(previous);
 
@@ -2148,10 +2793,15 @@ function setActiveSector(activeKey) {
 
   if (selectedDestination && activeKey === 'tourism') {
     renderDestinationInspector(selectedDestination);
+  } else if (selectedGeologyObject && activeKey === 'geology') {
+    renderGeologyObjectInspector(selectedGeologyObject);
   } else if (selectedIndustryObject && activeKey === 'industry') {
     renderIndustryObjectInspector(selectedIndustryObject);
   } else if (selectedLayer) {
     renderDistrictInspector();
+  } else if (activeKey === 'geology' && geology.loaded) {
+    renderGeologyOverview();
+    setActiveTab('info');
   } else if (activeKey === 'industry' && industry.loaded) {
     renderIndustryOverview();
     setActiveTab('info');
@@ -2245,7 +2895,26 @@ function renderSearchDropdown(query) {
         }))
     : [];
 
-  currentSearchItems = [...matchedDistricts, ...matchedIndustry, ...matchedDest];
+  const matchedGeology = geology.loaded
+    ? geology.objects
+        .filter(
+          (o) =>
+            normalizeName(o.nama).includes(q) ||
+            normalizeName(o.komoditas_fitur).includes(q) ||
+            normalizeName(o.formasi).includes(q) ||
+            normalizeName(o.desa_kelurahan).includes(q)
+        )
+        .slice(0, 6)
+        .map((o) => ({
+          type: 'geology',
+          label: o.nama,
+          sub: `${o.desa_kelurahan ?? '-'}, Kec. ${o.kecamatan}`,
+          tag: GEOLOGY_OBJECT_CATEGORIES[o.kategori]?.label || 'Geologi',
+          data: o,
+        }))
+    : [];
+
+  currentSearchItems = [...matchedDistricts, ...matchedGeology, ...matchedIndustry, ...matchedDest];
   searchActiveIndex = -1;
 
   if (currentSearchItems.length === 0) {
@@ -2267,6 +2936,20 @@ function renderSearchDropdown(query) {
             <span class="search-option-sub">${escapeHTML(item.sub)}</span>
           </span>
           <span class="search-option-tag">Kecamatan</span>
+        </button>`;
+    });
+  }
+
+  if (matchedGeology.length > 0) {
+    html += `<div class="search-group-label">Geologi, Mineral &amp; Mata Air</div>`;
+    matchedGeology.forEach((item) => {
+      html += `
+        <button type="button" class="search-option" role="option" data-search-idx="${idx++}">
+          <span class="search-option-main">
+            <span class="search-option-title">${escapeHTML(item.label)}</span>
+            <span class="search-option-sub">${escapeHTML(item.sub)}</span>
+          </span>
+          <span class="search-option-tag tag-geology">${escapeHTML(item.tag)}</span>
         </button>`;
     });
   }
@@ -2316,6 +2999,8 @@ function pickSearchItem(item) {
 
   if (item.type === 'district') {
     selectDistrict(item.data, { zoom: true, popup: true, openInfo: true });
+  } else if (item.type === 'geology') {
+    focusGeologyObject(item.data, { zoom: true, popup: true });
   } else if (item.type === 'industry') {
     focusIndustryObject(item.data, { zoom: true, popup: true });
   } else {
@@ -2387,6 +3072,7 @@ showAllButton.addEventListener('click', () => {
 });
 
 resetButton.addEventListener('click', () => {
+  geologyCategoryFilter = 'semua';
   industryCategoryFilter = 'semua';
   clearSelection();
   setActiveSector(null);
@@ -2450,6 +3136,12 @@ async function applyPerformanceMode(pref, { reloadGeo = true, rebuildMarkers = t
       tourism.markers?.remove();
       tourism.buildMarkers();
       if (wasShowing) tourism.syncPointsVisibility();
+    }
+    if (geology.loaded) {
+      const wasShowingGeo = geology.active && geologyPointsVisible;
+      geology.markers?.remove();
+      geology.buildMarkers();
+      if (wasShowingGeo) geology.syncPointsVisibility();
     }
     if (industry.loaded) {
       const wasShowingInd = industry.active && industryPointsVisible;
