@@ -61,8 +61,8 @@
           <input
             type="text"
             id="kecamatan-search"
-            placeholder="Cari kecamatan atau destinasi wisata..."
-            aria-label="Cari kecamatan atau destinasi wisata"
+            placeholder="Cari kecamatan, wisata, atau industri..."
+            aria-label="Cari kecamatan, destinasi wisata, atau industri"
             aria-autocomplete="list"
             aria-controls="search-results"
             autocomplete="off"
@@ -184,10 +184,10 @@
                 <input type="checkbox" id="industry-layer" />
                 <span class="layer-swatch layer-swatch-ind" aria-hidden="true"></span>
                 <span class="layer-meta">
-                  <span class="layer-name">Industri (IKM)</span>
-                  <span class="layer-desc">Data kecamatan parsial</span>
+                  <span class="layer-name">Industri &amp; IKM</span>
+                  <span class="layer-desc">Zonasi, pabrik &amp; sentra IKM</span>
                 </span>
-                <span class="layer-year">2017–24</span>
+                <span class="layer-year">2024</span>
               </label>
 
               <label class="layer-item">
@@ -211,6 +211,12 @@
               <label class="switch-row">
                 <span class="switch-label">Label nama kecamatan</span>
                 <input type="checkbox" id="toggle-labels" class="switch-input" />
+                <span class="switch-track" aria-hidden="true"></span>
+              </label>
+
+              <label class="switch-row" id="industry-points-row" hidden>
+                <span class="switch-label">Titik industri &amp; sentra IKM</span>
+                <input type="checkbox" id="toggle-industry-points" class="switch-input" checked />
                 <span class="switch-track" aria-hidden="true"></span>
               </label>
 

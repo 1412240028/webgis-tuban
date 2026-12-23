@@ -1,12 +1,34 @@
 {
   "sektor": "industri",
-  "status_data": "parsial",
+  "status_data": "parsial_terstruktur",
   "catatan": [
-    "Rincian jumlah IKM per 20 kecamatan yang terbaru belum tersedia. Jangan dibaca sebagai peringkat seluruh kecamatan.",
-    "Data per kecamatan di bawah berasal dari peta persebaran IKM tahun 2017 yang dimuat dalam Kajian Pengembangan Kompetensi Industri Kabupaten Tuban (Agustus 2024). Hanya kecamatan dengan jumlah terbanyak pada tiap kategori yang tercatat.",
-    "Total kabupaten 2023 dan 2024 berasal dari RPJMD dan tidak dirinci per kecamatan.",
-    "Untuk membuat peta per kecamatan, tambahkan baris baru pada 'data' dengan kecamatan, tahun, dan jumlah unitnya setelah tabel terbaru dari dinas diperoleh."
+    "Rincian jumlah unit IKM terbaru untuk seluruh 20 kecamatan belum dipublikasikan dalam satu tabel terbuka. Data kuantitatif per kecamatan di bawah tetap mempertahankan catatan peta sebaran IKM 2017 (Kerek & Plumpang) agar tidak mengarang angka.",
+    "Klasifikasi wilayah kini mencakup 20/20 kecamatan berdasarkan sumber resmi Pemerintah Kabupaten Tuban (Perda No. 2/2023, RPJMD 2025–2029, LKjIP 2024, Kajian Pengembangan Kompetensi Industri 2024), RTRW Kabupaten Tuban, dan publikasi instansi/riset.",
+    "Daftar objek industri strategis, energi/migas & sentra IKM pada 'objek_industri' mencakup 28 titik lokasi yang diverifikasi terhadap sumber resmi perusahaan/pemerintah dan batas kecamatan GeoJSON. Titik desa digunakan sebagai pendekatan apabila pin gedung pabrik/sentra tidak tersedia di direktori publik.",
+    "Total IKM kabupaten (2023–2024) bersumber dari RPJMD Kabupaten Tuban 2025–2029. Kontribusi PDRB 30,69% bersumber dari publikasi Pemkab Tuban; pertumbuhan PDRB industri pengolahan 2024 sebesar 5,63% bersumber dari LKjIP Kabupaten Tuban 2024.",
+    "Kecamatan berkategori IKM mikro & pengolahan pertanian (Bangilan dan Kenduruan) mencerminkan dominasi industri rumah tangga dan belum tercatat memiliki kawasan industri berat dalam sumber terbuka."
   ],
+  "regulasi_acuan": {
+    "judul": "Peraturan Daerah Kabupaten Tuban Nomor 2 Tahun 2023 tentang Rencana Pembangunan Industri Kabupaten Tuban Tahun 2023–2043",
+    "ditetapkan": "2023-06-05",
+    "lembaran_daerah": "Lembaran Daerah Kabupaten Tuban Tahun 2023 Seri E Nomor 14",
+    "sumber_url": "https://peraturan.bpk.go.id/"
+  },
+  "indikator_makro": {
+    "kontribusi_pdrb_persen": 30.69,
+    "sumber_kontribusi_pdrb": "Publikasi Kajian Pengembangan Kompetensi Industri / Pemkab Tuban (tubankab.go.id)",
+    "pertumbuhan_pdrb_2024_persen": 5.63,
+    "target_pertumbuhan_rpjmd_persen": 7.53,
+    "sumber_pertumbuhan_pdrb": "Laporan Kinerja Instansi Pemerintah (LKjIP) Kabupaten Tuban 2024",
+    "umkm_makro_2023": 52550,
+    "sumber_umkm_makro": "Data makro UMKM Kabupaten Tuban 2023",
+    "fasilitasi_merek_ikm": [
+      { "tahun": 2022, "kuota_ikm": 30 },
+      { "tahun": 2023, "kuota_ikm": 52 },
+      { "tahun": 2024, "kuota_ikm": 130 }
+    ],
+    "sumber_fasilitasi_merek": "Dinas Tenaga Kerja dan Perindustrian (Disnakerin) Kabupaten Tuban (tubankab.go.id)"
+  },
   "ringkasan_kabupaten": [
     {
       "tahun": 2023,
@@ -20,23 +42,595 @@
     }
   ],
   "sumber_per_kecamatan": {
-    "dokumen": "Laporan Kajian Pengembangan Kompetensi Industri Kabupaten Tuban",
+    "dokumen": "Laporan Kajian Pengembangan Kompetensi Industri Kabupaten Tuban & Publikasi Resmi Pemkab Tuban",
     "disusun": "Agustus 2024",
     "tahun_data_peta": 2017,
-    "instansi_data": "Dinas Tenaga Kerja dan Perindustrian"
+    "instansi_data": "Dinas Tenaga Kerja dan Perindustrian Kabupaten Tuban"
   },
+  "karakteristik_ikm": [
+    "Lebih dari 50% IKM di Kabupaten Tuban bergerak di sektor industri makanan dan minuman.",
+    "Sektor furnitur, anyaman, dan barang galian bukan logam masing-masing menyumbang kurang dari 10%.",
+    "Industri pengolahan kulit dan tembakau menyumbang kurang dari 1%.",
+    "Industri skala menengah terkonsentrasi terutama di Kecamatan Plumpang serta 7 kecamatan lain (Bancar, Grabagan, Widang, Semanding, Rengel, Jatirogo, dan Palang)."
+  ],
+  "program_pembinaan": [
+    {
+      "nama": "Merindu MAS (Melayani Industri Terpadu & Rumah Kemasan)",
+      "instansi": "Disnakerin Kab. Tuban",
+      "fokus": "Layanan industri terpadu dan fasilitasi kemasan produk IKM"
+    },
+    {
+      "nama": "Fasilitasi Pendaftaran Merek IKM Gratis",
+      "instansi": "Disnakerin Kab. Tuban",
+      "fokus": "Perlindungan HAKI/merek dagang DJKI (kuota naik dari 30 di 2022 menjadi 130 IKM di 2024)"
+    },
+    {
+      "nama": "KLIK, 100% Tuban & KIOS KITA",
+      "instansi": "Diskopumdag Kab. Tuban",
+      "fokus": "Layanan informasi koperasi, promosi & akses pasar produk lokal"
+    },
+    {
+      "nama": "TOSS & JEMPOL ANANDA",
+      "instansi": "DPMPTSP Kab. Tuban",
+      "fokus": "Kemudahan perizinan berusaha online & jemput bola laporan penanaman modal"
+    }
+  ],
   "data": [
     {
       "kecamatan": "Kerek",
       "tahun": 2017,
       "sorotan": "industri_kecil_terbanyak",
-      "industri_kecil_unit": 1034
+      "industri_kecil_unit": 1034,
+      "zona_rtrw": "Zona II (Industri Berat & Mineral)",
+      "produk_unggulan": ["Semen", "Batik Tenun Gedog", "Penggalian batu kapur"],
+      "keterangan": "Memiliki jumlah industri kecil terbanyak (1.034 unit, peta sebaran 2017), lokasi pabrik utama PT Semen Indonesia (Persero) Tbk & UTSG, serta sentra Batik Tenun Gedog di Desa Margorejo."
     },
     {
       "kecamatan": "Plumpang",
       "tahun": 2017,
       "sorotan": "industri_menengah_terbanyak",
-      "industri_menengah_unit": 17
+      "industri_menengah_unit": 17,
+      "zona_rtrw": "Zona III (Pengolahan Kapur, Keramik & Agro)",
+      "produk_unggulan": ["Industri menengah", "Pengolahan batu kapur", "Anyaman bambu (Kebomlati)", "Olahan pangan (tahu)"],
+      "keterangan": "Konsentrasi industri skala menengah terbesar di Kabupaten Tuban (17 unit, peta sebaran 2017), sentra pengolahan batu kapur/gamping, serta sentra anyaman bambu di Dusun Mlaten, Desa Kebomlati."
+    },
+    {
+      "kecamatan": "Jenu",
+      "tahun": 2024,
+      "sorotan": "kawasan_industri_strategis",
+      "zona_rtrw": "Zona II (Industri Berat, Petrokimia & Pelabuhan)",
+      "produk_unggulan": ["Petrokimia & BBM", "Pembangkit listrik", "Beton & kemasan semen", "Makanan laut beku"],
+      "keterangan": "Pusat kawasan industri strategis pesisir utara: Kawasan Industri Tuban (KIT 233 Ha), PT TPPI, PLTU Tanjung Awar-Awar (2×350 MW), PT IKSG, PT Varia Usaha Beton, PT Istana Cipta Sembada (makanan laut beku), dan rencana PSN Kilang GRR Tuban."
+    },
+    {
+      "kecamatan": "Tambakboyo",
+      "tahun": 2024,
+      "sorotan": "kawasan_industri_strategis",
+      "zona_rtrw": "Zona II (Industri Berat & Mineral)",
+      "produk_unggulan": ["Semen", "Terminal khusus/ekspor", "Kerupuk ikan (Pabeyan)"],
+      "keterangan": "Lokasi pabrik semen terintegrasi PT Solusi Bangun Indonesia Tbk (kapasitas 3,6 juta ton/tahun), Terminal Khusus (Tersus) Glondonggede, dan sentra kerupuk ikan di Desa Pabeyan."
+    },
+    {
+      "kecamatan": "Merakurak",
+      "tahun": 2024,
+      "sorotan": "kawasan_industri_strategis",
+      "zona_rtrw": "Zona II (Penyangga Industri Berat & Mineral)",
+      "produk_unggulan": ["Tambang/penyangga semen", "Gas bumi (Sumur Sumber-1A)", "Batik Gedog", "Olahan lele"],
+      "keterangan": "Wilayah penyangga operasional tambang/pabrik semen, pengembangan gas bumi Sumur Sumber-1A (PHE TEJ), sentra Batik Gedog, serta kawasan budidaya dan olahan lele terpadu."
+    },
+    {
+      "kecamatan": "Bancar",
+      "tahun": 2024,
+      "sorotan": "konsentrasi_industri_menengah",
+      "zona_rtrw": "Zona I (Keramik & Pengolahan Perikanan/Pertanian)",
+      "produk_unggulan": ["Pengolahan hasil perikanan", "Industri keramik & pecah belah"],
+      "keterangan": "Termasuk 7 kecamatan konsentrasi industri menengah selain Plumpang (Kajian Pemkab Tuban 2024) dan Zona I industri pesisir dalam RTRW."
+    },
+    {
+      "kecamatan": "Palang",
+      "tahun": 2024,
+      "sorotan": "konsentrasi_industri_menengah",
+      "zona_rtrw": "Zona III (Pengolahan & Pesisir Perikanan)",
+      "produk_unggulan": ["Pengolahan hasil laut", "Batik tulis (Gesikharjo)"],
+      "keterangan": "Termasuk 7 kecamatan konsentrasi industri menengah selain Plumpang (Kajian Pemkab Tuban 2024), sentra perikanan pesisir, dan perajin batik tulis."
+    },
+    {
+      "kecamatan": "Semanding",
+      "tahun": 2024,
+      "sorotan": "konsentrasi_industri_menengah",
+      "zona_rtrw": "Zona III (Pengolahan Batu Kapur & Pendukung)",
+      "produk_unggulan": ["Pengolahan batu kapur", "IKM pangan & jasa"],
+      "keterangan": "Termasuk 7 kecamatan konsentrasi industri menengah selain Plumpang (Kajian Pemkab Tuban 2024) dan Zona III pengembangan industri."
+    },
+    {
+      "kecamatan": "Rengel",
+      "tahun": 2024,
+      "sorotan": "konsentrasi_industri_menengah",
+      "zona_rtrw": "Zona III (Pengolahan & Kriya Lokal)",
+      "produk_unggulan": ["Kerajinan gerabah (Ngadirejo)", "Produk IKM/Ekraf Sawahan"],
+      "keterangan": "Termasuk 7 kecamatan konsentrasi industri menengah selain Plumpang (Kajian Pemkab Tuban 2024), memiliki sentra gerabah Dusun Jetis Ngadirejo dan gerai IKM/Ekraf di Sawahan."
+    },
+    {
+      "kecamatan": "Widang",
+      "tahun": 2024,
+      "sorotan": "konsentrasi_industri_menengah",
+      "zona_rtrw": "Zona III (Pendukung Agro & Perikanan)",
+      "produk_unggulan": ["Industri hasil tembakau (MPS Widang)", "Olahan perikanan air tawar/bandeng", "Pendukung agroindustri"],
+      "keterangan": "Termasuk 7 kecamatan konsentrasi industri menengah selain Plumpang (Kajian Pemkab Tuban 2024), lokasi MPS Widang (PT Warahma Biki Makmur — mitra PT HM Sampoerna Tbk), dan sentra perikanan budidaya."
+    },
+    {
+      "kecamatan": "Grabagan",
+      "tahun": 2024,
+      "sorotan": "konsentrasi_industri_menengah",
+      "zona_rtrw": "Kawasan Peruntukan IKM & Industri Menengah",
+      "produk_unggulan": ["IKM makanan & pengolahan hasil pertanian"],
+      "keterangan": "Termasuk 7 kecamatan konsentrasi industri menengah selain Plumpang (Kajian Pemkab Tuban 2024)."
+    },
+    {
+      "kecamatan": "Jatirogo",
+      "tahun": 2024,
+      "sorotan": "konsentrasi_industri_menengah",
+      "zona_rtrw": "Kawasan Peruntukan IKM & Industri Menengah",
+      "produk_unggulan": ["Olahan jagung/marning & keripik", "IKM agro"],
+      "keterangan": "Termasuk 7 kecamatan konsentrasi industri menengah selain Plumpang (Kajian Pemkab Tuban 2024) dan sentra pengolahan hasil pertanian."
+    },
+    {
+      "kecamatan": "Soko",
+      "tahun": 2024,
+      "sorotan": "sentra_energi_migas",
+      "zona_rtrw": "Wilayah Operasi Hulu Migas",
+      "produk_unggulan": ["Minyak & gas bumi (Sukowati, Mudi & West Mudi)"],
+      "keterangan": "Lokasi Central Processing Area (CPA) Sukowati Field (PT Pertamina EP) di Desa Rahayu serta wilayah operasi Lapangan Mudi (Rahayu) dan West Mudi (Jegulo) oleh PHE Tuban East Java."
+    },
+    {
+      "kecamatan": "Tuban",
+      "tahun": 2024,
+      "sorotan": "sentra_ikm_unggulan",
+      "zona_rtrw": "Pusat Perdagangan, Jasa & IKM",
+      "produk_unggulan": ["Batik tulis (Sumurgung)", "Ikan asap (Plaza Ikan Karangsari)", "IKM makanan & minuman"],
+      "keterangan": "Pusat pemerintahan dan perdagangan kabupaten dengan sentra kerajinan batik tulis di Desa Sumurgung dan sentra pengolahan ikan asap di Plaza Ikan, Kelurahan Karangsari."
+    },
+    {
+      "kecamatan": "Parengan",
+      "tahun": 2024,
+      "sorotan": "sentra_ikm_unggulan",
+      "zona_rtrw": "Kawasan IKM Kerajinan Pedesaan",
+      "produk_unggulan": ["Kerajinan gerabah tradisional (Selogabus)"],
+      "keterangan": "Memiliki sentra tradisional kerajinan gerabah/tanah liat di Desa Selogabus."
+    },
+    {
+      "kecamatan": "Senori",
+      "tahun": 2024,
+      "sorotan": "sentra_energi_migas",
+      "zona_rtrw": "Wilayah Kerja Hulu Migas & IKM Pedesaan",
+      "produk_unggulan": ["Minyak & gas bumi (Lapangan Tapen)", "IKM rumah tangga & pangan"],
+      "keterangan": "Lokasi Lapangan Migas Tapen (Dusun Tapen, Desa Sidoharjo) yang dioperasikan PT Pertamina EP Asset 4 / Zona 11 Field Cepu (sumur Tapen-01 s.d. Tapen-06 & Tapen B2), serta usaha mikro/rumah tangga lokal."
+    },
+    {
+      "kecamatan": "Montong",
+      "tahun": 2024,
+      "sorotan": "sentra_ikm_unggulan",
+      "zona_rtrw": "Kawasan Karst & IKM Pengolahan Pedesaan",
+      "produk_unggulan": ["Kerajinan bambu (Guwoterus)", "Olahan kedelai/tempe (Pakel)", "Olahan talas (Nguluhan)", "Potensi batu kapur"],
+      "keterangan": "Memiliki sentra kerajinan bambu terintegrasi Desa Wisata Guwoterus (SIDITA Disbudpar Jatim), IKM pengolahan tempe/kedelai di Desa Pakel (ITS), pengolahan umbi talas di Desa Nguluhan (Unirow), serta potensi batuan kapur karst."
+    },
+    {
+      "kecamatan": "Singgahan",
+      "tahun": 2024,
+      "sorotan": "sentra_ikm_unggulan",
+      "zona_rtrw": "Kawasan IKM Kerajinan & Olahan Pangan",
+      "produk_unggulan": ["Batik Gedog & olahan tembakau (Binangun)", "Olahan pangan tradisional (Saringembat)"],
+      "keterangan": "Desa Binangun tercatat memiliki potensi Batik Gedog Tuban dan produk tembakau unggulan; Desa Saringembat aktif mengembangkan UMKM olahan makanan dan kerajinan lokal."
+    },
+    {
+      "kecamatan": "Bangilan",
+      "tahun": 2024,
+      "sorotan": "ikm_agro_mikro",
+      "zona_rtrw": "Pusat Lokal Pengolahan Hasil Pertanian",
+      "produk_unggulan": ["Pengolahan hasil pertanian & pangan", "Aktivitas sumur migas (Kumpulrejo)"],
+      "keterangan": "Dalam penataan wilayah Pemkab Tuban diarahkan sebagai pusat perdagangan, jasa, dan pengolahan hasil pertanian. Terdapat pula aktivitas servis/pengeboran sumur migas KKKS Pertamina EP di sekitar Desa Kumpulrejo."
+    },
+    {
+      "kecamatan": "Kenduruan",
+      "tahun": 2024,
+      "sorotan": "ikm_agro_mikro",
+      "zona_rtrw": "Kawasan Pertanian & IKM Skala Mikro",
+      "produk_unggulan": ["Olahan hasil bumi & ubi kayu", "Industri rumah tangga skala mikro"],
+      "keterangan": "Wilayah agraris/perbukitan di barat Kabupaten Tuban tanpa kawasan industri berat dalam sumber terbuka; aktivitas ekonomi didominasi usaha mikro, perdagangan lokal, dan pengolahan hasil pertanian/pangan rumah tangga."
+    }
+  ],
+  "objek_industri": [
+    {
+      "id": "ind-sig",
+      "nama": "PT Semen Indonesia (Persero) Tbk — Pabrik Tuban",
+      "kategori": "industri_besar",
+      "subsektor": "Semen & Bahan Bangunan",
+      "desa_kelurahan": "Sumberarum",
+      "kecamatan": "Kerek",
+      "kapasitas_skala": "13,5 juta ton semen/tahun (Plant Tuban 1–4)",
+      "status": "Beroperasi",
+      "lat": -6.863436,
+      "lng": 111.91451,
+      "sumber": "PT Semen Indonesia (Persero) Tbk (sig.id)",
+      "koordinat_sumber": "maptons.com (Main Office / Plant Kerek)"
+    },
+    {
+      "id": "ind-sbi",
+      "nama": "PT Solusi Bangun Indonesia Tbk — Pabrik Tuban",
+      "kategori": "industri_besar",
+      "subsektor": "Semen & Bahan Bangunan",
+      "desa_kelurahan": "Merkawang (area Glondonggede)",
+      "kecamatan": "Tambakboyo",
+      "kapasitas_skala": "3,6 juta ton semen/tahun; dermaga ekspor hingga 1 juta ton/tahun",
+      "status": "Beroperasi",
+      "lat": -6.813825,
+      "lng": 111.885627,
+      "sumber": "PT Solusi Bangun Indonesia Tbk (solusibangunindonesia.com) & SIG (sig.id)",
+      "koordinat_sumber": "maptons.com (Area Pabrik Tuban)"
+    },
+    {
+      "id": "ind-utsg",
+      "nama": "PT United Tractors Semen Gresik (UTSG)",
+      "kategori": "industri_besar",
+      "subsektor": "Jasa Pertambangan & Pendukung Semen",
+      "desa_kelurahan": "Sumberarum",
+      "kecamatan": "Kerek",
+      "kapasitas_skala": "Workshop & operasional kuari pendukung SIG Tuban",
+      "status": "Beroperasi",
+      "lat": -6.8686834,
+      "lng": 111.9173652,
+      "sumber": "PT UTSG (utsg.co.id)",
+      "koordinat_sumber": "maptons.com (Plus Code 4WJ8+GWH)"
+    },
+    {
+      "id": "ind-kit",
+      "nama": "Kawasan Industri Tuban (KIT)",
+      "kategori": "kawasan_industri",
+      "subsektor": "Kawasan Industri Terpadu (PT KIG / SIG Group)",
+      "desa_kelurahan": "Socorejo, Karangasem & Temaji",
+      "kecamatan": "Jenu",
+      "kapasitas_skala": "Luas ± 233 ha; fasilitas KLIK (BKPM)",
+      "status": "Beroperasi / Pengembangan",
+      "lat": -6.7898939,
+      "lng": 111.9081337,
+      "sumber": "PT Kawasan Industri Gresik (kig.co.id) & SINFRA Jatim",
+      "koordinat_sumber": "SINFRA Pemerintah Provinsi Jawa Timur (jatimprov.go.id)"
+    },
+    {
+      "id": "ind-tppi",
+      "nama": "PT Trans-Pacific Petrochemical Indotama (TPPI)",
+      "kategori": "industri_besar",
+      "subsektor": "Petrokimia Aromatik & BBM",
+      "desa_kelurahan": "Remen & Tasikharjo",
+      "kecamatan": "Jenu",
+      "kapasitas_skala": "Feedstock ± 100.000 bph; paraxylene hingga 780.000 ton/tahun",
+      "status": "Beroperasi",
+      "lat": -6.77,
+      "lng": 111.95,
+      "sumber": "PT TPPI (tppi.co.id) & Pertamina Group",
+      "koordinat_sumber": "Referensi koordinat kawasan kilang TPPI Jenu (researchgate.net); dekat Jetty TPPI 06°45'47\"S 111°57'26\"E"
+    },
+    {
+      "id": "ind-pltu",
+      "nama": "PLTU Tanjung Awar-Awar (PLN Nusantara Power)",
+      "kategori": "energi_migas",
+      "subsektor": "Pembangkit Listrik Tenaga Uap",
+      "desa_kelurahan": "Wadung",
+      "kecamatan": "Jenu",
+      "kapasitas_skala": "700 MW (2 × 350 MW), sistem interkoneksi JAMALI",
+      "status": "Beroperasi",
+      "lat": -6.80523,
+      "lng": 112.002714,
+      "sumber": "PT PLN Nusantara Power (plnnusantarapower.co.id) & BPK RI",
+      "koordinat_sumber": "Dokumen resmi BPK RI (bpk.go.id); ±263 m di sisi pesisir/reklamasi Jenu"
+    },
+    {
+      "id": "ind-grr",
+      "nama": "Proyek Kilang GRR Tuban (PT Pertamina Rosneft)",
+      "kategori": "energi_migas",
+      "subsektor": "Kilang Minyak & Petrokimia Terintegrasi (PSN)",
+      "desa_kelurahan": "Sumurgeneng, Wadung, Kaliuntu, Mentoso & Rawasan",
+      "kecamatan": "Jenu",
+      "kapasitas_skala": "Rencana 300.000 bph; luas lahan ± 821–840 ha",
+      "status": "Proyek Strategis Nasional (Pengembangan)",
+      "lat": -6.8022157,
+      "lng": 111.9643665,
+      "sumber": "PT Pertamina (Persero) (pertamina.com)",
+      "koordinat_sumber": "Pendekatan area Desa Sumurgeneng (maptons.com, Plus Code 5XX7+4P9)"
+    },
+    {
+      "id": "ind-iksg",
+      "nama": "PT Industri Kemasan Semen Gresik (IKSG)",
+      "kategori": "industri_besar",
+      "subsektor": "Kemasan & Kantong Industri",
+      "desa_kelurahan": "Socorejo",
+      "kecamatan": "Jenu",
+      "kapasitas_skala": "Anak usaha SIG; penyedia kantong semen & kemasan industri",
+      "status": "Beroperasi",
+      "lat": -6.7947,
+      "lng": 111.9011,
+      "sumber": "PT IKSG (iksg.co.id)",
+      "koordinat_sumber": "Pendekatan titik wilayah Desa Socorejo, Jenu (Wikipedia: 6°47'41\"S 111°54'04\"E)"
+    },
+    {
+      "id": "ind-cpa-sukowati",
+      "nama": "Pertamina EP Sukowati Field — CPA Rahayu",
+      "kategori": "energi_migas",
+      "subsektor": "Pemrosesan Hulu Minyak & Gas Bumi",
+      "desa_kelurahan": "Rahayu",
+      "kecamatan": "Soko",
+      "kapasitas_skala": "Central Processing Area (CPA) Lapangan Sukowati",
+      "status": "Beroperasi",
+      "lat": -7.10799,
+      "lng": 111.97236,
+      "sumber": "PT Pertamina EP / SKK Migas & publikasi riset UPN Jatim",
+      "koordinat_sumber": "geoview.info (CPA Sukowati Field, Rahayu, Soko)"
+    },
+    {
+      "id": "ikm-batik-margorejo",
+      "nama": "Sentra Batik Tenun Gedog Margorejo",
+      "kategori": "sentra_ikm",
+      "subsektor": "Tekstil, Batik Tulis & Tenun Gedog (ATBM)",
+      "desa_kelurahan": "Margorejo (Dusun Gendong)",
+      "kecamatan": "Kerek",
+      "kapasitas_skala": "Sentra perajin batik & tenun gedog khas Tuban",
+      "status": "Aktif",
+      "lat": -6.8948247,
+      "lng": 111.8614073,
+      "sumber": "Kemenpar (kemenpar.go.id) & SIDITA Disbudpar Jatim",
+      "koordinat_sumber": "SIDITA Disbudpar Provinsi Jawa Timur (Desa Wisata Margorejo)"
+    },
+    {
+      "id": "ikm-gerabah-ngadirejo",
+      "nama": "Sentra Kerajinan Gerabah Ngadirejo",
+      "kategori": "sentra_ikm",
+      "subsektor": "Kriya & Barang Galian Bukan Logam",
+      "desa_kelurahan": "Ngadirejo (Dusun Jetis)",
+      "kecamatan": "Rengel",
+      "kapasitas_skala": "Sentra gerabah tradisional bantaran Bengawan Solo",
+      "status": "Aktif",
+      "lat": -7.0814,
+      "lng": 112.0114,
+      "sumber": "Website Desa Ngadirejo (ngadirejo-rengel.desa.id) & UNESA",
+      "koordinat_sumber": "Pendekatan titik pusat Desa Ngadirejo, Rengel (Wikipedia: 7°04'53\"S 112°00'41\"E)"
+    },
+    {
+      "id": "ikm-gerabah-selogabus",
+      "nama": "Sentra Kerajinan Gerabah Selogabus",
+      "kategori": "sentra_ikm",
+      "subsektor": "Kriya & Barang Galian Bukan Logam",
+      "desa_kelurahan": "Selogabus",
+      "kecamatan": "Parengan",
+      "kapasitas_skala": "Sentra gerabah tradisional (pot & perkakas tanah liat)",
+      "status": "Aktif",
+      "lat": -7.1186,
+      "lng": 111.8642,
+      "sumber": "Kemdiktisaintek & ITS Surabaya",
+      "koordinat_sumber": "Pendekatan titik pusat Desa Selogabus, Parengan (Wikipedia: 7°07'07\"S 111°51'51\"E)"
+    },
+    {
+      "id": "ikm-batik-sumurgung",
+      "nama": "Sentra Batik Tulis Sumurgung",
+      "kategori": "sentra_ikm",
+      "subsektor": "Tekstil & Batik Tulis",
+      "desa_kelurahan": "Sumurgung",
+      "kecamatan": "Tuban",
+      "kapasitas_skala": "Industri rumahan batik tulis (Batik Bongkol)",
+      "status": "Aktif",
+      "lat": -6.8925,
+      "lng": 112.0081,
+      "sumber": "Universitas Trunojoyo Madura & Wikipedia Desa Sumurgung (Tuban)",
+      "koordinat_sumber": "Pendekatan titik pusat Desa Sumurgung, Kec. Tuban (Wikipedia: 6°53'33\"S 112°00'29\"E)"
+    },
+    {
+      "id": "ikm-batik-gesikharjo",
+      "nama": "Sentra Batik Tulis Gesikharjo",
+      "kategori": "sentra_ikm",
+      "subsektor": "Tekstil & Batik Tulis",
+      "desa_kelurahan": "Gesikharjo",
+      "kecamatan": "Palang",
+      "kapasitas_skala": "Sentra IKM batik tulis pesisir",
+      "status": "Aktif",
+      "lat": -6.902888,
+      "lng": 112.136636,
+      "sumber": "Universitas Trunojoyo Madura",
+      "koordinat_sumber": "Pendekatan titik Kantor Kepala Desa Gesikharjo, Palang (BIG/toponim)"
+    },
+    {
+      "id": "ind-mps-widang",
+      "nama": "MPS Widang — PT Warahma Biki Makmur",
+      "kategori": "industri_besar",
+      "subsektor": "Mitra Produksi Sigaret (PT HM Sampoerna Tbk)",
+      "desa_kelurahan": "Minohorejo (Dusun Pandan)",
+      "kecamatan": "Widang",
+      "kapasitas_skala": "Industri padat karya pengolahan hasil tembakau",
+      "status": "Beroperasi",
+      "lat": -6.9953,
+      "lng": 112.1353,
+      "sumber": "DPRD Kabupaten Tuban (dprd-tuban.go.id) & Antara News",
+      "koordinat_sumber": "Pendekatan titik wilayah Desa Minohorejo, Widang (Wikipedia: 6°59'43\"S 112°08'07\"E)"
+    },
+    {
+      "id": "ind-ics-jenggolo",
+      "nama": "PT Istana Cipta Sembada (ICS Group) — Tuban",
+      "kategori": "industri_besar",
+      "subsektor": "Pengolahan Makanan & Udang Beku",
+      "desa_kelurahan": "Jenggolo",
+      "kecamatan": "Jenu",
+      "kapasitas_skala": "Pabrik pengolahan hasil laut / makanan beku (Jl. Raya Merakurak)",
+      "status": "Beroperasi",
+      "lat": -6.8296703,
+      "lng": 112.0055953,
+      "sumber": "SMKN 1 Tuban / direktori industri & lowongan resmi",
+      "koordinat_sumber": "maptons.com (Plus Code 5263+C48, area pabrik Jenggolo)"
+    },
+    {
+      "id": "ind-vub-tuban",
+      "nama": "PT Varia Usaha Beton — Plant BSP Tuban",
+      "kategori": "industri_besar",
+      "subsektor": "Beton Siap Pakai (Ready Mix)",
+      "desa_kelurahan": "Karangasem",
+      "kecamatan": "Jenu",
+      "kapasitas_skala": "Batching plant beton siap pakai (SIG Group)",
+      "status": "Beroperasi",
+      "lat": -6.8161,
+      "lng": 111.9022,
+      "sumber": "PT Varia Usaha Beton (variabeton.com)",
+      "koordinat_sumber": "Pendekatan titik pusat Desa Karangasem, Jenu (Wikipedia: 6°48'58\"S 111°54'08\"E)"
+    },
+    {
+      "id": "ikm-ikan-asap-karangsari",
+      "nama": "Sentra Ikan Asap Plaza Ikan Karangsari",
+      "kategori": "sentra_ikm",
+      "subsektor": "Pengolahan Hasil Perikanan",
+      "desa_kelurahan": "Karangsari",
+      "kecamatan": "Tuban",
+      "kapasitas_skala": "Sentra pengasapan ikan & pemasaran hasil laut pesisir",
+      "status": "Aktif",
+      "lat": -6.8875125,
+      "lng": 112.0528594,
+      "sumber": "Pemerintah Kabupaten Tuban (tubankab.go.id)",
+      "koordinat_sumber": "Plus Code Google Maps 4363+X4X (6P5J4363+X4X, area kompleks Plaza Ikan / Dinas Perikanan)"
+    },
+    {
+      "id": "ikm-kerupuk-pabeyan",
+      "nama": "Sentra Kerupuk Ikan Desa Pabeyan",
+      "kategori": "sentra_ikm",
+      "subsektor": "Pengolahan Hasil Perikanan (Makanan Ringan)",
+      "desa_kelurahan": "Pabeyan (Pabean)",
+      "kecamatan": "Tambakboyo",
+      "kapasitas_skala": "Industri rumahan nelayan (rata-rata 5–8 pekerja/unit)",
+      "status": "Aktif",
+      "lat": -6.802428,
+      "lng": 111.83666,
+      "sumber": "Pemerintah Kabupaten Tuban (tubankab.go.id)",
+      "koordinat_sumber": "Pendekatan titik Kantor Kepala Desa Pabeyan, Tambakboyo (BIG/toponim)"
+    },
+    {
+      "id": "ikm-bambu-kebomlati",
+      "nama": "Sentra Anyaman Bambu Kebomlati",
+      "kategori": "sentra_ikm",
+      "subsektor": "Kerajinan Anyaman Bambu",
+      "desa_kelurahan": "Kebomlati (Dusun Mlaten)",
+      "kecamatan": "Plumpang",
+      "kapasitas_skala": "Sentra turun-temurun & desa wisata edukasi anyaman bambu",
+      "status": "Aktif",
+      "lat": -7.09778,
+      "lng": 112.12278,
+      "sumber": "RRI, iNews, JatimNow & BlokTuban",
+      "koordinat_sumber": "Pendekatan titik pusat Desa Kebomlati, Plumpang (Wikipedia: 7°05'52\"S 112°07'22\"E)"
+    },
+    {
+      "id": "ikm-kapur-plumpang",
+      "nama": "Klaster Pengolahan Batu Kapur Plumpang",
+      "kategori": "sentra_ikm",
+      "subsektor": "Barang Galian Bukan Logam (Kapur Tohor & Dolomit)",
+      "desa_kelurahan": "Plumpang & Trutup",
+      "kecamatan": "Plumpang",
+      "kapasitas_skala": "Klaster unit pengolahan kapur aktif, quick lime & dolomit (mis. CV Subur Abadi, CV Putra Lima Jaya, CV Henzco Supply)",
+      "status": "Beroperasi",
+      "lat": -7.0433,
+      "lng": 112.1089,
+      "sumber": "Direktori industri B2B (indonetwork.co.id & henzcosupply.com)",
+      "koordinat_sumber": "Pendekatan titik pusat Kecamatan Plumpang (Wikipedia: 7°02'36\"S 112°06'32\"E)"
+    },
+    {
+      "id": "ind-fuel-terminal",
+      "nama": "Fuel Terminal Tuban (PT Pertamina Patra Niaga)",
+      "kategori": "energi_migas",
+      "subsektor": "Terminal BBM & Infrastruktur Distribusi Energi",
+      "desa_kelurahan": "Remen",
+      "kecamatan": "Jenu",
+      "kapasitas_skala": "Luas ± 60 ha; tangki timbun ± 350.000–450.000 KL; SPM 35.000 & 150.000 DWT",
+      "status": "Beroperasi",
+      "lat": -6.7749707,
+      "lng": 111.955477,
+      "sumber": "PT Pertamina Patra Niaga, RRI, SindoNews & ptkoneport.com",
+      "koordinat_sumber": "maptons.com (Area Fuel Terminal Tuban, Remen, Jenu)"
+    },
+    {
+      "id": "ind-tersus-sig",
+      "nama": "Terminal Khusus (Pelabuhan) PT Semen Indonesia Tuban",
+      "kategori": "kawasan_industri",
+      "subsektor": "Pelabuhan Khusus & Logistik Ekspor Semen",
+      "desa_kelurahan": "Socorejo (perairan pesisir)",
+      "kecamatan": "Jenu",
+      "kapasitas_skala": "Kapasitas sandar ditingkatkan hingga 50.000 DWT; tube conveyor 4,1 km",
+      "status": "Beroperasi / Pengembangan",
+      "lat": -6.785,
+      "lng": 111.8975,
+      "sumber": "PT Semen Indonesia (sig.id), Kemenhub & SILOG (PT Varia Usaha Bahari)",
+      "koordinat_sumber": "wikimapia.org (6°47'06\"S 111°53'51\"E); ±357 m di lepas pantai/dermaga Jenu"
+    },
+    {
+      "id": "ikm-rumah-kemasan",
+      "nama": "Rumah Kemasan Kabupaten Tuban (Disnakerin)",
+      "kategori": "pendukung_ikm",
+      "subsektor": "Layanan Kemasan & Pembinaan Industri Terpadu",
+      "desa_kelurahan": "Sidorejo (Jl. Dr. Wahidin Sudirohusodo No. 32)",
+      "kecamatan": "Tuban",
+      "kapasitas_skala": "Unit layanan teknis kemasan & pengembangan produk IKM daerah",
+      "status": "Aktif",
+      "lat": -6.90111,
+      "lng": 112.05038,
+      "sumber": "Disnakerin Kab. Tuban (tubankab.go.id) & Kemenperin (kemenperin.go.id)",
+      "koordinat_sumber": "OpenStreetMap / geoview.info (Disnakerin Kab. Tuban, Plus Code 33X2+H5)"
+    },
+    {
+      "id": "ind-lapangan-tapen",
+      "nama": "Lapangan Migas Tapen (PT Pertamina EP Field Cepu)",
+      "kategori": "energi_migas",
+      "subsektor": "Hulu Minyak & Gas Bumi",
+      "desa_kelurahan": "Sidoharjo (Dusun Tapen)",
+      "kecamatan": "Senori",
+      "kapasitas_skala": "Sumur produksi & delineasi Tapen-01 s.d. Tapen-06 / Tapen B2",
+      "status": "Beroperasi / Eksplorasi",
+      "lat": -7.0378,
+      "lng": 111.7461,
+      "sumber": "Antara News, CNN Indonesia, Dunia Energi & Kumparan",
+      "koordinat_sumber": "Pendekatan titik wilayah Desa Sidoharjo, Senori (Wikipedia: 7°02'16\"S 111°44'46\"E)"
+    },
+    {
+      "id": "ind-sumur-kumpulrejo",
+      "nama": "Area Sumur Migas Kumpulrejo (KKKS Pertamina EP)",
+      "kategori": "energi_migas",
+      "subsektor": "Aktivitas Pengeboran & Servis Sumur Migas",
+      "desa_kelurahan": "Kumpulrejo",
+      "kecamatan": "Bangilan",
+      "kapasitas_skala": "Operasional servis & pengeboran sumur migas KKKS",
+      "status": "Aktif / Operasional Berkala",
+      "lat": -6.92582,
+      "lng": 111.74498,
+      "sumber": "Ketik.com & Times Indonesia",
+      "koordinat_sumber": "Pendekatan titik wilayah Desa Kumpulrejo, Bangilan (Wikipedia: 6°55'33\"S 111°44'42\"E)"
+    },
+    {
+      "id": "ikm-bambu-guwoterus",
+      "nama": "Sentra Kerajinan Bambu Guwoterus",
+      "kategori": "sentra_ikm",
+      "subsektor": "Kerajinan Anyaman & Olahan Bambu",
+      "desa_kelurahan": "Guwoterus",
+      "kecamatan": "Montong",
+      "kapasitas_skala": "Sentra kerajinan bambu terintegrasi Desa Wisata Guwoterus",
+      "status": "Aktif",
+      "lat": -6.9622,
+      "lng": 111.885,
+      "sumber": "SIDITA Disbudpar Jatim & WisataTuban",
+      "koordinat_sumber": "Pendekatan titik Mata Air Krawak / Desa Guwoterus, Montong (Wikipedia: 6°57'44\"S 111°53'06\"E)"
+    },
+    {
+      "id": "ikm-batik-binangun",
+      "nama": "Sentra Batik Gedog & Olahan Desa Binangun",
+      "kategori": "sentra_ikm",
+      "subsektor": "Tekstil (Batik Gedog) & Produk Tembakau",
+      "desa_kelurahan": "Binangun",
+      "kecamatan": "Singgahan",
+      "kapasitas_skala": "Potensi kerajinan batik gedog & olahan komoditas lokal desa",
+      "status": "Aktif",
+      "lat": -7.0228,
+      "lng": 111.7689,
+      "sumber": "Website Resmi Desa Binangun (binangun-singgahan.desa.id)",
+      "koordinat_sumber": "Pendekatan titik pusat Desa Binangun, Singgahan (Wikipedia: 7°01'22\"S 111°46'08\"E)"
     }
   ]
 }

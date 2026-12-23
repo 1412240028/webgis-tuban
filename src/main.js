@@ -128,15 +128,19 @@ const geoCache = {};
 
 let selectedLayer = null;
 let selectedDestination = null;
+let selectedIndustryObject = null;
 let fullBounds = null;
 let currentBasemapKey = 'positron';
 let currentBasemapGroup = null;
 let labelsVisible = false;
+let industryPointsVisible = true;
+let industryCategoryFilter = 'semua';
 let tourismPointsVisible = true;
 let searchActiveIndex = -1;
 let currentSearchItems = [];
 let districtNames = [];
 const districtLabelLayer = L.layerGroup();
+const industryMarkerMap = new Map();
 const tourismMarkerMap = new Map();
 
 // ========================================
@@ -167,6 +171,8 @@ const statDestinations = document.getElementById('stat-destinations');
 const statActiveLayer = document.getElementById('stat-active-layer');
 
 const toggleLabelsInput = document.getElementById('toggle-labels');
+const toggleIndustryPointsInput = document.getElementById('toggle-industry-points');
+const industryPointsRow = document.getElementById('industry-points-row');
 const toggleTourismPointsInput = document.getElementById('toggle-tourism-points');
 const tourismPointsRow = document.getElementById('tourism-points-row');
 
@@ -532,22 +538,56 @@ const fishery = createQuantileSector({
 });
 
 // ========================================
-// SEKTOR: INDUSTRI (data parsial)
+// SEKTOR: INDUSTRI (zonasi + IKM + titik industri)
 // ========================================
 
 const INDUSTRY_HIGHLIGHTS = {
   industri_kecil_terbanyak: {
     color: '#ea580c',
-    label: 'Industri kecil terbanyak',
+    label: 'IKM kecil terbanyak (2017)',
     describe: (item) =>
       `Industri kecil: ${formatNumber(item.industri_kecil_unit)} unit (terbanyak di Kabupaten Tuban)`,
   },
   industri_menengah_terbanyak: {
     color: '#7c3aed',
-    label: 'Industri menengah terbanyak',
+    label: 'IKM menengah terbanyak (2017)',
     describe: (item) =>
       `Industri menengah: ${formatNumber(item.industri_menengah_unit)} unit (terbanyak di Kabupaten Tuban)`,
   },
+  kawasan_industri_strategis: {
+    color: '#0f766e',
+    label: 'Kawasan industri strategis',
+    describe: (item) => item.keterangan || 'Koridor industri berat, semen, petrokimia & pelabuhan.',
+  },
+  konsentrasi_industri_menengah: {
+    color: '#f59e0b',
+    label: 'Konsentrasi industri menengah',
+    describe: (item) =>
+      item.keterangan || 'Termasuk dalam 7 kecamatan konsentrasi industri menengah (kajian 2024).',
+  },
+  sentra_energi_migas: {
+    color: '#dc2626',
+    label: 'Sentra energi & hulu migas',
+    describe: (item) => item.keterangan || 'Lokasi fasilitas pemrosesan hulu minyak dan gas bumi.',
+  },
+  sentra_ikm_unggulan: {
+    color: '#fb923c',
+    label: 'Sentra IKM unggulan',
+    describe: (item) => item.keterangan || 'Sentra kerajinan dan IKM unggulan lokal.',
+  },
+  ikm_agro_mikro: {
+    color: '#94a3b8',
+    label: 'IKM mikro & pengolahan pangan',
+    describe: (item) => item.keterangan || 'Dominasi industri rumah tangga dan pengolahan hasil pertanian skala mikro.',
+  },
+};
+
+const INDUSTRY_OBJECT_CATEGORIES = {
+  industri_besar: { color: '#b91c1c', label: 'Industri besar' },
+  kawasan_industri: { color: '#0f766e', label: 'Kawasan industri' },
+  energi_migas: { color: '#d97706', label: 'Energi & migas' },
+  sentra_ikm: { color: '#c2410c', label: 'Sentra IKM' },
+  pendukung_ikm: { color: '#0369a1', label: 'Pendukung IKM' },
 };
 
 const industry = {
@@ -557,15 +597,18 @@ const industry = {
   checkboxId: 'industry-layer',
   hoverColor: '#7c2d12',
   legend: {
-    title: 'Industri Kecil & Menengah',
-    description: 'Sorotan sebaran IKM. Data per kecamatan masih bersifat parsial.',
-    note: 'Kecamatan abu-abu belum memiliki data rinci per kecamatan, bukan berarti tidak ada industri.',
+    title: 'Industri & Sentra IKM',
+    description: 'Klasifikasi seluruh 20 kecamatan (RTRW, kajian resmi & riset), industri strategis, serta sentra IKM terverifikasi.',
+    note: 'Rincian unit IKM terbaru untuk 20 kecamatan belum dirilis terbuka; warna abu-abu kebiruan menunjukkan dominasi IKM mikro/pengolahan pangan rumah tangga.',
   },
 
   active: false,
   loaded: false,
   items: new Map(),
+  objects: [],
+  objectsByDistrict: new Map(),
   meta: {},
+  markers: null,
 
   item(name) {
     return this.items.get(normalizeName(name));
@@ -581,7 +624,18 @@ const industry = {
 
   tooltipValue(name) {
     const h = this.highlightOf(name);
-    return h ? h.label : 'Data parsial belum tersedia';
+    const count = (this.objectsByDistrict.get(normalizeName(name)) || []).length;
+    const base = h ? h.label : 'Belum ada klasifikasi rinci';
+    return count > 0 ? `${base} · ${count} titik` : base;
+  },
+
+  hasCoordinates(o) {
+    return (
+      o.lat != null &&
+      o.lng != null &&
+      Number.isFinite(Number(o.lat)) &&
+      Number.isFinite(Number(o.lng))
+    );
   },
 
   async load() {
@@ -592,12 +646,104 @@ const industry = {
 
     this.meta = json;
     this.items.clear();
+    this.objectsByDistrict.clear();
 
     json.data.forEach((item) => {
       if (item.kecamatan) this.items.set(normalizeName(item.kecamatan), item);
     });
 
+    this.objects = Array.isArray(json.objek_industri)
+      ? json.objek_industri.filter((o) => o.nama && o.kecamatan)
+      : [];
+
+    this.objects.forEach((o) => {
+      const key = normalizeName(o.kecamatan);
+      const list = this.objectsByDistrict.get(key) || [];
+      list.push(o);
+      this.objectsByDistrict.set(key, list);
+    });
+
+    this.buildMarkers();
     this.loaded = true;
+  },
+
+  buildMarkers() {
+    this.markers = L.layerGroup();
+    industryMarkerMap.clear();
+
+    const renderer = L.svg({ pane: 'industry-points' });
+
+    this.objects
+      .filter(
+        (o) =>
+          this.hasCoordinates(o) &&
+          (industryCategoryFilter === 'semua' || o.kategori === industryCategoryFilter)
+      )
+      .forEach((o) => {
+        const cat = INDUSTRY_OBJECT_CATEGORIES[o.kategori] || {
+          color: '#c2410c',
+          label: 'Industri',
+        };
+        const radius = o.kategori === 'sentra_ikm' || o.kategori === 'pendukung_ikm' ? 5.5 : 7;
+
+        const marker = L.circleMarker([Number(o.lat), Number(o.lng)], {
+          renderer,
+          pane: 'industry-points',
+          radius,
+          color: '#ffffff',
+          weight: isLiteMode ? 1.2 : 1.8,
+          fillColor: cat.color,
+          fillOpacity: 0.94,
+        });
+
+        if (!isLiteMode) {
+          marker.bindTooltip(
+            `${escapeHTML(o.nama)}<span class="district-tooltip-val">${escapeHTML(cat.label)} · ${escapeHTML(o.subsektor ?? '')}</span>`,
+            { direction: 'top', offset: [0, -radius], className: 'district-tooltip' }
+          );
+        }
+
+        marker.bindPopup(() => buildIndustryObjectPopup(o), {
+          autoPanPadding: [30, 30],
+          maxWidth: 290,
+        });
+
+        marker.on('click', () => {
+          focusIndustryObject(o, { zoom: false, popup: false });
+        });
+
+        marker.addTo(this.markers);
+        industryMarkerMap.set(o.id, marker);
+      });
+  },
+
+  syncPointsVisibility() {
+    if (!this.markers) return;
+    if (this.active && industryPointsVisible) {
+      this.markers.addTo(map);
+    } else {
+      this.markers.remove();
+    }
+  },
+
+  onToggle(active) {
+    if (industryPointsRow) industryPointsRow.hidden = !active;
+    this.syncPointsVisibility();
+  },
+
+  filteredObjects() {
+    if (industryCategoryFilter === 'semua') return this.objects;
+    return this.objects.filter((o) => o.kategori === industryCategoryFilter);
+  },
+
+  applyCategoryFilter(category) {
+    industryCategoryFilter = category;
+    this.markers?.remove();
+    this.buildMarkers();
+    this.syncPointsVisibility();
+    if (!selectedLayer && !selectedIndustryObject && !selectedDestination) {
+      renderEmptyState();
+    }
   },
 
   summaryYears() {
@@ -607,11 +753,28 @@ const industry = {
   legendHTML() {
     const used = new Set([...this.items.values()].map((item) => item.sorotan));
 
-    const rows = Object.entries(INDUSTRY_HIGHLIGHTS)
+    const areaRows = Object.entries(INDUSTRY_HIGHLIGHTS)
       .filter(([key]) => used.has(key))
       .map(([, h]) => legendRow(h.color, h.label, ''));
 
-    rows.push(legendRow(NO_DATA_COLOR, 'Belum ada data kecamatan', ''));
+    if (this.items.size < 20) {
+      areaRows.push(legendRow(NO_DATA_COLOR, 'Belum ada klasifikasi', ''));
+    }
+
+    const pointRows = Object.entries(INDUSTRY_OBJECT_CATEGORIES)
+      .filter(([key]) => this.objects.some((o) => o.kategori === key))
+      .map(
+        ([, c]) => `
+          <div class="potential-legend-item">
+            <span class="legend-marker-dot" style="background:${c.color}"></span>
+            <span>${escapeHTML(c.label)}</span>
+          </div>`
+      );
+
+    const macro = this.meta.indikator_makro || {};
+    const merekList = Array.isArray(macro.fasilitasi_merek_ikm)
+      ? [...macro.fasilitasi_merek_ikm].sort((a, b) => b.tahun - a.tahun)[0]
+      : null;
 
     const summary = this.summaryYears()
       .map(
@@ -624,33 +787,94 @@ const industry = {
       .join('');
 
     return `
-      ${rows.join('')}
+      ${areaRows.join('')}
+      ${
+        pointRows.length
+          ? `<div class="legend-section-gap">
+              <span class="legend-summary-label">Titik Objek (${this.objects.length})</span>
+              <div class="legend-items" style="margin-top:4px">${pointRows.join('')}</div>
+            </div>`
+          : ''
+      }
       <div class="legend-summary">
         <span class="legend-summary-label">Ringkasan Kabupaten</span>
         ${summary}
-        <small class="data-source">Sumber total kabupaten: RPJMD Kabupaten Tuban 2025–2029.</small>
+        ${
+          macro.kontribusi_pdrb_persen != null
+            ? `<div class="legend-summary-row">
+                <span>PDRB Industri Pengolahan</span>
+                <strong>${Number(macro.kontribusi_pdrb_persen).toLocaleString('id-ID')}%</strong>
+              </div>`
+            : ''
+        }
+        ${
+          macro.pertumbuhan_pdrb_2024_persen != null
+            ? `<div class="legend-summary-row">
+                <span>Pertumbuhan PDRB 2024</span>
+                <strong>+${Number(macro.pertumbuhan_pdrb_2024_persen).toLocaleString('id-ID')}%</strong>
+              </div>`
+            : ''
+        }
+        ${
+          merekList
+            ? `<div class="legend-summary-row">
+                <span>Fasilitasi merek IKM ${escapeHTML(merekList.tahun)}</span>
+                <strong>${formatNumber(merekList.kuota_ikm)} IKM</strong>
+              </div>`
+            : ''
+        }
+        <small class="data-source">Sumber: Perda Kab. Tuban No. 2/2023, RPJMD 2025–2029, LKjIP 2024, Disnakerin &amp; situs resmi perusahaan.</small>
       </div>
+    `;
+  },
+
+  objectListHTML(list, interactive) {
+    return `
+      <ul class="object-list">
+        ${list
+          .map((o) => {
+            const cat = INDUSTRY_OBJECT_CATEGORIES[o.kategori] || { label: 'Industri' };
+            const inner = `
+              <span class="object-list-name">${escapeHTML(o.nama)}<em>${escapeHTML(cat.label)} &middot; ${escapeHTML(o.subsektor ?? '-')}</em></span>
+            `;
+            if (interactive) {
+              return `<li><button type="button" class="object-list-btn is-industry" data-ind-id="${escapeHTML(o.id)}">${inner}</button></li>`;
+            }
+            return `<li><div class="object-list-static">${inner}</div></li>`;
+          })
+          .join('')}
+      </ul>
     `;
   },
 
   detailHTML(name, variant) {
     const item = this.item(name);
     const highlight = this.highlightOf(name);
+    const objs = this.objectsByDistrict.get(normalizeName(name)) || [];
     const latest = this.summaryYears()[0];
-    const source = 'Kajian Pengembangan Kompetensi Industri Kabupaten Tuban (2024); peta sebaran data 2017.';
+    const macro = this.meta.indikator_makro || {};
+    const source = 'Perda No. 2/2023, RPJMD 2025–2029, Kajian Pengembangan Kompetensi Industri (2024) &amp; RTRW Kab. Tuban.';
 
     if (!item || !highlight) {
       return variant === 'popup'
         ? `
           <div class="popup-divider"></div>
-          <p class="popup-section-title">Industri (IKM)</p>
-          <p>Data jumlah IKM per kecamatan belum tersedia.</p>
-          ${latest ? `<small>Total Kabupaten Tuban ${escapeHTML(latest.tahun)}: ${formatNumber(latest.jumlah_ikm)} IKM.</small>` : ''}`
+          <p class="popup-section-title">Industri &amp; IKM</p>
+          <p>Belum ada klasifikasi sorotan atau data unit IKM per kecamatan.</p>
+          ${latest ? `<small>Total Kab. Tuban ${escapeHTML(latest.tahun)}: ${formatNumber(latest.jumlah_ikm)} IKM (PDRB ${Number(macro.kontribusi_pdrb_persen ?? 0).toLocaleString('id-ID')}%).</small>` : ''}`
         : `
           <div class="sector-block">
-            <div class="sector-block-title"><span>Industri (IKM)</span></div>
-            <p class="detail-text">Data jumlah IKM per kecamatan belum tersedia untuk wilayah ini.</p>
-            ${latest ? `<div class="kv-table"><div class="kv-row"><span>Total Kab. Tuban (${escapeHTML(latest.tahun)})</span><strong>${formatNumber(latest.jumlah_ikm)} unit</strong></div></div>` : ''}
+            <div class="sector-block-title"><span>Industri &amp; IKM</span></div>
+            <p class="detail-text">Belum ada klasifikasi sorotan atau data unit IKM rinci per kecamatan untuk wilayah ini.</p>
+            ${
+              latest
+                ? `<div class="kv-table">
+                    <div class="kv-row"><span>Total IKM Kab. Tuban (${escapeHTML(latest.tahun)})</span><strong>${formatNumber(latest.jumlah_ikm)} unit</strong></div>
+                    ${macro.kontribusi_pdrb_persen != null ? `<div class="kv-row"><span>Kontribusi PDRB</span><strong>${Number(macro.kontribusi_pdrb_persen).toLocaleString('id-ID')}%</strong></div>` : ''}
+                    ${macro.pertumbuhan_pdrb_2024_persen != null ? `<div class="kv-row"><span>Pertumbuhan 2024</span><strong>+${Number(macro.pertumbuhan_pdrb_2024_persen).toLocaleString('id-ID')}%</strong></div>` : ''}
+                  </div>`
+                : ''
+            }
             <small class="data-source">Sumber: ${source}</small>
           </div>`;
     }
@@ -658,8 +882,10 @@ const industry = {
     if (variant === 'popup') {
       return `
         <div class="popup-divider"></div>
-        <p class="popup-section-title">Industri &middot; Data ${escapeHTML(item.tahun)}</p>
-        <p>${highlight.describe(item)}</p>
+        <p class="popup-section-title">Industri &middot; ${escapeHTML(highlight.label)}</p>
+        <p>${escapeHTML(highlight.describe(item))}</p>
+        ${item.zona_rtrw ? `<p><strong>Zona RTRW:</strong> ${escapeHTML(item.zona_rtrw)}</p>` : ''}
+        ${objs.length ? `<p><strong>Titik terdata:</strong> ${objs.length} lokasi</p>${this.objectListHTML(objs, false)}` : ''}
         <small>Sumber: ${source}</small>
       `;
     }
@@ -667,10 +893,39 @@ const industry = {
     return `
       <div class="sector-block">
         <div class="sector-block-title">
-          <span>Industri (Data ${escapeHTML(item.tahun)})</span>
+          <span>Industri (${escapeHTML(item.tahun)})</span>
           ${classBadgeHTML(highlight.color, highlight.label)}
         </div>
-        <p class="detail-text">${highlight.describe(item)}</p>
+        ${
+          item.industri_kecil_unit != null
+            ? metricBlockHTML('Industri Kecil (Peta 2017)', item.industri_kecil_unit, 'unit', 0, '#ea580c')
+            : ''
+        }
+        ${
+          item.industri_menengah_unit != null
+            ? metricBlockHTML('Industri Menengah (Peta 2017)', item.industri_menengah_unit, 'unit', 0, '#7c3aed')
+            : ''
+        }
+        <p class="detail-text">${escapeHTML(highlight.describe(item))}</p>
+        ${
+          item.zona_rtrw
+            ? `<div class="kv-table"><div class="kv-row"><span>Zona RTRW</span><strong>${escapeHTML(item.zona_rtrw)}</strong></div></div>`
+            : ''
+        }
+        ${
+          Array.isArray(item.produk_unggulan) && item.produk_unggulan.length
+            ? `<div class="chip-list">${item.produk_unggulan.map((p) => `<span class="info-chip">${escapeHTML(p)}</span>`).join('')}</div>`
+            : ''
+        }
+        ${
+          objs.length
+            ? `<div class="sector-block-title" style="margin-top:2px">
+                <span>Objek &amp; Sentra (${objs.length})</span>
+                <span style="font-weight:400;text-transform:none;letter-spacing:0">Klik untuk zoom</span>
+              </div>
+              ${this.objectListHTML(objs, true)}`
+            : ''
+        }
         <small class="data-source">Sumber: ${source}</small>
       </div>
     `;
@@ -1069,9 +1324,11 @@ document.querySelectorAll('.basemap-card').forEach((card) => {
   });
 });
 
-// Titik wisata di pane sendiri agar selalu di atas poligon
+// Titik wisata & industri di pane sendiri agar selalu di atas poligon
 map.createPane('tourism-points');
 map.getPane('tourism-points').style.zIndex = 650;
+map.createPane('industry-points');
+map.getPane('industry-points').style.zIndex = 655;
 
 // Telemetry live coordinates (di-throttle agar ringan di perangkat rendah) & zoom
 map.on('mousemove', (event) => {
@@ -1104,6 +1361,11 @@ function setLabelsVisible(visible) {
 
 toggleLabelsInput?.addEventListener('change', (e) => setLabelsVisible(e.target.checked));
 ctrlLabels?.addEventListener('click', () => setLabelsVisible(!labelsVisible));
+
+toggleIndustryPointsInput?.addEventListener('change', (e) => {
+  industryPointsVisible = e.target.checked;
+  industry.syncPointsVisibility();
+});
 
 toggleTourismPointsInput?.addEventListener('change', (e) => {
   tourismPointsVisible = e.target.checked;
@@ -1191,6 +1453,27 @@ function buildDistrictPopup(layer) {
   `;
 }
 
+function buildIndustryObjectPopup(o) {
+  const cat = INDUSTRY_OBJECT_CATEGORIES[o.kategori] || { label: 'Industri' };
+  const coordsText = industry.hasCoordinates(o)
+    ? `${Number(o.lat).toFixed(5)}, ${Number(o.lng).toFixed(5)}`
+    : '-';
+
+  return `
+    <div class="map-popup">
+      <span class="popup-label is-industry">${escapeHTML(cat.label)}</span>
+      <h3>${escapeHTML(o.nama)}</h3>
+      <div class="popup-divider"></div>
+      <p><strong>Subsektor:</strong> ${escapeHTML(o.subsektor ?? '-')}</p>
+      <p><strong>Lokasi:</strong> ${escapeHTML(o.desa_kelurahan ?? '-')}, Kec. ${escapeHTML(o.kecamatan)}</p>
+      ${o.kapasitas_skala ? `<p><strong>Skala/Kapasitas:</strong> ${escapeHTML(o.kapasitas_skala)}</p>` : ''}
+      ${o.status ? `<p><strong>Status:</strong> ${escapeHTML(o.status)}</p>` : ''}
+      <p><strong>Koordinat:</strong> <span class="kv-mono">${coordsText}</span></p>
+      ${o.sumber ? `<small>Sumber: ${escapeHTML(o.sumber)}</small>` : ''}
+    </div>
+  `;
+}
+
 function buildDestinationPopup(o) {
   const coordsText = tourism.hasCoordinates(o)
     ? `${Number(o.lat).toFixed(5)}, ${Number(o.lng).toFixed(5)}`
@@ -1210,7 +1493,177 @@ function buildDestinationPopup(o) {
   `;
 }
 
+function renderIndustryOverview() {
+  infoDot.hidden = false;
+  const macro = industry.meta.indikator_makro || {};
+  const years = industry.summaryYears();
+  const y24 = years.find((s) => s.tahun === 2024) || years[0];
+  const y23 = years.find((s) => s.tahun === 2023);
+  const deltaPct =
+    y24 && y23 && y23.jumlah_ikm > 0
+      ? (((y24.jumlah_ikm - y23.jumlah_ikm) / y23.jumlah_ikm) * 100).toFixed(1)
+      : null;
+
+  const merekList = Array.isArray(macro.fasilitasi_merek_ikm)
+    ? [...macro.fasilitasi_merek_ikm].sort((a, b) => a.tahun - b.tahun)
+    : [];
+  const maxMerek = Math.max(...merekList.map((m) => Number(m.kuota_ikm) || 0), 1);
+
+  const filtered = industry.filteredObjects();
+  const catPills = [
+    { key: 'semua', label: `Semua (${industry.objects.length})`, color: null },
+    ...Object.entries(INDUSTRY_OBJECT_CATEGORIES)
+      .filter(([key]) => industry.objects.some((o) => o.kategori === key))
+      .map(([key, c]) => ({
+        key,
+        label: `${c.label} (${industry.objects.filter((o) => o.kategori === key).length})`,
+        color: c.color,
+      })),
+  ];
+
+  const regulasi = industry.meta.regulasi_acuan;
+  const karakteristik = Array.isArray(industry.meta.karakteristik_ikm)
+    ? industry.meta.karakteristik_ikm
+    : [];
+  const programs = Array.isArray(industry.meta.program_pembinaan)
+    ? industry.meta.program_pembinaan
+    : [];
+
+  regionInfo.innerHTML = `
+    <div class="inspector-card">
+      <div class="inspector-head">
+        <div class="inspector-head-row">
+          <span class="inspector-kicker is-industry">Ringkasan Sektor Industri</span>
+        </div>
+        <h3>Industri &amp; IKM Tuban</h3>
+        <p class="inspector-sub">Data terverifikasi dari Perda No. 2/2023, RPJMD 2025–2029, LKjIP 2024 &amp; Disnakerin.</p>
+      </div>
+
+      <div class="kpi-grid-2">
+        <div class="kpi-tile">
+          <span class="kpi-tile-label">Total IKM ${y24 ? escapeHTML(y24.tahun) : ''}</span>
+          <strong class="kpi-tile-value">${y24 ? formatNumber(y24.jumlah_ikm) : '-'}</strong>
+          ${deltaPct != null ? `<span class="kpi-tile-sub ${Number(deltaPct) < 0 ? 'is-down' : 'is-up'}">${Number(deltaPct) > 0 ? '+' : ''}${deltaPct.replace('.', ',')}% vs ${y23.tahun}</span>` : ''}
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-tile-label">Kontribusi PDRB</span>
+          <strong class="kpi-tile-value">${macro.kontribusi_pdrb_persen != null ? `${Number(macro.kontribusi_pdrb_persen).toLocaleString('id-ID')}%` : '-'}</strong>
+          <span class="kpi-tile-sub">Industri pengolahan</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-tile-label">Tumbuh 2024</span>
+          <strong class="kpi-tile-value">${macro.pertumbuhan_pdrb_2024_persen != null ? `+${Number(macro.pertumbuhan_pdrb_2024_persen).toLocaleString('id-ID')}%` : '-'}</strong>
+          <span class="kpi-tile-sub">Target RPJMD ${macro.target_pertumbuhan_rpjmd_persen != null ? `${Number(macro.target_pertumbuhan_rpjmd_persen).toLocaleString('id-ID')}%` : '-'}</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-tile-label">Objek Terdata</span>
+          <strong class="kpi-tile-value">${formatNumber(industry.objects.length)}</strong>
+          <span class="kpi-tile-sub">${formatNumber(industry.items.size)}/20 kecamatan</span>
+        </div>
+      </div>
+
+      ${
+        merekList.length
+          ? `<div class="sector-block">
+              <div class="sector-block-title"><span>Fasilitasi Merek IKM (Disnakerin)</span></div>
+              <div class="mini-chart">
+                ${merekList
+                  .map(
+                    (m) => `
+                      <div class="mini-bar-row">
+                        <span class="mini-bar-year">${escapeHTML(m.tahun)}</span>
+                        <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${Math.round((m.kuota_ikm / maxMerek) * 100)}%"></div></div>
+                        <span class="mini-bar-val">${formatNumber(m.kuota_ikm)} IKM</span>
+                      </div>`
+                  )
+                  .join('')}
+              </div>
+            </div>`
+          : ''
+      }
+
+      <div class="sector-block">
+        <div class="sector-block-title">
+          <span>Filter Objek &amp; Sentra</span>
+          <span style="font-weight:400;text-transform:none;letter-spacing:0">${filtered.length} titik</span>
+        </div>
+        <div class="filter-pills" role="group" aria-label="Filter kategori industri">
+          ${catPills
+            .map(
+              (p) => `
+                <button type="button" class="filter-pill ${industryCategoryFilter === p.key ? 'is-active' : ''}" data-ind-cat="${escapeHTML(p.key)}">
+                  ${p.color ? `<span class="filter-pill-dot" style="background:${p.color}"></span>` : ''}
+                  ${escapeHTML(p.label)}
+                </button>`
+            )
+            .join('')}
+        </div>
+        ${industry.objectListHTML(filtered, true)}
+      </div>
+
+      ${
+        programs.length
+          ? `<div class="sector-block">
+              <div class="sector-block-title"><span>Program Pembinaan Daerah</span></div>
+              <div class="program-list">
+                ${programs
+                  .map(
+                    (pr) => `
+                      <div class="program-item">
+                        <strong>${escapeHTML(pr.nama)}</strong>
+                        <span>${escapeHTML(pr.instansi)}</span>
+                        <small>${escapeHTML(pr.fokus)}</small>
+                      </div>`
+                  )
+                  .join('')}
+              </div>
+            </div>`
+          : ''
+      }
+
+      ${
+        karakteristik.length
+          ? `<div class="sector-block">
+              <div class="sector-block-title"><span>Karakteristik IKM</span></div>
+              <ul class="compact-list">
+                ${karakteristik.map((k) => `<li>${escapeHTML(k)}</li>`).join('')}
+              </ul>
+            </div>`
+          : ''
+      }
+
+      ${
+        regulasi
+          ? `<div class="sector-block">
+              <div class="sector-block-title"><span>Regulasi Acuan</span></div>
+              <p class="detail-text">${escapeHTML(regulasi.judul)}</p>
+              <small class="data-source">${escapeHTML(regulasi.lembaran_daerah)} (ditetapkan ${escapeHTML(regulasi.ditetapkan)}).</small>
+            </div>`
+          : ''
+      }
+    </div>
+  `;
+
+  regionInfo.querySelectorAll('[data-ind-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      industry.applyCategoryFilter(btn.dataset.indCat);
+    });
+  });
+
+  regionInfo.querySelectorAll('[data-ind-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const obj = industry.objects.find((o) => o.id === btn.dataset.indId);
+      if (obj) focusIndustryObject(obj, { zoom: true, popup: true });
+    });
+  });
+}
+
 function renderEmptyState() {
+  if (industry.active && industry.loaded) {
+    renderIndustryOverview();
+    return;
+  }
+
   infoDot.hidden = true;
   regionInfo.innerHTML = `
     <div class="empty-state">
@@ -1240,7 +1693,7 @@ function renderDistrictInspector() {
       <div class="inspector-head">
         <div class="inspector-head-row">
           <span class="inspector-kicker">Kecamatan</span>
-          <button type="button" class="inspector-clear" id="inspector-clear-btn">Hapus pilihan</button>
+          <button type="button" class="inspector-clear" id="inspector-clear-btn">${industry.active ? 'Ringkasan industri' : 'Hapus pilihan'}</button>
         </div>
         <h3>${escapeHTML(name)}</h3>
         <p class="inspector-sub">Kab. ${escapeHTML(properties.kab_kota)}, ${escapeHTML(properties.provinsi)}</p>
@@ -1269,6 +1722,92 @@ function renderDistrictInspector() {
       const dest = tourism.objects.find((o) => Number(o.no) === no);
       if (dest) focusDestination(dest, { zoom: true, popup: true });
     });
+  });
+
+  regionInfo.querySelectorAll('[data-ind-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.indId;
+      const obj = industry.objects.find((o) => o.id === id);
+      if (obj) focusIndustryObject(obj, { zoom: true, popup: true });
+    });
+  });
+}
+
+function renderIndustryObjectInspector(o) {
+  infoDot.hidden = false;
+  const cat = INDUSTRY_OBJECT_CATEGORIES[o.kategori] || { color: '#c2410c', label: 'Industri' };
+  const hasCoords = industry.hasCoordinates(o);
+  const coordsStr = hasCoords ? `${Number(o.lat).toFixed(6)}, ${Number(o.lng).toFixed(6)}` : '-';
+  const gmapsUrl = hasCoords
+    ? `https://www.google.com/maps?q=${encodeURIComponent(`${o.lat},${o.lng}`)}`
+    : null;
+
+  regionInfo.innerHTML = `
+    <div class="inspector-card">
+      <div class="inspector-head">
+        <div class="inspector-head-row">
+          <span class="inspector-kicker is-industry">${escapeHTML(cat.label)}</span>
+          <button type="button" class="inspector-clear" id="inspector-ind-back-btn">Kembali ke kec.</button>
+        </div>
+        <h3>${escapeHTML(o.nama)}</h3>
+        <p class="inspector-sub">${escapeHTML(o.desa_kelurahan ?? '-')}, Kec. ${escapeHTML(o.kecamatan)}</p>
+      </div>
+
+      <div class="kv-table">
+        <div class="kv-row">
+          <span>Subsektor</span>
+          <strong>${escapeHTML(o.subsektor ?? '-')}</strong>
+        </div>
+        ${
+          o.kapasitas_skala
+            ? `<div class="kv-row">
+                <span>Skala / Kapasitas</span>
+                <strong>${escapeHTML(o.kapasitas_skala)}</strong>
+              </div>`
+            : ''
+        }
+        ${
+          o.status
+            ? `<div class="kv-row">
+                <span>Status</span>
+                <strong>${escapeHTML(o.status)}</strong>
+              </div>`
+            : ''
+        }
+        <div class="kv-row">
+          <span>Koordinat</span>
+          <strong class="kv-mono">${coordsStr}</strong>
+        </div>
+      </div>
+
+      ${
+        hasCoords
+          ? `<div class="action-row">
+              <button type="button" class="btn-secondary" id="copy-ind-coords-btn">Salin koordinat</button>
+              <a class="btn-secondary" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Buka di Maps</a>
+            </div>`
+          : ''
+      }
+
+      ${o.sumber ? `<small class="data-source"><strong>Sumber data:</strong> ${escapeHTML(o.sumber)}</small>` : ''}
+      ${o.koordinat_sumber ? `<small class="data-source"><strong>Sumber koordinat:</strong> ${escapeHTML(o.koordinat_sumber)}</small>` : ''}
+    </div>
+  `;
+
+  document.getElementById('inspector-ind-back-btn')?.addEventListener('click', () => {
+    selectedIndustryObject = null;
+    selectDistrict(o.kecamatan, { zoom: false, popup: false, openInfo: true });
+  });
+
+  const copyBtn = document.getElementById('copy-ind-coords-btn');
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(coordsStr);
+      copyBtn.textContent = 'Tersalin';
+      setTimeout(() => { copyBtn.textContent = 'Salin koordinat'; }, 1500);
+    } catch {
+      copyBtn.textContent = coordsStr;
+    }
   });
 }
 
@@ -1432,6 +1971,7 @@ function selectDistrict(name, { zoom = true, popup = true, openInfo = false } = 
   }
 
   selectedDestination = null;
+  selectedIndustryObject = null;
   const previous = selectedLayer;
   selectedLayer = layer;
 
@@ -1468,6 +2008,7 @@ function focusDestination(o, { zoom = true, popup = true } = {}) {
   }
 
   selectedDestination = o;
+  selectedIndustryObject = null;
 
   // Tandai kecamatan tempat destinasi berada
   const distLayer = findDistrictLayer(o.kecamatan);
@@ -1495,10 +2036,57 @@ function focusDestination(o, { zoom = true, popup = true } = {}) {
   setActiveTab('info');
 }
 
+function focusIndustryObject(o, { zoom = true, popup = true } = {}) {
+  if (!industry.active && industry.loaded) {
+    setActiveSector('industry');
+  }
+
+  if (!industryPointsVisible) {
+    industryPointsVisible = true;
+    if (toggleIndustryPointsInput) toggleIndustryPointsInput.checked = true;
+  }
+
+  // Pastikan filter kategori tidak menyembunyikan objek yang sedang dipilih
+  if (industryCategoryFilter !== 'semua' && industryCategoryFilter !== o.kategori) {
+    industryCategoryFilter = 'semua';
+    industry.markers?.remove();
+    industry.buildMarkers();
+  }
+  industry.syncPointsVisibility();
+
+  selectedIndustryObject = o;
+  selectedDestination = null;
+
+  const distLayer = findDistrictLayer(o.kecamatan);
+  if (distLayer) {
+    const previous = selectedLayer;
+    selectedLayer = distLayer;
+    if (previous && previous !== distLayer) applyLayerStyle(previous);
+    applyLayerStyle(distLayer);
+  }
+
+  if (industry.hasCoordinates(o)) {
+    const latlng = [Number(o.lat), Number(o.lng)];
+    if (zoom) {
+      map.setView(latlng, Math.max(map.getZoom(), 13), { animate: !isLiteMode });
+    }
+    const marker = industryMarkerMap.get(o.id);
+    if (marker && popup) {
+      marker.openPopup();
+    }
+  }
+
+  searchInput.value = o.nama;
+  searchClear.hidden = false;
+  renderIndustryObjectInspector(o);
+  setActiveTab('info');
+}
+
 function clearSelection() {
   const previous = selectedLayer;
   selectedLayer = null;
   selectedDestination = null;
+  selectedIndustryObject = null;
 
   if (previous) applyLayerStyle(previous);
 
@@ -1560,8 +2148,15 @@ function setActiveSector(activeKey) {
 
   if (selectedDestination && activeKey === 'tourism') {
     renderDestinationInspector(selectedDestination);
+  } else if (selectedIndustryObject && activeKey === 'industry') {
+    renderIndustryObjectInspector(selectedIndustryObject);
   } else if (selectedLayer) {
     renderDistrictInspector();
+  } else if (activeKey === 'industry' && industry.loaded) {
+    renderIndustryOverview();
+    setActiveTab('info');
+  } else {
+    renderEmptyState();
   }
 
   if (selectedLayer?.isPopupOpen()) {
@@ -1632,7 +2227,25 @@ function renderSearchDropdown(query) {
         }))
     : [];
 
-  currentSearchItems = [...matchedDistricts, ...matchedDest];
+  const matchedIndustry = industry.loaded
+    ? industry.objects
+        .filter(
+          (o) =>
+            normalizeName(o.nama).includes(q) ||
+            normalizeName(o.subsektor).includes(q) ||
+            normalizeName(o.desa_kelurahan).includes(q)
+        )
+        .slice(0, 6)
+        .map((o) => ({
+          type: 'industry',
+          label: o.nama,
+          sub: `${o.desa_kelurahan ?? '-'}, Kec. ${o.kecamatan}`,
+          tag: INDUSTRY_OBJECT_CATEGORIES[o.kategori]?.label || 'Industri',
+          data: o,
+        }))
+    : [];
+
+  currentSearchItems = [...matchedDistricts, ...matchedIndustry, ...matchedDest];
   searchActiveIndex = -1;
 
   if (currentSearchItems.length === 0) {
@@ -1654,6 +2267,20 @@ function renderSearchDropdown(query) {
             <span class="search-option-sub">${escapeHTML(item.sub)}</span>
           </span>
           <span class="search-option-tag">Kecamatan</span>
+        </button>`;
+    });
+  }
+
+  if (matchedIndustry.length > 0) {
+    html += `<div class="search-group-label">Industri &amp; Sentra IKM</div>`;
+    matchedIndustry.forEach((item) => {
+      html += `
+        <button type="button" class="search-option" role="option" data-search-idx="${idx++}">
+          <span class="search-option-main">
+            <span class="search-option-title">${escapeHTML(item.label)}</span>
+            <span class="search-option-sub">${escapeHTML(item.sub)}</span>
+          </span>
+          <span class="search-option-tag tag-industry">${escapeHTML(item.tag)}</span>
         </button>`;
     });
   }
@@ -1689,6 +2316,8 @@ function pickSearchItem(item) {
 
   if (item.type === 'district') {
     selectDistrict(item.data, { zoom: true, popup: true, openInfo: true });
+  } else if (item.type === 'industry') {
+    focusIndustryObject(item.data, { zoom: true, popup: true });
   } else {
     focusDestination(item.data, { zoom: true, popup: true });
   }
@@ -1758,6 +2387,7 @@ showAllButton.addEventListener('click', () => {
 });
 
 resetButton.addEventListener('click', () => {
+  industryCategoryFilter = 'semua';
   clearSelection();
   setActiveSector(null);
   setLabelsVisible(false);
@@ -1814,11 +2444,19 @@ async function applyPerformanceMode(pref, { reloadGeo = true, rebuildMarkers = t
   updatePerformanceUI();
   setBasemap(currentBasemapKey);
 
-  if (rebuildMarkers && changed && tourism.loaded) {
-    const wasShowing = tourism.active && tourismPointsVisible;
-    tourism.markers?.remove();
-    tourism.buildMarkers();
-    if (wasShowing) tourism.syncPointsVisibility();
+  if (rebuildMarkers && changed) {
+    if (tourism.loaded) {
+      const wasShowing = tourism.active && tourismPointsVisible;
+      tourism.markers?.remove();
+      tourism.buildMarkers();
+      if (wasShowing) tourism.syncPointsVisibility();
+    }
+    if (industry.loaded) {
+      const wasShowingInd = industry.active && industryPointsVisible;
+      industry.markers?.remove();
+      industry.buildMarkers();
+      if (wasShowingInd) industry.syncPointsVisibility();
+    }
   }
 
   const targetGeoMode = isLiteMode ? 'lite' : 'standard';
