@@ -1,112 +1,251 @@
-
 {
   "sektor": "pertanian",
   "komoditas": "padi",
+  "komoditas_utama": ["Padi", "Jagung", "Hortikultura"],
   "tahun": 2024,
   "satuan_luas": "hektare",
   "satuan_produksi": "ton",
   "indikator": "produksi_padi_ton",
   "sumber": "BPS Kabupaten Tuban, bersumber dari Dinas Pertanian dan Ketahanan Pangan Kabupaten Tuban",
+  "sumber_tambahan": [
+    "LKjIP / DKP2P Kabupaten Tuban 2024 (total produksi jagung & luas panen kabupaten)",
+    "Olahan data BPS / tubankab.go.id (klaster produksi jagung per kecamatan)",
+    "RTRW Kabupaten Tuban & kajian akademik (kawasan hortikultura, agropolitan & sebaran jenis tanah)"
+  ],
+  "catatan": [
+    "Indikator choropleth kuantitatif tetap menggunakan produksi padi 2024 (20/20 kecamatan, ton) dari BPS Kabupaten Tuban.",
+    "Jagung ditampilkan dengan total kabupaten terverifikasi 2024 (774.322 ton, LKjIP/DKP2P) dan klaster tingkat kecamatan (tubankab.go.id/BPS). Kecamatan Palang dan Singgahan belum tercantum dalam ringkasan klaster terbuka sehingga diberi label belum terklasifikasi rinci.",
+    "Hortikultura ditampilkan secara kualitatif (sentra cabai, bawang merah, mangga, semangka, melon) karena tabel angka absolut per kecamatan 2024 belum tersedia terbuka.",
+    "Jenis tanah (Aluvial, Regosol, Grumusol, Mediteran Merah Kuning) bersumber dari RTRW Kabupaten Tuban dan bersifat multi-tanah per kecamatan (bukan batas poligon tanah presisi)."
+  ],
+  "kecamatan_prioritas_dokumen": ["Widang", "Plumpang", "Soko", "Rengel", "Parengan"],
+  "ringkasan_pangan_2024": {
+    "padi": {
+      "total_produksi_ton": 681236,
+      "total_luas_panen_ha": 109525,
+      "sumber": "BPS Kabupaten Tuban / Dinas Pertanian dan Ketahanan Pangan Kab. Tuban (2024)"
+    },
+    "jagung": {
+      "total_produksi_ton": 774322,
+      "total_luas_tanam_ha": 137128,
+      "total_luas_panen_ha": 137121,
+      "produktivitas_ku_ha": 56.47,
+      "produksi_2023_ton": 778477,
+      "catatan_status": "Total kabupaten terverifikasi LKjIP 2024; rincian tonase absolut 20 kecamatan belum diekstrak dari tabel terbuka BPS.",
+      "sumber": "LKjIP / DKP2P Kabupaten Tuban (2024)"
+    },
+    "hortikultura": {
+      "komoditas_unggulan": ["Cabai rawit & cabai merah", "Bawang merah", "Mangga", "Semangka", "Melon"],
+      "catatan_status": "Dipetakan secara kualitatif berdasarkan RTRW (kawasan hortikultura & agropolitan) serta kajian akademik. Angka produksi absolut per kecamatan 2024 belum tersedia terbuka.",
+      "sumber": "RTRW Kabupaten Tuban, BPS Tuban Dalam Angka & kajian hortikultura"
+    }
+  },
+  "referensi_tanah": {
+    "Aluvial": "Endapan sungai di dataran rendah/lembah (subur, dominan di sekitar Bengawan Solo; 11 kecamatan).",
+    "Regosol": "Tanah berbutir kasar/berpasir dari material lepas atau endapan pantai.",
+    "Grumusol": "Jenis tanah terluas di Tuban (~44,49% wilayah); bertekstur liat dari pelapukan batuan kapur/tufa.",
+    "Mediteran Merah Kuning": "Pelapukan batugamping/karst, identik dengan perbukitan kapur selatan & tengah."
+  },
   "data": [
     {
       "kecamatan": "Kenduruan",
       "luas_panen_ha": 2555,
-      "produksi_padi_ton": 13173
+      "produksi_padi_ton": 13173,
+      "klaster_jagung": "kecil",
+      "hortikultura_unggulan": ["Cabai merah besar/keriting"],
+      "jenis_tanah": ["Grumusol", "Regosol"],
+      "kawasan_bengawan_solo": false,
+      "prioritas_dokumen": false
     },
     {
       "kecamatan": "Bangilan",
       "luas_panen_ha": 4497,
-      "produksi_padi_ton": 26393
+      "produksi_padi_ton": 26393,
+      "klaster_jagung": "kecil",
+      "hortikultura_unggulan": [],
+      "jenis_tanah": ["Grumusol", "Regosol"],
+      "kawasan_bengawan_solo": false,
+      "prioritas_dokumen": false
     },
     {
       "kecamatan": "Senori",
       "luas_panen_ha": 5363,
-      "produksi_padi_ton": 31650
+      "produksi_padi_ton": 31650,
+      "klaster_jagung": "sedang",
+      "hortikultura_unggulan": [],
+      "jenis_tanah": ["Grumusol", "Regosol"],
+      "kawasan_bengawan_solo": false,
+      "prioritas_dokumen": false
     },
     {
       "kecamatan": "Singgahan",
       "luas_panen_ha": 6816,
-      "produksi_padi_ton": 41496
+      "produksi_padi_ton": 41496,
+      "klaster_jagung": "belum_terklasifikasi",
+      "hortikultura_unggulan": ["Kawasan agropolitan (RTRW)"],
+      "jenis_tanah": ["Grumusol", "Regosol"],
+      "kawasan_bengawan_solo": false,
+      "prioritas_dokumen": false
     },
     {
       "kecamatan": "Montong",
       "luas_panen_ha": 3322,
-      "produksi_padi_ton": 20329
+      "produksi_padi_ton": 20329,
+      "klaster_jagung": "tertinggi",
+      "hortikultura_unggulan": [],
+      "jenis_tanah": ["Grumusol", "Mediteran Merah Kuning", "Regosol"],
+      "kawasan_bengawan_solo": false,
+      "prioritas_dokumen": false
     },
     {
       "kecamatan": "Parengan",
       "luas_panen_ha": 3958,
-      "produksi_padi_ton": 23988
+      "produksi_padi_ton": 23988,
+      "klaster_jagung": "menengah",
+      "hortikultura_unggulan": ["Cabai"],
+      "jenis_tanah": ["Aluvial", "Grumusol", "Mediteran Merah Kuning", "Regosol"],
+      "kawasan_bengawan_solo": true,
+      "prioritas_dokumen": true
     },
     {
       "kecamatan": "Soko",
       "luas_panen_ha": 14459,
-      "produksi_padi_ton": 94307
+      "produksi_padi_ton": 94307,
+      "klaster_jagung": "sedang",
+      "hortikultura_unggulan": ["Cabai", "Kawasan agropolitan (RTRW)"],
+      "jenis_tanah": ["Aluvial", "Grumusol", "Mediteran Merah Kuning", "Regosol"],
+      "kawasan_bengawan_solo": true,
+      "prioritas_dokumen": true
     },
     {
       "kecamatan": "Rengel",
       "luas_panen_ha": 7017,
-      "produksi_padi_ton": 44825
+      "produksi_padi_ton": 44825,
+      "klaster_jagung": "kecil",
+      "hortikultura_unggulan": ["Cabai"],
+      "jenis_tanah": ["Aluvial", "Grumusol", "Regosol"],
+      "kawasan_bengawan_solo": true,
+      "prioritas_dokumen": true
     },
     {
       "kecamatan": "Grabagan",
       "luas_panen_ha": 1009,
-      "produksi_padi_ton": 5306
+      "produksi_padi_ton": 5306,
+      "klaster_jagung": "menengah",
+      "hortikultura_unggulan": ["Cabai rawit (sentra utama)", "Kawasan agropolitan (RTRW)"],
+      "jenis_tanah": ["Aluvial", "Grumusol", "Mediteran Merah Kuning"],
+      "kawasan_bengawan_solo": false,
+      "prioritas_dokumen": false
     },
     {
       "kecamatan": "Plumpang",
       "luas_panen_ha": 10480,
-      "produksi_padi_ton": 69634
+      "produksi_padi_ton": 69634,
+      "klaster_jagung": "terendah",
+      "hortikultura_unggulan": ["Kawasan agropolitan (RTRW)"],
+      "jenis_tanah": ["Aluvial", "Grumusol"],
+      "kawasan_bengawan_solo": true,
+      "prioritas_dokumen": true
     },
     {
       "kecamatan": "Widang",
       "luas_panen_ha": 16844,
-      "produksi_padi_ton": 111710
+      "produksi_padi_ton": 111710,
+      "klaster_jagung": "terendah",
+      "hortikultura_unggulan": [],
+      "jenis_tanah": ["Aluvial", "Grumusol", "Regosol"],
+      "kawasan_bengawan_solo": true,
+      "prioritas_dokumen": true
     },
     {
       "kecamatan": "Palang",
       "luas_panen_ha": 3991,
-      "produksi_padi_ton": 26081
+      "produksi_padi_ton": 26081,
+      "klaster_jagung": "belum_terklasifikasi",
+      "hortikultura_unggulan": ["Cabai", "Bawang merah", "Mangga", "Semangka", "Melon"],
+      "jenis_tanah": ["Aluvial", "Grumusol", "Mediteran Merah Kuning", "Regosol"],
+      "kawasan_bengawan_solo": false,
+      "prioritas_dokumen": false
     },
     {
       "kecamatan": "Semanding",
       "luas_panen_ha": 1737,
-      "produksi_padi_ton": 10085
+      "produksi_padi_ton": 10085,
+      "klaster_jagung": "tertinggi",
+      "hortikultura_unggulan": ["Kawasan agropolitan (RTRW)"],
+      "jenis_tanah": ["Aluvial", "Grumusol", "Mediteran Merah Kuning", "Regosol"],
+      "kawasan_bengawan_solo": false,
+      "prioritas_dokumen": false
     },
     {
       "kecamatan": "Tuban",
       "luas_panen_ha": 1268,
-      "produksi_padi_ton": 7411
+      "produksi_padi_ton": 7411,
+      "klaster_jagung": "terendah",
+      "hortikultura_unggulan": [],
+      "jenis_tanah": ["Aluvial", "Mediteran Merah Kuning"],
+      "kawasan_bengawan_solo": false,
+      "prioritas_dokumen": false
     },
     {
       "kecamatan": "Jenu",
       "luas_panen_ha": 4509,
-      "produksi_padi_ton": 26352
+      "produksi_padi_ton": 26352,
+      "klaster_jagung": "menengah",
+      "hortikultura_unggulan": ["Cabai merah besar/keriting"],
+      "jenis_tanah": ["Aluvial", "Mediteran Merah Kuning"],
+      "kawasan_bengawan_solo": false,
+      "prioritas_dokumen": false
     },
     {
       "kecamatan": "Merakurak",
       "luas_panen_ha": 6586,
-      "produksi_padi_ton": 40329
+      "produksi_padi_ton": 40329,
+      "klaster_jagung": "menengah",
+      "hortikultura_unggulan": ["Cabai merah besar/keriting", "Kawasan agropolitan (RTRW)"],
+      "jenis_tanah": ["Aluvial", "Grumusol", "Mediteran Merah Kuning"],
+      "kawasan_bengawan_solo": false,
+      "prioritas_dokumen": false
     },
     {
       "kecamatan": "Kerek",
       "luas_panen_ha": 3781,
-      "produksi_padi_ton": 23263
+      "produksi_padi_ton": 23263,
+      "klaster_jagung": "tertinggi",
+      "hortikultura_unggulan": [],
+      "jenis_tanah": ["Grumusol", "Mediteran Merah Kuning", "Regosol"],
+      "kawasan_bengawan_solo": false,
+      "prioritas_dokumen": false
     },
     {
       "kecamatan": "Tambakboyo",
       "luas_panen_ha": 2532,
-      "produksi_padi_ton": 13083
+      "produksi_padi_ton": 13083,
+      "klaster_jagung": "menengah",
+      "hortikultura_unggulan": [],
+      "jenis_tanah": ["Grumusol", "Mediteran Merah Kuning", "Regosol"],
+      "kawasan_bengawan_solo": false,
+      "prioritas_dokumen": false
     },
     {
       "kecamatan": "Jatirogo",
       "luas_panen_ha": 3584,
-      "produksi_padi_ton": 20870
+      "produksi_padi_ton": 20870,
+      "klaster_jagung": "sedang",
+      "hortikultura_unggulan": ["Cabai"],
+      "jenis_tanah": ["Grumusol", "Mediteran Merah Kuning", "Regosol"],
+      "kawasan_bengawan_solo": false,
+      "prioritas_dokumen": false
     },
     {
       "kecamatan": "Bancar",
       "luas_panen_ha": 5217,
-      "produksi_padi_ton": 30951
+      "produksi_padi_ton": 30951,
+      "klaster_jagung": "sedang",
+      "hortikultura_unggulan": ["Cabai rawit (sentra utama)", "Kawasan agropolitan (RTRW)"],
+      "jenis_tanah": ["Grumusol", "Mediteran Merah Kuning"],
+      "kawasan_bengawan_solo": false,
+      "prioritas_dokumen": false
     }
   ]
 }

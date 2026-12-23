@@ -354,6 +354,11 @@ select {
   color: #7c4a1e;
 }
 
+.search-option-tag.tag-fishery {
+  background: #e0f2fe;
+  color: #075985;
+}
+
 .search-empty {
   padding: 14px 12px;
   font-size: 12px;
@@ -953,6 +958,10 @@ select {
   color: #7c4a1e;
 }
 
+.inspector-kicker.is-fishery {
+  color: #0369a1;
+}
+
 .chip-list {
   display: flex;
   flex-wrap: wrap;
@@ -975,6 +984,10 @@ select {
 
 .object-list-btn.is-geology:hover {
   background: #faf5ef;
+}
+
+.object-list-btn.is-fishery:hover {
+  background: #f0f9ff;
 }
 
 .strata-list {
@@ -1833,6 +1846,10 @@ select {
 
 .popup-label.is-geology {
   color: #7c4a1e;
+}
+
+.popup-label.is-fishery {
+  color: #0369a1;
 }
 
 .map-popup h3 {

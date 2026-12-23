@@ -6,7 +6,8 @@
     "Data bersifat kualitatif-deskriptif terverifikasi dari literatur geologi regional, publikasi BRIN, Badan Geologi Kementerian ESDM, regulasi tata ruang, dan kajian hidrogeologi akademik. Tidak memuat estimasi tonase cadangan atau nomor IUP fiktif.",
     "Sebaran 6 kecamatan prioritas mengikuti dokumen acuan: Singgahan, Kerek, Montong, Merakurak, Rengel, dan Soko. Kecamatan lain tetap dipetakan sesuai konteks fisiografi (karst sekunder, pesisir/pasir kuarsa, perbukitan transisi, dan aluvium Bengawan Solo).",
     "Titik pada 'objek_geologi' dibedakan menjadi 3 kategori: mata_air_karst, fitur_karst_gua, dan potensi_mineral. Debit mata air hanya dicantumkan jika berasal dari publikasi ilmiah terverifikasi; titik prospek mineral menggunakan pendekatan koordinat desa atau centroid kecamatan yang ditulis eksplisit pada 'koordinat_sumber'.",
-    "Seluruh koordinat titik telah divalidasi berada di dalam poligon batas kecamatan GeoJSON Kabupaten Tuban."
+    "Seluruh koordinat titik telah divalidasi berada di dalam poligon batas kecamatan GeoJSON Kabupaten Tuban.",
+    "Klasifikasi status_pemanfaatan membedakan kawasan konservasi air/karst, potensi bahan galian, dan area yang tercatat memiliki aktivitas tambang rakyat/lokal bersama prospeknya. Titik bukan merupakan poligon izin IUP aktif."
   ],
   "kerangka_geologi": {
     "zona_fisiografi": "Zona Rembang / Pegunungan Kapur Utara (Antiklinorium Rembang)",
@@ -113,14 +114,25 @@
       "fokus": "Zonasi kawasan karst, bahan galian, dan regulasi daerah pertambangan"
     }
   ],
-  "kecamatan_prioritas": ["Singgahan", "Kerek", "Montong", "Merakurak", "Rengel", "Soko"],
+  "kecamatan_prioritas": [
+    "Singgahan",
+    "Kerek",
+    "Montong",
+    "Merakurak",
+    "Rengel",
+    "Soko"
+  ],
   "data": [
     {
       "kecamatan": "Singgahan",
       "prioritas_dokumen": true,
       "zona_geologi": "karst_prioritas",
       "formasi_dominan": "Formasi Paciran, Bulu & Tawun (Ngrayong)",
-      "potensi_mineral": ["Batugamping kristalin", "Kalsit (CaCO₃)", "Pasir kuarsa"],
+      "potensi_mineral": [
+        "Batugamping kristalin",
+        "Kalsit (CaCO₃)",
+        "Pasir kuarsa"
+      ],
       "karakteristik_karst": "Perbukitan karst Tuban selatan dengan bentang eksokarst dan sistem air bawah tanah (kawasan Geopark Karst Singgahan).",
       "keterangan": "Salah satu kecamatan prioritas geologi & pertambangan. Tersusun atas perbukitan kapur terjal dengan singkapan batugamping kristalin dan urat kalsit, serta aliran mata air karst yang menopang Air Terjun Nglirip."
     },
@@ -129,7 +141,11 @@
       "prioritas_dokumen": true,
       "zona_geologi": "karst_prioritas",
       "formasi_dominan": "Formasi Paciran & Bulu",
-      "potensi_mineral": ["Batugamping kristalin (CaO > 48%)", "Dolomit", "Tanah liat (clay)"],
+      "potensi_mineral": [
+        "Batugamping kristalin (CaO > 48%)",
+        "Dolomit",
+        "Tanah liat (clay)"
+      ],
       "karakteristik_karst": "Perbukitan karbonat masif dan daerah tangkapan air karst di Tuban bagian utara–tengah.",
       "keterangan": "Salah satu kecamatan prioritas geologi & pertambangan. Singkapan batugamping kristalin di sekitar Sumberarum memiliki diagenesis lanjut berkadar CaO tinggi (>48%) untuk bahan baku semen. Memiliki Sumber Ngipeng sebagai penyangga air warga."
     },
@@ -138,7 +154,13 @@
       "prioritas_dokumen": true,
       "zona_geologi": "karst_prioritas",
       "formasi_dominan": "Formasi Paciran, Bulu & Tawun (Ngrayong)",
-      "potensi_mineral": ["Batugamping (CaO tinggi, MgO rendah)", "Kalsit", "Pasir kuarsa", "Dolomit", "Tanah liat"],
+      "potensi_mineral": [
+        "Batugamping (CaO tinggi, MgO rendah)",
+        "Kalsit",
+        "Pasir kuarsa",
+        "Dolomit",
+        "Tanah liat"
+      ],
       "karakteristik_karst": "Hamparan perbukitan karst luas dengan mata air besar di celah batuan kapur (hulu Krawak–Guwoterus).",
       "keterangan": "Salah satu kecamatan prioritas geologi & pertambangan. Termasuk Blok Montong pada peta prospek pasir kuarsa Formasi Ngrayong (ESDM) sekaligus memiliki sebaran batugamping dan kalsit luas dari Formasi Paciran."
     },
@@ -147,7 +169,11 @@
       "prioritas_dokumen": true,
       "zona_geologi": "karst_prioritas",
       "formasi_dominan": "Formasi Paciran & Bulu",
-      "potensi_mineral": ["Batugamping", "Kalsit", "Dolomit"],
+      "potensi_mineral": [
+        "Batugamping",
+        "Kalsit",
+        "Dolomit"
+      ],
       "karakteristik_karst": "Zona karst dan penyangga industri semen dengan mata air alami (Silowo, Sendang Wangi) serta singkapan tebing kapur.",
       "keterangan": "Salah satu kecamatan prioritas geologi & pertambangan. Terletak pada lajur karbonat Zona Rembang yang beririsan langsung dengan bahan baku industri semen dan cadangan dolomit."
     },
@@ -156,7 +182,11 @@
       "prioritas_dokumen": true,
       "zona_geologi": "karst_prioritas",
       "formasi_dominan": "Formasi Paciran, Bulu & Tawun (Ngrayong)",
-      "potensi_mineral": ["Batugamping (CaO ±50%)", "Pasir kuarsa", "Lempung"],
+      "potensi_mineral": [
+        "Batugamping (CaO ±50%)",
+        "Pasir kuarsa",
+        "Lempung"
+      ],
       "karakteristik_karst": "Zona transisi perbukitan karst ke dataran Bengawan Solo dengan sistem sungai bawah tanah utama (Goa Ngerong) dan mata air besar (Sendang Beron).",
       "keterangan": "Salah satu kecamatan prioritas geologi & pertambangan. Masuk Blok Rengel prospek pasir kuarsa Formasi Ngrayong (ESDM), memiliki deposit batugamping berkadar CaO tinggi, serta akuifer karst berdebit besar."
     },
@@ -165,7 +195,10 @@
       "prioritas_dokumen": true,
       "zona_geologi": "karst_prioritas",
       "formasi_dominan": "Formasi Paciran, Wonocolo & Endapan Aluvium",
-      "potensi_mineral": ["Batugamping kristalin", "Kristal kalsit"],
+      "potensi_mineral": [
+        "Batugamping kristalin",
+        "Kristal kalsit"
+      ],
       "karakteristik_karst": "Bagian selatan Zona Antiklinorium Rembang yang bertransisi dari perbukitan kapur menuju dataran rendah Sungai Bengawan Solo.",
       "keterangan": "Salah satu kecamatan prioritas geologi & pertambangan. Dicirikan singkapan batugamping ter-kristalisasi dan urat kalsit di perbukitan bagian utara serta dataran aluvial di sisi selatan."
     },
@@ -174,7 +207,11 @@
       "prioritas_dokumen": false,
       "zona_geologi": "karst_sekunder",
       "formasi_dominan": "Formasi Paciran & Bulu",
-      "potensi_mineral": ["Batugamping", "Dolomit", "Batu kumbung"],
+      "potensi_mineral": [
+        "Batugamping",
+        "Dolomit",
+        "Batu kumbung"
+      ],
       "karakteristik_karst": "Perbukitan karst bagian selatan dengan fenomena endokarst (Goa Akbar) dan mata air besar Bektiharjo.",
       "keterangan": "Bagian utara berupa kawasan transisi perkotaan, sedangkan selatan memanjang di perbukitan kapur kering dengan debit mata air Bektiharjo 580–1.123 L/detik."
     },
@@ -183,7 +220,10 @@
       "prioritas_dokumen": false,
       "zona_geologi": "karst_sekunder",
       "formasi_dominan": "Formasi Paciran",
-      "potensi_mineral": ["Batugamping", "Batu kumbung"],
+      "potensi_mineral": [
+        "Batugamping",
+        "Batu kumbung"
+      ],
       "karakteristik_karst": "Topografi perbukitan kapur tertinggi di Tuban (>400 mdpl, mis. Bukit Ngandong & Puncak Rengit) dengan porositas batuan tinggi.",
       "keterangan": "Kawasan perbukitan karst kering yang banyak memanfaatkan batu kapur tradisional (batu kumbung) untuk bahan bangunan."
     },
@@ -192,7 +232,11 @@
       "prioritas_dokumen": false,
       "zona_geologi": "karst_sekunder",
       "formasi_dominan": "Formasi Paciran & Bulu",
-      "potensi_mineral": ["Dolomit", "Batugamping", "Kalsit"],
+      "potensi_mineral": [
+        "Dolomit",
+        "Batugamping",
+        "Kalsit"
+      ],
       "karakteristik_karst": "Perbukitan kapur pesisir timur dengan sebaran gua (Goa Suci) dan penambangan dolomit masyarakat.",
       "keterangan": "Salah satu sentra utama dolomit di Kabupaten Tuban (ESDM), terutama tersebar di Desa Leran Wetan, Leran Kulon, Pucangan, Wangun, Cendoro, dan Ngimbang."
     },
@@ -201,7 +245,10 @@
       "prioritas_dokumen": false,
       "zona_geologi": "karst_sekunder",
       "formasi_dominan": "Formasi Paciran & Endapan Aluvium",
-      "potensi_mineral": ["Batugamping", "Kapur tohor/gamping"],
+      "potensi_mineral": [
+        "Batugamping",
+        "Kapur tohor/gamping"
+      ],
       "karakteristik_karst": "Transisi kaki perbukitan kapur di utara menuju dataran aluvial Bengawan Solo di selatan.",
       "keterangan": "Memiliki sentra pengolahan batu kapur/gamping rakyat yang memanfaatkan pasokan batuan karbonat dari lajur perbukitan kapur Tuban."
     },
@@ -210,7 +257,10 @@
       "prioritas_dokumen": false,
       "zona_geologi": "pesisir_mineral",
       "formasi_dominan": "Formasi Tawun (Ngrayong) & Endapan Pantai",
-      "potensi_mineral": ["Pasir kuarsa (SiO₂ tinggi)", "Batugamping"],
+      "potensi_mineral": [
+        "Pasir kuarsa (SiO₂ tinggi)",
+        "Batugamping"
+      ],
       "karakteristik_karst": "Pesisir utara dan perbukitan rendah di bagian pedalaman (Blok Bancar).",
       "keterangan": "Pusat utama endapan pasir kuarsa Formasi Ngrayong menurut Badan Geologi ESDM (termasuk kawasan Desa Latsari dan sekitarnya) yang bernilai strategis untuk industri kaca, keramik, dan silika."
     },
@@ -219,7 +269,10 @@
       "prioritas_dokumen": false,
       "zona_geologi": "pesisir_mineral",
       "formasi_dominan": "Formasi Paciran, Bulu & Endapan Pantai",
-      "potensi_mineral": ["Batugamping", "Tanah liat (penunjang semen)"],
+      "potensi_mineral": [
+        "Batugamping",
+        "Tanah liat (penunjang semen)"
+      ],
       "karakteristik_karst": "Koridor pesisir yang langsung bertemu punggungan batugamping penyangga industri semen.",
       "keterangan": "Mendukung rantai pasok bahan baku karbonat bagi industri semen skala besar di pesisir barat Tuban."
     },
@@ -228,7 +281,10 @@
       "prioritas_dokumen": false,
       "zona_geologi": "pesisir_mineral",
       "formasi_dominan": "Formasi Paciran & Endapan Pantai Kuarter",
-      "potensi_mineral": ["Batugamping", "Endapan pasir pantai"],
+      "potensi_mineral": [
+        "Batugamping",
+        "Endapan pasir pantai"
+      ],
       "karakteristik_karst": "Dataran pesisir utara dengan punggungan karbonat rendah di sisi selatan.",
       "keterangan": "Wilayah pertemuan antara endapan pantai/pesisir utara dan punggungan batugamping Formasi Paciran; dominan dimanfaatkan untuk kawasan industri & pelabuhan."
     },
@@ -237,7 +293,9 @@
       "prioritas_dokumen": false,
       "zona_geologi": "pesisir_mineral",
       "formasi_dominan": "Endapan Pantai & Formasi Tuban/Paciran",
-      "potensi_mineral": ["Batuan karbonat bawah permukaan"],
+      "potensi_mineral": [
+        "Batuan karbonat bawah permukaan"
+      ],
       "karakteristik_karst": "Dataran rendah pesisir perkotaan yang menjadi lokasi tipe penamaan Formasi Tuban.",
       "keterangan": "Wilayah pusat kota dan pesisir yang berada pada zona transisi endapan pantai Kuarter dan batuan sedimen Tersier."
     },
@@ -246,7 +304,10 @@
       "prioritas_dokumen": false,
       "zona_geologi": "perbukitan_transisi",
       "formasi_dominan": "Formasi Tawun, Tuban & Bulu",
-      "potensi_mineral": ["Batugamping lokal", "Batupasir"],
+      "potensi_mineral": [
+        "Batugamping lokal",
+        "Batupasir"
+      ],
       "karakteristik_karst": "Perbukitan kapur dan lembah sedimen klastik di ujung barat Kabupaten Tuban.",
       "keterangan": "Bagian dari Lajur Rembang barat yang berbatasan dengan kawasan karst dan hutan jati Blora."
     },
@@ -255,7 +316,10 @@
       "prioritas_dokumen": false,
       "zona_geologi": "perbukitan_transisi",
       "formasi_dominan": "Formasi Wonocolo, Ledok & Bulu",
-      "potensi_mineral": ["Batugamping pasiran", "Napal"],
+      "potensi_mineral": [
+        "Batugamping pasiran",
+        "Napal"
+      ],
       "karakteristik_karst": "Perbukitan bergelombang sedimen Tersier dengan kemunculan mata air hangat lokal (Sumber Beji).",
       "keterangan": "Zona perbukitan transisi selatan–barat dengan dominasi litologi napal pasiran dan batugamping pasiran."
     },
@@ -264,7 +328,10 @@
       "prioritas_dokumen": false,
       "zona_geologi": "perbukitan_transisi",
       "formasi_dominan": "Formasi Wonocolo, Ledok & Mundu",
-      "potensi_mineral": ["Batugamping pasiran", "Lempung/napal"],
+      "potensi_mineral": [
+        "Batugamping pasiran",
+        "Lempung/napal"
+      ],
       "karakteristik_karst": "Perbukitan lipatan dan hutan jati di perbatasan barat daya Tuban–Blora.",
       "keterangan": "Kawasan perbukitan sedimen klastik-karbonat yang berbatasan dengan sistem mata air panas lokal di perbatasan Bangilan–Kenduruan."
     },
@@ -273,7 +340,10 @@
       "prioritas_dokumen": false,
       "zona_geologi": "perbukitan_transisi",
       "formasi_dominan": "Formasi Wonocolo, Ledok & Mundu",
-      "potensi_mineral": ["Potensi migas bawah permukaan", "Napal"],
+      "potensi_mineral": [
+        "Potensi migas bawah permukaan",
+        "Napal"
+      ],
       "karakteristik_karst": "Perbukitan antiklin Cekungan Jawa Timur Utara (struktur hidrokarbon regional).",
       "keterangan": "Secara geologis berada pada struktur lipatan antiklin yang lebih menonjolkan potensi hidrokarbon bawah permukaan dibanding penambangan batuan terbuka."
     },
@@ -282,7 +352,9 @@
       "prioritas_dokumen": false,
       "zona_geologi": "aluvium_dataran",
       "formasi_dominan": "Endapan Aluvium & Formasi Lidah",
-      "potensi_mineral": ["Material pasir–lempung aluvial"],
+      "potensi_mineral": [
+        "Material pasir–lempung aluvial"
+      ],
       "karakteristik_karst": "Dataran rendah tepi Bengawan Solo dengan perbukitan rendah di sisi utara (lokasi air hangat Prataan).",
       "keterangan": "Dominan endapan aluvial Kuarter yang lebih cocok untuk lahan pertanian pangan dan konservasi sumber air lokal (termasuk Sendang Gede Pacing)."
     },
@@ -291,7 +363,9 @@
       "prioritas_dokumen": false,
       "zona_geologi": "aluvium_dataran",
       "formasi_dominan": "Endapan Aluvium Kuarter",
-      "potensi_mineral": ["Material aluvial (pasir, lanau, lempung)"],
+      "potensi_mineral": [
+        "Material aluvial (pasir, lanau, lempung)"
+      ],
       "karakteristik_karst": "Dataran banjir alluvial Sungai Bengawan Solo tanpa perbukitan karst signifikan.",
       "keterangan": "Terbentuk oleh pengendapan fluviatil Sungai Bengawan Solo; fungsi utama sebagai kawasan pertanian irigasi dan perikanan budidaya."
     }
@@ -310,7 +384,8 @@
       "debit_l_detik": "573,7 – 980 L/detik",
       "keterangan": "Sistem sungai bawah tanah karst utama di Rengel yang bermuara ke DAS Bengawan Solo. Debit tercatat signifikan sepanjang tahun namun fluktuatif musiman.",
       "sumber": "Rahmadi (2002) / UINSA; pariwisata.json",
-      "koordinat_sumber": "Titik Goa Ngerong tervalidasi pada dataset pariwisata.json"
+      "koordinat_sumber": "Titik Goa Ngerong tervalidasi pada dataset pariwisata.json",
+      "status_pemanfaatan": "kawasan_konservasi_karst"
     },
     {
       "id": "GEO-MA-02",
@@ -325,7 +400,8 @@
       "debit_l_detik": "±458 L/detik",
       "keterangan": "Sumber mata air karst berdebit besar yang dimanfaatkan untuk layanan air bersih PDAM Kabupaten Tuban serta irigasi warga.",
       "sumber": "Literatur hidrogeologi karst Tuban / PDAM Tuban",
-      "koordinat_sumber": "Titik Sendang Beron tervalidasi pada dataset pariwisata.json"
+      "koordinat_sumber": "Titik Sendang Beron tervalidasi pada dataset pariwisata.json",
+      "status_pemanfaatan": "kawasan_konservasi_karst"
     },
     {
       "id": "GEO-MA-03",
@@ -340,7 +416,8 @@
       "debit_l_detik": "580 – 1.123 L/detik",
       "keterangan": "Mata air karst besar di kaki perbukitan Semanding. Rentang debit menunjukkan variasi antara musim kemarau (minimum) dan musim hujan (maksimum).",
       "sumber": "Neliti / Universitas Brawijaya (kajian hidrogeologi karst)",
-      "koordinat_sumber": "Titik Pemandian Bektiharjo tervalidasi pada dataset pariwisata.json"
+      "koordinat_sumber": "Titik Pemandian Bektiharjo tervalidasi pada dataset pariwisata.json",
+      "status_pemanfaatan": "kawasan_konservasi_karst"
     },
     {
       "id": "GEO-MA-04",
@@ -354,7 +431,8 @@
       "komoditas_fitur": "Mata air karst hutan jati (hulu Nglirip)",
       "keterangan": "Mata air karst jernih di kawasan hutan jati Guwoterus yang menjadi salah satu hulu aliran Air Terjun Nglirip. Bernilai konservasi tinggi.",
       "sumber": "Publikasi daerah & Wikipedia Desa Guwoterus",
-      "koordinat_sumber": "Pendekatan koordinat Desa Guwoterus (6°56′52″S 111°49′13″E, Wikipedia)"
+      "koordinat_sumber": "Pendekatan koordinat Desa Guwoterus (6°56′52″S 111°49′13″E, Wikipedia)",
+      "status_pemanfaatan": "kawasan_konservasi_karst"
     },
     {
       "id": "GEO-MA-05",
@@ -368,7 +446,8 @@
       "komoditas_fitur": "Mata air karst alami",
       "keterangan": "Sumber mata air alami di zona karst Rengel bagian barat yang dimanfaatkan masyarakat untuk kebutuhan lokal dan wisata alam.",
       "sumber": "Data geowisata & pariwisata.json",
-      "koordinat_sumber": "Titik Sendang Maibit tervalidasi pada dataset pariwisata.json"
+      "koordinat_sumber": "Titik Sendang Maibit tervalidasi pada dataset pariwisata.json",
+      "status_pemanfaatan": "kawasan_konservasi_karst"
     },
     {
       "id": "GEO-MA-06",
@@ -382,7 +461,8 @@
       "komoditas_fitur": "Mata air karst",
       "keterangan": "Mata air dan aliran jernih di zona karst Merakurak yang mendukung ekosistem riparian dan wisata air.",
       "sumber": "Literatur hidrogeologi karst Tuban & pariwisata.json",
-      "koordinat_sumber": "Titik Silowo tervalidasi pada dataset pariwisata.json"
+      "koordinat_sumber": "Titik Silowo tervalidasi pada dataset pariwisata.json",
+      "status_pemanfaatan": "kawasan_konservasi_karst"
     },
     {
       "id": "GEO-MA-07",
@@ -396,7 +476,8 @@
       "komoditas_fitur": "Mata air karst",
       "keterangan": "Sumber mata air karst di Kecamatan Merakurak yang berada dalam satu sistem imbuhan air perbukitan kapur utara.",
       "sumber": "Literatur hidrogeologi & pariwisata.json",
-      "koordinat_sumber": "Titik Sendang Wangi tervalidasi pada dataset pariwisata.json"
+      "koordinat_sumber": "Titik Sendang Wangi tervalidasi pada dataset pariwisata.json",
+      "status_pemanfaatan": "kawasan_konservasi_karst"
     },
     {
       "id": "GEO-MA-08",
@@ -410,7 +491,8 @@
       "komoditas_fitur": "Mata air & kolam alami karst",
       "keterangan": "Mata air alami di perbukitan kapur Desa Ngino, Semanding yang berfungsi sebagai sumber air lokal dan destinasi wisata.",
       "sumber": "Data pariwisata.json & literatur lokal",
-      "koordinat_sumber": "Titik Sendang Asmoro tervalidasi pada dataset pariwisata.json"
+      "koordinat_sumber": "Titik Sendang Asmoro tervalidasi pada dataset pariwisata.json",
+      "status_pemanfaatan": "kawasan_konservasi_karst"
     },
     {
       "id": "GEO-MA-09",
@@ -424,7 +506,8 @@
       "komoditas_fitur": "Mata air karst penyangga warga",
       "keterangan": "Salah satu sumber mata air penting di perbatasan Jarorejo–Temayang (kawasan Perhutani KPH Tuban) yang menopang kebutuhan air desa-desa sekitar di Kerek.",
       "sumber": "UINSA & Jawa Pos Radar Tuban",
-      "koordinat_sumber": "Pendekatan koordinat Desa Jarorejo (6°54′04″S 111°52′52″E, Wikipedia)"
+      "koordinat_sumber": "Pendekatan koordinat Desa Jarorejo (6°54′04″S 111°52′52″E, Wikipedia)",
+      "status_pemanfaatan": "kawasan_konservasi_karst"
     },
     {
       "id": "GEO-MA-10",
@@ -438,7 +521,8 @@
       "komoditas_fitur": "Air terjun & outflow sistem karst",
       "keterangan": "Keluaran utama jaringan sungai bawah tanah karst Singgahan–Montong yang membentuk air terjun travertin/kapur dengan debit fluktuatif musiman.",
       "sumber": "Pemkab Tuban & UNESA",
-      "koordinat_sumber": "Titik Air Terjun Nglirip tervalidasi pada dataset pariwisata.json"
+      "koordinat_sumber": "Titik Air Terjun Nglirip tervalidasi pada dataset pariwisata.json",
+      "status_pemanfaatan": "kawasan_konservasi_karst"
     },
     {
       "id": "GEO-MA-11",
@@ -452,7 +536,8 @@
       "komoditas_fitur": "Mata air kaki perbukitan karst",
       "keterangan": "Sumber air alami di kaki perbukitan kapur Kecamatan Soko yang dimanfaatkan warga untuk kebutuhan air dan wisata kolam alami.",
       "sumber": "Data pariwisata.json",
-      "koordinat_sumber": "Titik Sumber Air Jegulo tervalidasi pada dataset pariwisata.json"
+      "koordinat_sumber": "Titik Sumber Air Jegulo tervalidasi pada dataset pariwisata.json",
+      "status_pemanfaatan": "kawasan_konservasi_karst"
     },
     {
       "id": "GEO-MA-12",
@@ -466,7 +551,8 @@
       "komoditas_fitur": "Mata air hangat alami (non-vulkanik)",
       "keterangan": "Manifestasi mata air hangat lokal di perbukitan perbatasan utara Kecamatan Parengan yang dimanfaatkan untuk pemandian wisata.",
       "sumber": "Data pariwisata.json",
-      "koordinat_sumber": "Titik Air Hangat Prataan tervalidasi pada dataset pariwisata.json"
+      "koordinat_sumber": "Titik Air Hangat Prataan tervalidasi pada dataset pariwisata.json",
+      "status_pemanfaatan": "kawasan_konservasi_karst"
     },
     {
       "id": "GEO-MA-13",
@@ -480,7 +566,8 @@
       "komoditas_fitur": "Mata air hangat lokal",
       "keterangan": "Sumber air hangat alami di perbukitan sedimen barat Kabupaten Tuban (Kecamatan Bangilan).",
       "sumber": "Data pariwisata.json",
-      "koordinat_sumber": "Titik Air Hangat Sumber Beji tervalidasi pada dataset pariwisata.json"
+      "koordinat_sumber": "Titik Air Hangat Sumber Beji tervalidasi pada dataset pariwisata.json",
+      "status_pemanfaatan": "kawasan_konservasi_karst"
     },
     {
       "id": "GEO-KR-01",
@@ -494,7 +581,8 @@
       "komoditas_fitur": "Gua endokarst & speleotem",
       "keterangan": "Gua kapur alami dengan ornamen stalaktit–stalagmit di bawah kawasan pasar kota/Semanding sebagai bukti perkembangan sistem endokarst Tuban.",
       "sumber": "Geologi karst Tuban & pariwisata.json",
-      "koordinat_sumber": "Titik Goa Akbar tervalidasi pada dataset pariwisata.json"
+      "koordinat_sumber": "Titik Goa Akbar tervalidasi pada dataset pariwisata.json",
+      "status_pemanfaatan": "kawasan_konservasi_karst"
     },
     {
       "id": "GEO-KR-02",
@@ -508,7 +596,8 @@
       "komoditas_fitur": "Gua batugamping & cagar budaya",
       "keterangan": "Gua batugamping di bukit karst Wangun yang memiliki jejak pahatan relief kuno (situs geologi dan budaya).",
       "sumber": "Data pariwisata.json & literatur budaya Tuban",
-      "koordinat_sumber": "Titik Goa Suci tervalidasi pada dataset pariwisata.json"
+      "koordinat_sumber": "Titik Goa Suci tervalidasi pada dataset pariwisata.json",
+      "status_pemanfaatan": "kawasan_konservasi_karst"
     },
     {
       "id": "GEO-KR-03",
@@ -522,7 +611,8 @@
       "komoditas_fitur": "Singkapan dinding tebing batugamping",
       "keterangan": "Dinding tebing batugamping terbuka yang memperlihatkan struktur lapisan karbonat kawasan karst Merakurak.",
       "sumber": "Data pariwisata.json",
-      "koordinat_sumber": "Titik Tebing Pelangi tervalidasi pada dataset pariwisata.json"
+      "koordinat_sumber": "Titik Tebing Pelangi tervalidasi pada dataset pariwisata.json",
+      "status_pemanfaatan": "kawasan_konservasi_karst"
     },
     {
       "id": "GEO-KR-04",
@@ -536,7 +626,8 @@
       "komoditas_fitur": "Puncak eksokarst (>400 mdpl)",
       "keterangan": "Salah satu punggungan perbukitan kapur tertinggi di Kabupaten Tuban yang mencerminkan morfologi eksokarst Pegunungan Kapur Utara.",
       "sumber": "Wikipedia Kecamatan Grabagan & pariwisata.json",
-      "koordinat_sumber": "Titik Bukit Wisata Ngandong tervalidasi pada dataset pariwisata.json"
+      "koordinat_sumber": "Titik Bukit Wisata Ngandong tervalidasi pada dataset pariwisata.json",
+      "status_pemanfaatan": "kawasan_konservasi_karst"
     },
     {
       "id": "GEO-KR-05",
@@ -550,7 +641,8 @@
       "komoditas_fitur": "Puncak eksokarst (>400 mdpl)",
       "keterangan": "Titik tinggi bentang alam karst di perbukitan selatan Kecamatan Grabagan.",
       "sumber": "Wikipedia Kecamatan Grabagan & pariwisata.json",
-      "koordinat_sumber": "Titik Puncak Rengit tervalidasi pada dataset pariwisata.json"
+      "koordinat_sumber": "Titik Puncak Rengit tervalidasi pada dataset pariwisata.json",
+      "status_pemanfaatan": "kawasan_konservasi_karst"
     },
     {
       "id": "GEO-MN-01",
@@ -564,7 +656,8 @@
       "komoditas_fitur": "Pasir kuarsa / silika (SiO₂ tinggi)",
       "keterangan": "Bagian dari Blok Bancar pada pemetaan prospek pasir kuarsa Badan Geologi ESDM. Kajian akademik mencatat potensi pemurnian silika untuk industri kaca, keramik, dan teknologi.",
       "sumber": "Badan Geologi Kementerian ESDM; UGM",
-      "koordinat_sumber": "Pendekatan koordinat Desa Latsari (6°49′55″S 111°47′10″E, Wikipedia)"
+      "koordinat_sumber": "Pendekatan koordinat Desa Latsari (6°49′55″S 111°47′10″E, Wikipedia)",
+      "status_pemanfaatan": "tambang_rakyat_dan_potensi"
     },
     {
       "id": "GEO-MN-02",
@@ -578,7 +671,8 @@
       "komoditas_fitur": "Pasir kuarsa (SiO₂)",
       "keterangan": "Sebaran pasir kuarsa pada koridor pesisir utara Bancar dalam zona prospek Blok Bancar. Memerlukan pengawasan ketat terhadap lingkungan pesisir dan perizinan.",
       "sumber": "Badan Geologi Kementerian ESDM; pemberitaan daerah",
-      "koordinat_sumber": "Pendekatan koordinat Desa Bulujowo (6°47′12″S 111°44′10″E, Wikipedia)"
+      "koordinat_sumber": "Pendekatan koordinat Desa Bulujowo (6°47′12″S 111°44′10″E, Wikipedia)",
+      "status_pemanfaatan": "tambang_rakyat_dan_potensi"
     },
     {
       "id": "GEO-MN-03",
@@ -592,7 +686,8 @@
       "komoditas_fitur": "Dolomit & batugamping",
       "keterangan": "Salah satu desa sentra sebaran dolomit dan penambangan rakyat/WPR di Kecamatan Palang menurut kajian Kementerian ESDM.",
       "sumber": "Kementerian ESDM (kajian dolomit & WPR Palang)",
-      "koordinat_sumber": "Pendekatan koordinat Desa Leran Wetan (6°55′37″S 112°09′22″E, Wikipedia)"
+      "koordinat_sumber": "Pendekatan koordinat Desa Leran Wetan (6°55′37″S 112°09′22″E, Wikipedia)",
+      "status_pemanfaatan": "tambang_rakyat_dan_potensi"
     },
     {
       "id": "GEO-MN-04",
@@ -606,7 +701,8 @@
       "komoditas_fitur": "Dolomit & batugamping",
       "keterangan": "Termasuk gugus desa sebaran dolomit di Kecamatan Palang (bersama Leran Wetan, Leran Kulon, Pucangan, Cendoro, dan Ngimbang).",
       "sumber": "Kementerian ESDM (kajian dolomit & WPR Palang)",
-      "koordinat_sumber": "Pendekatan koordinat Desa Wangun (6°57′04″S 112°10′07″E, Wikipedia)"
+      "koordinat_sumber": "Pendekatan koordinat Desa Wangun (6°57′04″S 112°10′07″E, Wikipedia)",
+      "status_pemanfaatan": "tambang_rakyat_dan_potensi"
     },
     {
       "id": "GEO-MN-05",
@@ -620,7 +716,8 @@
       "komoditas_fitur": "Batugamping, kalsit, pasir kuarsa & dolomit",
       "keterangan": "Area prioritas geologi yang mencakup Blok Montong (pasir kuarsa Ngrayong) serta endapan batugamping dan kalsit berkadar CaO tinggi.",
       "sumber": "Badan Geologi ESDM; BRIN",
-      "koordinat_sumber": "Pendekatan centroid poligon Kecamatan Montong (bukan lokasi IUP spesifik)"
+      "koordinat_sumber": "Pendekatan centroid poligon Kecamatan Montong (bukan lokasi IUP spesifik)",
+      "status_pemanfaatan": "potensi_bahan_galian"
     },
     {
       "id": "GEO-MN-06",
@@ -634,7 +731,8 @@
       "komoditas_fitur": "Batugamping kristalin (CaO > 48%) & clay",
       "keterangan": "Kawasan perbukitan karbonat masif penyangga industri semen di Kerek (sekitar Sumberarum) dengan diagenesis lanjut.",
       "sumber": "Universitas Jenderal Soedirman (Unsoed); ITATS",
-      "koordinat_sumber": "Pendekatan centroid poligon Kecamatan Kerek (bukan lokasi IUP spesifik)"
+      "koordinat_sumber": "Pendekatan centroid poligon Kecamatan Kerek (bukan lokasi IUP spesifik)",
+      "status_pemanfaatan": "potensi_bahan_galian"
     },
     {
       "id": "GEO-MN-07",
@@ -648,7 +746,8 @@
       "komoditas_fitur": "Pasir kuarsa, batugamping (CaO ±50%) & lempung",
       "keterangan": "Area prioritas yang masuk Blok Rengel pada peta pasir kuarsa ESDM sekaligus menyimpan cadangan batugamping luas berdekatan dengan akuifer karst Goa Ngerong.",
       "sumber": "Badan Geologi Kementerian ESDM",
-      "koordinat_sumber": "Pendekatan centroid poligon Kecamatan Rengel (bukan lokasi IUP spesifik)"
+      "koordinat_sumber": "Pendekatan centroid poligon Kecamatan Rengel (bukan lokasi IUP spesifik)",
+      "status_pemanfaatan": "potensi_bahan_galian"
     },
     {
       "id": "GEO-MN-08",
@@ -662,7 +761,8 @@
       "komoditas_fitur": "Batugamping kristalin & kristal kalsit",
       "keterangan": "Bagian dari lajur Zona Antiklinorium Rembang dengan singkapan batugamping ter-kristalisasi dan urat kalsit pada perbukitan kapur.",
       "sumber": "Pemetaan geologi regional (UGM)",
-      "koordinat_sumber": "Pendekatan centroid poligon Kecamatan Soko (bukan lokasi IUP spesifik)"
+      "koordinat_sumber": "Pendekatan centroid poligon Kecamatan Soko (bukan lokasi IUP spesifik)",
+      "status_pemanfaatan": "potensi_bahan_galian"
     },
     {
       "id": "GEO-MN-09",
@@ -676,7 +776,8 @@
       "komoditas_fitur": "Batugamping kristalin, kalsit & pasir kuarsa",
       "keterangan": "Zona perbukitan kapur terjal dengan mineralisasi urat kalsit serta potensi pasir kuarsa di sela formasi sedimen.",
       "sumber": "Pemetaan geologi regional (UGM)",
-      "koordinat_sumber": "Pendekatan centroid poligon Kecamatan Singgahan (bukan lokasi IUP spesifik)"
+      "koordinat_sumber": "Pendekatan centroid poligon Kecamatan Singgahan (bukan lokasi IUP spesifik)",
+      "status_pemanfaatan": "potensi_bahan_galian"
     },
     {
       "id": "GEO-MN-10",
@@ -690,7 +791,9 @@
       "komoditas_fitur": "Batugamping, kalsit & dolomit",
       "keterangan": "Wilayah penyangga bahan baku karbonat bagi industri semen serta potensi dolomit pada punggungan perbukitan kapur.",
       "sumber": "Kementerian ESDM & RTRW Kabupaten Tuban",
-      "koordinat_sumber": "Pendekatan centroid poligon Kecamatan Merakurak (bukan lokasi IUP spesifik)"
+      "koordinat_sumber": "Pendekatan centroid poligon Kecamatan Merakurak (bukan lokasi IUP spesifik)",
+      "status_pemanfaatan": "potensi_bahan_galian"
     }
-  ]
+  ],
+  "keterbatasan_spasial": "Pewarnaan poligon geologi ditempelkan pada batas administrasi kecamatan (karakteristik dominan tingkat kecamatan), BUKAN batas poligon formasi batuan geologi skala detail."
 }

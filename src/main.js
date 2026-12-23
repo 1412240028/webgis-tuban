@@ -130,19 +130,23 @@ let selectedLayer = null;
 let selectedDestination = null;
 let selectedIndustryObject = null;
 let selectedGeologyObject = null;
+let selectedFisheryObject = null;
 let fullBounds = null;
 let currentBasemapKey = 'positron';
 let currentBasemapGroup = null;
 let labelsVisible = false;
+let fisheryPointsVisible = true;
 let geologyPointsVisible = true;
 let geologyCategoryFilter = 'semua';
 let industryPointsVisible = true;
 let industryCategoryFilter = 'semua';
 let tourismPointsVisible = true;
+let tourismClusterFilter = 'semua';
 let searchActiveIndex = -1;
 let currentSearchItems = [];
 let districtNames = [];
 const districtLabelLayer = L.layerGroup();
+const fisheryMarkerMap = new Map();
 const geologyMarkerMap = new Map();
 const industryMarkerMap = new Map();
 const tourismMarkerMap = new Map();
@@ -175,6 +179,8 @@ const statDestinations = document.getElementById('stat-destinations');
 const statActiveLayer = document.getElementById('stat-active-layer');
 
 const toggleLabelsInput = document.getElementById('toggle-labels');
+const toggleFisheryPointsInput = document.getElementById('toggle-fishery-points');
+const fisheryPointsRow = document.getElementById('fishery-points-row');
 const toggleGeologyPointsInput = document.getElementById('toggle-geology-points');
 const geologyPointsRow = document.getElementById('geology-points-row');
 const toggleIndustryPointsInput = document.getElementById('toggle-industry-points');
@@ -421,11 +427,13 @@ function createQuantileSector(config) {
 
       this.breaks = getQuantileBreaks(values);
       this.maxValue = values[values.length - 1];
+      this.onLoad?.(json);
       this.loaded = true;
     },
 
     legendHTML() {
-      return buildQuantileLegendHTML(CLASS_LABELS, this.colors, this.breaks, 'ton');
+      const base = buildQuantileLegendHTML(CLASS_LABELS, this.colors, this.breaks, 'ton');
+      return this.extraLegendHTML ? `${base}${this.extraLegendHTML(this.meta)}` : base;
     },
 
     detailHTML(name, variant) {
@@ -445,6 +453,44 @@ function createQuantileSector(config) {
   };
 }
 
+const CORN_CLUSTER_LABELS = {
+  tertinggi: 'Tertinggi (54–114 rb ton)',
+  menengah: 'Menengah (33–54 rb ton)',
+  sedang: 'Sedang (19–33 rb ton)',
+  kecil: 'Kecil (9,5–19 rb ton)',
+  terendah: 'Terendah (3,6–9,5 rb ton)',
+  belum_terklasifikasi: 'Belum terklasifikasi rinci',
+};
+
+const FISHERY_COASTAL_CATEGORIES = {
+  pelabuhan_perikanan: { color: '#0369a1', label: 'Pelabuhan perikanan' },
+  tpi_pesisir: { color: '#0284c7', label: 'TPI / PPI pesisir' },
+  pengolahan_pesisir: { color: '#0d9488', label: 'Sentra olahan laut' },
+  pelabuhan_industri: { color: '#334155', label: 'Pelabuhan industri' },
+};
+
+const GEOLOGY_STATUS_LABELS = {
+  kawasan_konservasi_karst: 'Konservasi air & karst',
+  tambang_rakyat_dan_potensi: 'Tambang rakyat & potensi',
+  potensi_bahan_galian: 'Potensi bahan galian',
+};
+
+const TOURISM_CLUSTERS = {
+  religi: { color: '#6d28d9', label: 'Religi' },
+  pesisir: { color: '#0284c7', label: 'Pesisir & Bahari' },
+  alam_karst: { color: '#059669', label: 'Alam & Perbukitan Kapur' },
+  buatan: { color: '#d97706', label: 'Wisata Buatan' },
+  agro_budaya: { color: '#be185d', label: 'Agro, Budaya & Edukasi' },
+};
+
+function tourismClusterOf(o) {
+  if (o.jenis === 'Wisata Religi') return 'religi';
+  if (/pantai|pasir putih/i.test(o.nama)) return 'pesisir';
+  if (o.jenis === 'Wisata Alam') return 'alam_karst';
+  if (o.jenis === 'Wisata Buatan') return 'buatan';
+  return 'agro_budaya';
+}
+
 const agriculture = createQuantileSector({
   name: 'pertanian',
   shortLabel: 'Pertanian',
@@ -455,20 +501,39 @@ const agriculture = createQuantileSector({
   colors: ['#fef9c3', '#fde047', '#facc15', '#d97706', '#b45309'],
   hoverColor: '#78350f',
   legend: {
-    title: 'Produksi Padi (2024)',
-    description: 'Klasifikasi kuantil produksi padi per kecamatan (ton).',
-    note: 'Semakin gelap warna, semakin tinggi volume produksi padi tahun 2024.',
+    title: 'Pertanian & Lahan Pangan',
+    description: 'Choropleth kuantil produksi padi (2024, ton) dilengkapi konteks jagung, hortikultura, dan tanah.',
+    note: 'Rincian angka absolut jagung & hortikultura per kecamatan 2024 belum tersedia terbuka; ditampilkan total kabupaten & klaster terverifikasi.',
+  },
+  extraLegendHTML(meta) {
+    const rp = meta?.ringkasan_pangan_2024 || {};
+    const jagung = rp.jagung;
+    const padi = rp.padi;
+    return `
+      <div class="legend-summary">
+        <span class="legend-summary-label">Ringkasan Pangan 2024</span>
+        ${padi ? `<div class="legend-summary-row"><span>Total Padi</span><strong>${formatNumber(padi.total_produksi_ton)} ton</strong></div>` : ''}
+        ${jagung ? `<div class="legend-summary-row"><span>Total Jagung</span><strong>${formatNumber(jagung.total_produksi_ton)} ton</strong></div>` : ''}
+        <div class="legend-summary-row"><span>Koridor Bengawan Solo</span><strong>5 kec.</strong></div>
+        <small class="data-source">Sumber: BPS Kab. Tuban, LKjIP/DKP2P 2024 &amp; RTRW (tanah Alluvial/Grumusol/Regosol).</small>
+      </div>
+    `;
   },
   renderDetail(item, variant, className, classColor, maxValue) {
-    const source = 'BPS Kabupaten Tuban (Dinas Pertanian dan Ketahanan Pangan Kabupaten Tuban).';
+    const source = 'BPS Kab. Tuban (2024), LKjIP/DKP2P 2024 &amp; RTRW Kab. Tuban.';
+    const cornLabel = CORN_CLUSTER_LABELS[item.klaster_jagung] || '-';
+    const horti = Array.isArray(item.hortikultura_unggulan) ? item.hortikultura_unggulan : [];
+    const soils = Array.isArray(item.jenis_tanah) ? item.jenis_tanah : [];
 
     if (variant === 'popup') {
       return `
         <div class="popup-divider"></div>
-        <p class="popup-section-title">Pertanian &middot; 2024</p>
-        <p><strong>Produksi padi:</strong> ${formatNumber(item.produksi_padi_ton)} ton</p>
+        <p class="popup-section-title">Pertanian &middot; Pangan 2024</p>
+        <p><strong>Produksi padi:</strong> ${formatNumber(item.produksi_padi_ton)} ton (${className})</p>
         <p><strong>Luas panen:</strong> ${formatNumber(item.luas_panen_ha)} ha</p>
-        <p><strong>Kelas:</strong> ${className}</p>
+        <p><strong>Klaster jagung:</strong> ${escapeHTML(cornLabel)}</p>
+        ${soils.length ? `<p><strong>Jenis tanah:</strong> ${escapeHTML(soils.join(', '))}</p>` : ''}
+        ${item.kawasan_bengawan_solo ? `<p><strong>Koridor:</strong> DAS Bengawan Solo</p>` : ''}
         <small>Sumber: ${source}</small>
       `;
     }
@@ -476,11 +541,15 @@ const agriculture = createQuantileSector({
     return `
       <div class="sector-block">
         <div class="sector-block-title">
-          <span>Pertanian (2024)</span>
-          ${classBadgeHTML(classColor, className)}
+          <span>Pertanian &amp; Pangan (2024)</span>
+          ${classBadgeHTML(classColor, item.prioritas_dokumen ? 'Prioritas Dokumen' : className)}
         </div>
-        ${metricBlockHTML('Produksi Padi', item.produksi_padi_ton, 'ton', maxValue, '#d97706')}
+        ${metricBlockHTML('Produksi Padi (2024)', item.produksi_padi_ton, 'ton', maxValue, '#d97706')}
         <div class="kv-table">
+          <div class="kv-row">
+            <span>Kelas produksi padi</span>
+            <strong>${escapeHTML(className)}</strong>
+          </div>
           <div class="kv-row">
             <span>Luas panen padi</span>
             <strong>${formatNumber(item.luas_panen_ha)} ha</strong>
@@ -493,7 +562,28 @@ const agriculture = createQuantileSector({
                 : '-'
             }</strong>
           </div>
+          <div class="kv-row">
+            <span>Klaster jagung</span>
+            <strong>${escapeHTML(cornLabel)}</strong>
+          </div>
+          ${
+            item.kawasan_bengawan_solo
+              ? `<div class="kv-row"><span>Kawasan pangan</span><strong>Koridor Bengawan Solo</strong></div>`
+              : ''
+          }
         </div>
+        ${
+          horti.length
+            ? `<div class="sector-block-title" style="margin-top:2px"><span>Hortikultura &amp; Agropolitan</span></div>
+               <div class="chip-list">${horti.map((h) => `<span class="info-chip">${escapeHTML(h)}</span>`).join('')}</div>`
+            : ''
+        }
+        ${
+          soils.length
+            ? `<div class="sector-block-title" style="margin-top:2px"><span>Jenis Tanah (RTRW)</span></div>
+               <div class="chip-list">${soils.map((t) => `<span class="info-chip">${escapeHTML(t)}</span>`).join('')}</div>`
+            : ''
+        }
         <small class="data-source">Sumber: ${source}</small>
       </div>
     `;
@@ -503,29 +593,157 @@ const agriculture = createQuantileSector({
 const fishery = createQuantileSector({
   name: 'perikanan',
   shortLabel: 'Perikanan',
-  emptyTitle: 'Potensi Perikanan',
+  emptyTitle: 'Potensi Perikanan & Pesisir',
   url: `${BASE}data/potensi/perikanan.json`,
   checkboxId: 'fishery-layer',
   field: 'produksi_perikanan_budidaya_ton',
   colors: ['#dbeafe', '#93c5fd', '#60a5fa', '#2563eb', '#1e40af'],
   hoverColor: '#1e3a8a',
   legend: {
-    title: 'Perikanan Budidaya (2021)',
-    description: 'Klasifikasi kuantil produksi perikanan budidaya per kecamatan (ton).',
-    note: 'Semakin gelap warna, semakin tinggi volume produksi perikanan budidaya.',
+    title: 'Perikanan & Pesisir',
+    description: 'Choropleth perikanan budidaya (2021, ton) disertai sublayer perikanan tangkap & titik TPI/pelabuhan.',
+    note: 'Budidaya (per kecamatan, 2021) dan tangkap (kisaran kabupaten, 2023–2024) dipisahkan agar tidak mencampur satuan/tahun.',
+  },
+  coastalObjects: [],
+  coastalByDistrict: new Map(),
+  markers: null,
+  hasCoordinates(o) {
+    return (
+      o.lat != null &&
+      o.lng != null &&
+      Number.isFinite(Number(o.lat)) &&
+      Number.isFinite(Number(o.lng))
+    );
+  },
+  onLoad(json) {
+    this.coastalObjects = Array.isArray(json.perikanan_tangkap?.objek_pesisir)
+      ? json.perikanan_tangkap.objek_pesisir
+      : [];
+    this.coastalByDistrict.clear();
+    this.coastalObjects.forEach((o) => {
+      const key = normalizeName(o.kecamatan);
+      const list = this.coastalByDistrict.get(key) || [];
+      list.push(o);
+      this.coastalByDistrict.set(key, list);
+    });
+    this.buildMarkers();
+  },
+  buildMarkers() {
+    this.markers = L.layerGroup();
+    fisheryMarkerMap.clear();
+    const renderer = L.svg({ pane: 'fishery-points' });
+
+    this.coastalObjects
+      .filter((o) => this.hasCoordinates(o))
+      .forEach((o) => {
+        const cat = FISHERY_COASTAL_CATEGORIES[o.kategori] || {
+          color: '#0369a1',
+          label: 'Pesisir',
+        };
+        const marker = L.circleMarker([Number(o.lat), Number(o.lng)], {
+          renderer,
+          pane: 'fishery-points',
+          radius: 7,
+          color: '#ffffff',
+          weight: isLiteMode ? 1.2 : 1.8,
+          fillColor: cat.color,
+          fillOpacity: 0.94,
+        });
+
+        if (!isLiteMode) {
+          marker.bindTooltip(
+            `${escapeHTML(o.nama)}<span class="district-tooltip-val">${escapeHTML(cat.label)} · Kec. ${escapeHTML(o.kecamatan)}</span>`,
+            { direction: 'top', offset: [0, -7], className: 'district-tooltip' }
+          );
+        }
+
+        marker.bindPopup(() => buildFisheryObjectPopup(o), {
+          autoPanPadding: [30, 30],
+          maxWidth: 290,
+        });
+
+        marker.on('click', () => {
+          focusFisheryObject(o, { zoom: false, popup: false });
+        });
+
+        marker.addTo(this.markers);
+        fisheryMarkerMap.set(o.id, marker);
+      });
+  },
+  syncPointsVisibility() {
+    if (!this.markers) return;
+    if (this.active && fisheryPointsVisible) {
+      this.markers.addTo(map);
+    } else {
+      this.markers.remove();
+    }
+  },
+  onToggle(active) {
+    if (fisheryPointsRow) fisheryPointsRow.hidden = !active;
+    this.syncPointsVisibility();
+  },
+  objectListHTML(list, interactive) {
+    return `
+      <ul class="object-list">
+        ${list
+          .map((o) => {
+            const cat = FISHERY_COASTAL_CATEGORIES[o.kategori] || { label: 'Pesisir' };
+            const inner = `
+              <span class="object-list-name">${escapeHTML(o.nama)}<em>${escapeHTML(cat.label)} &middot; Kec. ${escapeHTML(o.kecamatan)}</em></span>
+            `;
+            if (interactive) {
+              return `<li><button type="button" class="object-list-btn is-fishery" data-fish-id="${escapeHTML(o.id)}">${inner}</button></li>`;
+            }
+            return `<li><div class="object-list-static">${inner}</div></li>`;
+          })
+          .join('')}
+      </ul>
+    `;
+  },
+  extraLegendHTML(meta) {
+    const tangkap = meta?.perikanan_tangkap;
+    const pointRows = Object.entries(FISHERY_COASTAL_CATEGORIES)
+      .filter(([key]) => this.coastalObjects.some((o) => o.kategori === key))
+      .map(
+        ([, c]) => `
+          <div class="potential-legend-item">
+            <span class="legend-marker-dot" style="background:${c.color}"></span>
+            <span>${escapeHTML(c.label)}</span>
+          </div>`
+      );
+    return `
+      ${
+        pointRows.length
+          ? `<div class="legend-section-gap">
+              <span class="legend-summary-label">Titik Pesisir &amp; TPI (${this.coastalObjects.length})</span>
+              <div class="legend-items" style="margin-top:4px">${pointRows.join('')}</div>
+            </div>`
+          : ''
+      }
+      <div class="legend-summary">
+        <span class="legend-summary-label">Perikanan Tangkap (Kab.)</span>
+        ${tangkap?.volume_kabupaten_kisaran_ton ? `<div class="legend-summary-row"><span>Kisaran produksi</span><strong>${escapeHTML(tangkap.volume_kabupaten_kisaran_ton.replace('/tahun', '/th'))}</strong></div>` : ''}
+        <div class="legend-summary-row"><span>Pesisir prioritas</span><strong>5 kec.</strong></div>
+        <small class="data-source">Sumber: BPS 2022 (budidaya 2021), LKjIP / DKP Prov. Jatim (PPP Bulu) &amp; RTRW.</small>
+      </div>
+    `;
   },
   renderDetail(item, variant, className, classColor, maxValue, meta) {
     const value = item.produksi_perikanan_budidaya_ton;
-    const sourceName = meta?.sumber?.instansi || 'BPS (sesuai dokumen sumber)';
+    const sourceName = meta?.sumber?.instansi || 'BPS';
     const sourceYear = meta?.sumber?.tahun_publikasi || 2022;
     const source = `${escapeHTML(sourceName)}, publikasi ${escapeHTML(sourceYear)}, Tabel 4.8 hlm. 69.`;
+    const objs = this.coastalByDistrict.get(normalizeName(item.kecamatan)) || [];
+    const soils = Array.isArray(item.jenis_tanah_pesisir) ? item.jenis_tanah_pesisir : [];
 
     if (variant === 'popup') {
       return `
         <div class="popup-divider"></div>
         <p class="popup-section-title">Perikanan Budidaya &middot; 2021</p>
-        <p><strong>Produksi:</strong> ${formatNumber(value)} ton</p>
-        <p><strong>Kelas:</strong> ${className}</p>
+        <p><strong>Produksi budidaya:</strong> ${formatNumber(value)} ton (${className})</p>
+        ${item.pesisir_prioritas ? `<p><strong>Koridor:</strong> Pesisir, Industri &amp; Pelabuhan</p>` : ''}
+        ${item.peran_pesisir ? `<p>${escapeHTML(item.peran_pesisir)}</p>` : ''}
+        ${objs.length ? this.objectListHTML(objs, false) : ''}
         <small>Sumber: ${source}</small>
       `;
     }
@@ -533,10 +751,37 @@ const fishery = createQuantileSector({
     return `
       <div class="sector-block">
         <div class="sector-block-title">
-          <span>Perikanan Budidaya (2021)</span>
-          ${classBadgeHTML(classColor, className)}
+          <span>Perikanan &amp; Pesisir</span>
+          ${classBadgeHTML(classColor, item.pesisir_prioritas ? 'Pesisir Prioritas' : className)}
         </div>
-        ${metricBlockHTML('Produksi Budidaya', value, 'ton', maxValue, '#2563eb')}
+        ${metricBlockHTML('Perikanan Budidaya (2021)', value, 'ton', maxValue, '#2563eb')}
+        <div class="kv-table">
+          <div class="kv-row">
+            <span>Kelas budidaya</span>
+            <strong>${escapeHTML(className)}</strong>
+          </div>
+          ${
+            item.pesisir_prioritas
+              ? `<div class="kv-row"><span>Status dokumen</span><strong>Koridor Pesisir &amp; Pelabuhan</strong></div>`
+              : ''
+          }
+        </div>
+        ${item.peran_pesisir ? `<p class="detail-text">${escapeHTML(item.peran_pesisir)}</p>` : ''}
+        ${
+          soils.length
+            ? `<div class="sector-block-title" style="margin-top:2px"><span>Karakteristik Tanah (RTRW)</span></div>
+               <div class="chip-list">${soils.map((t) => `<span class="info-chip">${escapeHTML(t)}</span>`).join('')}</div>`
+            : ''
+        }
+        ${
+          objs.length
+            ? `<div class="sector-block-title" style="margin-top:2px">
+                <span>TPI, Pelabuhan &amp; Pesisir (${objs.length})</span>
+                <span style="font-weight:400;text-transform:none;letter-spacing:0">Klik untuk zoom</span>
+              </div>
+              ${this.objectListHTML(objs, true)}`
+            : ''
+        }
         <small class="data-source">Sumber: ${source}</small>
       </div>
     `;
@@ -590,7 +835,7 @@ const geology = {
   legend: {
     title: 'Geologi & Pertambangan',
     description: 'Zona Pegunungan Kapur Utara (Zona Rembang), prospek mineral, fitur karst/gua, dan mata air terverifikasi.',
-    note: 'Data bersifat kualitatif-deskriptif tanpa estimasi tonase atau IUP fiktif. Sebagian titik prospek mineral memakai pendekatan desa atau centroid kecamatan.',
+    note: 'Pewarnaan poligon menunjukkan karakteristik dominan tingkat kecamatan, BUKAN batas formasi batuan geologi detail. Tidak memuat estimasi tonase atau IUP fiktif.',
   },
 
   active: false,
@@ -1386,7 +1631,10 @@ const tourism = {
 
     const renderer = L.svg({ pane: 'tourism-points' });
 
-    located.forEach((o) => {
+    located
+      .filter((o) => tourismClusterFilter === 'semua' || tourismClusterOf(o) === tourismClusterFilter)
+      .forEach((o) => {
+      const cluster = TOURISM_CLUSTERS[tourismClusterOf(o)] || { color: '#6d28d9', label: 'Wisata' };
       const radius = this.hasVisits(o)
         ? 5.5 + 8 * Math.sqrt(Number(o.pengunjung_2024) / max)
         : 5;
@@ -1397,13 +1645,13 @@ const tourism = {
         radius,
         color: '#ffffff',
         weight: isLiteMode ? 1 : 1.5,
-        fillColor: '#6d28d9',
+        fillColor: cluster.color,
         fillOpacity: 0.92,
       });
 
       if (!isLiteMode) {
         marker.bindTooltip(
-          `${escapeHTML(o.nama)}${this.hasVisits(o) ? `<span class="district-tooltip-val">${formatNumber(o.pengunjung_2024)} pengunjung (2024)</span>` : ''}`,
+          `${escapeHTML(o.nama)}<span class="district-tooltip-val">${escapeHTML(cluster.label)}${this.hasVisits(o) ? ` · ${formatNumber(o.pengunjung_2024)} pengunjung` : ''}</span>`,
           { direction: 'top', offset: [0, -radius], className: 'district-tooltip' }
         );
       }
@@ -1436,6 +1684,21 @@ const tourism = {
     this.syncPointsVisibility();
   },
 
+  filteredObjects() {
+    if (tourismClusterFilter === 'semua') return this.objects;
+    return this.objects.filter((o) => tourismClusterOf(o) === tourismClusterFilter);
+  },
+
+  applyClusterFilter(cluster) {
+    tourismClusterFilter = cluster;
+    this.markers?.remove();
+    this.buildMarkers();
+    this.syncPointsVisibility();
+    if (!selectedLayer && !selectedDestination && !selectedIndustryObject && !selectedGeologyObject && !selectedFisheryObject) {
+      renderEmptyState();
+    }
+  },
+
   coverageText() {
     const total = this.meta.total_kabupaten?.kunjungan;
     const withVisits = this.objects.filter((o) => this.hasVisits(o)).length;
@@ -1462,8 +1725,21 @@ const tourism = {
     const total = this.meta.total_kabupaten;
     const year = this.meta.sumber_destinasi?.tahun ?? '';
 
+    const clusterRows = Object.entries(TOURISM_CLUSTERS).map(
+      ([key, c]) => `
+        <div class="potential-legend-item">
+          <span class="legend-marker-dot" style="background:${c.color}"></span>
+          <span>${escapeHTML(c.label)}</span>
+          <small>${this.objects.filter((o) => tourismClusterOf(o) === key).length}</small>
+        </div>`
+    );
+
     return `
       ${rows.join('')}
+      <div class="legend-section-gap">
+        <span class="legend-summary-label">Klaster Destinasi (${this.objects.length})</span>
+        <div class="legend-items" style="margin-top:4px">${clusterRows.join('')}</div>
+      </div>
       <div class="legend-summary">
         <span class="legend-summary-label">Ringkasan Kabupaten</span>
         <div class="legend-summary-row">
@@ -1661,7 +1937,9 @@ document.querySelectorAll('.basemap-card').forEach((card) => {
   });
 });
 
-// Titik wisata, industri & geologi di pane sendiri agar selalu di atas poligon
+// Titik pesisir, wisata, industri & geologi di pane sendiri agar selalu di atas poligon
+map.createPane('fishery-points');
+map.getPane('fishery-points').style.zIndex = 645;
 map.createPane('tourism-points');
 map.getPane('tourism-points').style.zIndex = 650;
 map.createPane('industry-points');
@@ -1700,6 +1978,11 @@ function setLabelsVisible(visible) {
 
 toggleLabelsInput?.addEventListener('change', (e) => setLabelsVisible(e.target.checked));
 ctrlLabels?.addEventListener('click', () => setLabelsVisible(!labelsVisible));
+
+toggleFisheryPointsInput?.addEventListener('change', (e) => {
+  fisheryPointsVisible = e.target.checked;
+  fishery.syncPointsVisibility();
+});
 
 toggleGeologyPointsInput?.addEventListener('change', (e) => {
   geologyPointsVisible = e.target.checked;
@@ -1797,8 +2080,28 @@ function buildDistrictPopup(layer) {
   `;
 }
 
+function buildFisheryObjectPopup(o) {
+  const cat = FISHERY_COASTAL_CATEGORIES[o.kategori] || { label: 'Pesisir' };
+  const coordsText = fishery.hasCoordinates(o)
+    ? `${Number(o.lat).toFixed(5)}, ${Number(o.lng).toFixed(5)}`
+    : '-';
+
+  return `
+    <div class="map-popup">
+      <span class="popup-label is-fishery">${escapeHTML(cat.label)}</span>
+      <h3>${escapeHTML(o.nama)}</h3>
+      <div class="popup-divider"></div>
+      <p><strong>Lokasi:</strong> ${escapeHTML(o.desa_kelurahan ?? '-')}, Kec. ${escapeHTML(o.kecamatan)}</p>
+      ${o.keterangan ? `<p>${escapeHTML(o.keterangan)}</p>` : ''}
+      <p><strong>Koordinat:</strong> <span class="kv-mono">${coordsText}</span></p>
+      ${o.sumber ? `<small>Sumber: ${escapeHTML(o.sumber)}</small>` : ''}
+    </div>
+  `;
+}
+
 function buildGeologyObjectPopup(o) {
   const cat = GEOLOGY_OBJECT_CATEGORIES[o.kategori] || { label: 'Geologi' };
+  const statusLabel = GEOLOGY_STATUS_LABELS[o.status_pemanfaatan];
   const coordsText = geology.hasCoordinates(o)
     ? `${Number(o.lat).toFixed(5)}, ${Number(o.lng).toFixed(5)}`
     : '-';
@@ -1810,6 +2113,7 @@ function buildGeologyObjectPopup(o) {
       <div class="popup-divider"></div>
       <p><strong>Fitur/Komoditas:</strong> ${escapeHTML(o.komoditas_fitur ?? '-')}</p>
       <p><strong>Formasi:</strong> ${escapeHTML(o.formasi ?? '-')}</p>
+      ${statusLabel ? `<p><strong>Status:</strong> ${escapeHTML(statusLabel)}</p>` : ''}
       ${o.debit_l_detik ? `<p><strong>Debit:</strong> ${escapeHTML(o.debit_l_detik)}</p>` : ''}
       <p><strong>Lokasi:</strong> ${escapeHTML(o.desa_kelurahan ?? '-')}, Kec. ${escapeHTML(o.kecamatan)}</p>
       <p><strong>Koordinat:</strong> <span class="kv-mono">${coordsText}</span></p>
@@ -1856,6 +2160,227 @@ function buildDestinationPopup(o) {
       ${o.koordinat_sumber ? `<small>Sumber koordinat: ${escapeHTML(o.koordinat_sumber)}</small>` : ''}
     </div>
   `;
+}
+
+function renderAgricultureOverview() {
+  infoDot.hidden = false;
+  const rp = agriculture.meta.ringkasan_pangan_2024 || {};
+  const padi = rp.padi || {};
+  const jagung = rp.jagung || {};
+  const horti = rp.hortikultura || {};
+  const tanahRef = agriculture.meta.referensi_tanah || {};
+  const bSolo = [...agriculture.items.values()].filter((i) => i.kawasan_bengawan_solo).length;
+
+  regionInfo.innerHTML = `
+    <div class="inspector-card">
+      <div class="inspector-head">
+        <div class="inspector-head-row">
+          <span class="inspector-kicker">Pertanian &amp; Lahan Pangan</span>
+        </div>
+        <h3>Padi, Jagung &amp; Hortikultura</h3>
+        <p class="inspector-sub">Ringkasan pangan Kabupaten Tuban (2024) dan sebaran tanah RTRW.</p>
+      </div>
+
+      <div class="kpi-grid-2">
+        <div class="kpi-tile">
+          <span class="kpi-tile-label">Padi 2024</span>
+          <strong class="kpi-tile-value">${formatNumber(padi.total_produksi_ton)}</strong>
+          <span class="kpi-tile-sub">ton · ${formatNumber(padi.total_luas_panen_ha)} ha</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-tile-label">Jagung 2024</span>
+          <strong class="kpi-tile-value">${formatNumber(jagung.total_produksi_ton)}</strong>
+          <span class="kpi-tile-sub">ton · ${jagung.produktivitas_ku_ha ? `${Number(jagung.produktivitas_ku_ha).toLocaleString('id-ID')} ku/ha` : '-'}</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-tile-label">Koridor Bengawan</span>
+          <strong class="kpi-tile-value">${formatNumber(bSolo)} kec.</strong>
+          <span class="kpi-tile-sub">Widang, Plumpang, Soko, Rengel, Parengan</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-tile-label">Panen Jagung</span>
+          <strong class="kpi-tile-value">${formatNumber(jagung.total_luas_panen_ha)}</strong>
+          <span class="kpi-tile-sub">ha (LKjIP 2024)</span>
+        </div>
+      </div>
+
+      ${
+        Array.isArray(horti.komoditas_unggulan) && horti.komoditas_unggulan.length
+          ? `<div class="sector-block">
+              <div class="sector-block-title"><span>Hortikultura Unggulan</span></div>
+              <div class="chip-list">${horti.komoditas_unggulan.map((k) => `<span class="info-chip">${escapeHTML(k)}</span>`).join('')}</div>
+              <small class="data-source">${escapeHTML(horti.catatan_status || '')}</small>
+            </div>`
+          : ''
+      }
+
+      ${
+        Object.keys(tanahRef).length
+          ? `<div class="sector-block">
+              <div class="sector-block-title"><span>Referensi Jenis Tanah (RTRW)</span></div>
+              <div class="program-list">
+                ${Object.entries(tanahRef)
+                  .map(
+                    ([nama, desc]) => `
+                      <div class="program-item">
+                        <strong>${escapeHTML(nama)}</strong>
+                        <small>${escapeHTML(desc)}</small>
+                      </div>`
+                  )
+                  .join('')}
+              </div>
+            </div>`
+          : ''
+      }
+      <small class="data-source">Sumber: BPS Kab. Tuban (2024), LKjIP/DKP2P 2024 &amp; RTRW Kab. Tuban. Klik kecamatan untuk detail klaster.</small>
+    </div>
+  `;
+}
+
+function renderFisheryOverview() {
+  infoDot.hidden = false;
+  const tangkap = fishery.meta.perikanan_tangkap || {};
+  const totalBudidaya = [...fishery.items.values()].reduce(
+    (s, i) => s + (Number(i.produksi_perikanan_budidaya_ton) || 0),
+    0
+  );
+  const prioCount = [...fishery.items.values()].filter((i) => i.pesisir_prioritas).length;
+
+  regionInfo.innerHTML = `
+    <div class="inspector-card">
+      <div class="inspector-head">
+        <div class="inspector-head-row">
+          <span class="inspector-kicker is-fishery">Perikanan &amp; Pesisir</span>
+        </div>
+        <h3>Budidaya, Tangkap &amp; TPI</h3>
+        <p class="inspector-sub">Koridor pesisir utara Tuban (Bancar, Tambakboyo, Jenu, Tuban, Palang).</p>
+      </div>
+
+      <div class="kpi-grid-2">
+        <div class="kpi-tile">
+          <span class="kpi-tile-label">Budidaya (2021)</span>
+          <strong class="kpi-tile-value">${Math.round(totalBudidaya).toLocaleString('id-ID')}</strong>
+          <span class="kpi-tile-sub">ton (20 kecamatan)</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-tile-label">Tangkap (Kab.)</span>
+          <strong class="kpi-tile-value" style="font-size:13.5px">${escapeHTML(tangkap.volume_kabupaten_kisaran_ton || '-')}</strong>
+          <span class="kpi-tile-sub">LKjIP / kajian 2023–24</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-tile-label">Pesisir Prioritas</span>
+          <strong class="kpi-tile-value">${formatNumber(prioCount)} kec.</strong>
+          <span class="kpi-tile-sub">Tema pesisir &amp; pelabuhan</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-tile-label">Titik Pesisir</span>
+          <strong class="kpi-tile-value">${formatNumber(fishery.coastalObjects.length)}</strong>
+          <span class="kpi-tile-sub">PPP, TPI &amp; pelabuhan</span>
+        </div>
+      </div>
+
+      ${
+        fishery.coastalObjects.length
+          ? `<div class="sector-block">
+              <div class="sector-block-title">
+                <span>Pelabuhan, TPI &amp; Pesisir</span>
+                <span style="font-weight:400;text-transform:none;letter-spacing:0">Klik untuk zoom</span>
+              </div>
+              ${fishery.objectListHTML(fishery.coastalObjects, true)}
+            </div>`
+          : ''
+      }
+
+      ${tangkap.catatan_status ? `<small class="data-source">${escapeHTML(tangkap.catatan_status)}</small>` : ''}
+    </div>
+  `;
+
+  regionInfo.querySelectorAll('[data-fish-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const obj = fishery.coastalObjects.find((o) => o.id === btn.dataset.fishId);
+      if (obj) focusFisheryObject(obj, { zoom: true, popup: true });
+    });
+  });
+}
+
+function renderTourismOverview() {
+  infoDot.hidden = false;
+  const filtered = tourism.filteredObjects();
+  const total = tourism.meta.total_kabupaten;
+  const pills = [
+    { key: 'semua', label: `Semua (${tourism.objects.length})`, color: null },
+    ...Object.entries(TOURISM_CLUSTERS).map(([key, c]) => ({
+      key,
+      label: `${c.label} (${tourism.objects.filter((o) => tourismClusterOf(o) === key).length})`,
+      color: c.color,
+    })),
+  ];
+
+  regionInfo.innerHTML = `
+    <div class="inspector-card">
+      <div class="inspector-head">
+        <div class="inspector-head-row">
+          <span class="inspector-kicker is-tourism">Pariwisata &middot; Klaster</span>
+        </div>
+        <h3>Klaster Destinasi Tuban</h3>
+        <p class="inspector-sub">Pengelompokan visual religi, pesisir/bahari, alam karst, buatan &amp; agro/budaya.</p>
+      </div>
+
+      <div class="kpi-grid-2">
+        <div class="kpi-tile">
+          <span class="kpi-tile-label">Destinasi (2025)</span>
+          <strong class="kpi-tile-value">${formatNumber(tourism.objects.length)}</strong>
+          <span class="kpi-tile-sub">19/20 kecamatan</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-tile-label">Kunjungan 2024</span>
+          <strong class="kpi-tile-value" style="font-size:14.5px">${total ? formatNumber(total.kunjungan) : '-'}</strong>
+          <span class="kpi-tile-sub">RPJMD 2025–2029</span>
+        </div>
+      </div>
+
+      <div class="sector-block">
+        <div class="sector-block-title">
+          <span>Filter Klaster Peta</span>
+          <span style="font-weight:400;text-transform:none;letter-spacing:0">${filtered.length} titik</span>
+        </div>
+        <div class="filter-pills" role="group" aria-label="Filter klaster wisata">
+          ${pills
+            .map(
+              (p) => `
+                <button type="button" class="filter-pill ${tourismClusterFilter === p.key ? 'is-active' : ''}" data-tour-cluster="${escapeHTML(p.key)}">
+                  ${p.color ? `<span class="filter-pill-dot" style="background:${p.color}"></span>` : ''}
+                  ${escapeHTML(p.label)}
+                </button>`
+            )
+            .join('')}
+        </div>
+        <ul class="object-list">
+          ${filtered
+            .slice(0, 40)
+            .map((o) => {
+              const c = TOURISM_CLUSTERS[tourismClusterOf(o)];
+              return `<li><button type="button" class="object-list-btn" data-dest-no="${escapeHTML(o.no)}"><span class="object-list-name">${escapeHTML(o.nama)}<em>${escapeHTML(c.label)} &middot; Kec. ${escapeHTML(o.kecamatan)}</em></span>${tourism.hasVisits(o) ? `<span class="object-list-val">${formatNumber(o.pengunjung_2024)}</span>` : ''}</button></li>`;
+            })
+            .join('')}
+        </ul>
+        ${filtered.length > 40 ? `<small class="data-source">Menampilkan 40 dari ${filtered.length} destinasi; gunakan pencarian atau klik kecamatan untuk melihat seluruhnya.</small>` : ''}
+      </div>
+    </div>
+  `;
+
+  regionInfo.querySelectorAll('[data-tour-cluster]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      tourism.applyClusterFilter(btn.dataset.tourCluster);
+    });
+  });
+
+  regionInfo.querySelectorAll('[data-dest-no]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const dest = tourism.objects.find((o) => Number(o.no) === Number(btn.dataset.destNo));
+      if (dest) focusDestination(dest, { zoom: true, popup: true });
+    });
+  });
 }
 
 function renderGeologyOverview() {
@@ -2147,14 +2672,6 @@ function renderIndustryOverview() {
     });
   });
 
-  regionInfo.querySelectorAll('[data-geo-id]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.dataset.geoId;
-      const obj = geology.objects.find((o) => o.id === id);
-      if (obj) focusGeologyObject(obj, { zoom: true, popup: true });
-    });
-  });
-
   regionInfo.querySelectorAll('[data-ind-id]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const obj = industry.objects.find((o) => o.id === btn.dataset.indId);
@@ -2164,6 +2681,16 @@ function renderIndustryOverview() {
 }
 
 function renderEmptyState() {
+  if (agriculture.active && agriculture.loaded) {
+    renderAgricultureOverview();
+    return;
+  }
+
+  if (fishery.active && fishery.loaded) {
+    renderFisheryOverview();
+    return;
+  }
+
   if (geology.active && geology.loaded) {
     renderGeologyOverview();
     return;
@@ -2171,6 +2698,11 @@ function renderEmptyState() {
 
   if (industry.active && industry.loaded) {
     renderIndustryOverview();
+    return;
+  }
+
+  if (tourism.active && tourism.loaded) {
+    renderTourismOverview();
     return;
   }
 
@@ -2203,7 +2735,7 @@ function renderDistrictInspector() {
       <div class="inspector-head">
         <div class="inspector-head-row">
           <span class="inspector-kicker">Kecamatan</span>
-          <button type="button" class="inspector-clear" id="inspector-clear-btn">${geology.active ? 'Ringkasan geologi' : industry.active ? 'Ringkasan industri' : 'Hapus pilihan'}</button>
+          <button type="button" class="inspector-clear" id="inspector-clear-btn">${getActiveSector() ? 'Kembali ke ringkasan' : 'Hapus pilihan'}</button>
         </div>
         <h3>${escapeHTML(name)}</h3>
         <p class="inspector-sub">Kab. ${escapeHTML(properties.kab_kota)}, ${escapeHTML(properties.provinsi)}</p>
@@ -2234,6 +2766,14 @@ function renderDistrictInspector() {
     });
   });
 
+  regionInfo.querySelectorAll('[data-fish-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.fishId;
+      const obj = fishery.coastalObjects.find((o) => o.id === id);
+      if (obj) focusFisheryObject(obj, { zoom: true, popup: true });
+    });
+  });
+
   regionInfo.querySelectorAll('[data-geo-id]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.dataset.geoId;
@@ -2251,9 +2791,74 @@ function renderDistrictInspector() {
   });
 }
 
+function renderFisheryObjectInspector(o) {
+  infoDot.hidden = false;
+  const cat = FISHERY_COASTAL_CATEGORIES[o.kategori] || { color: '#0369a1', label: 'Pesisir' };
+  const hasCoords = fishery.hasCoordinates(o);
+  const coordsStr = hasCoords ? `${Number(o.lat).toFixed(6)}, ${Number(o.lng).toFixed(6)}` : '-';
+  const gmapsUrl = hasCoords
+    ? `https://www.google.com/maps?q=${encodeURIComponent(`${o.lat},${o.lng}`)}`
+    : null;
+
+  regionInfo.innerHTML = `
+    <div class="inspector-card">
+      <div class="inspector-head">
+        <div class="inspector-head-row">
+          <span class="inspector-kicker is-fishery">${escapeHTML(cat.label)}</span>
+          <button type="button" class="inspector-clear" id="inspector-fish-back-btn">Kembali ke kec.</button>
+        </div>
+        <h3>${escapeHTML(o.nama)}</h3>
+        <p class="inspector-sub">${escapeHTML(o.desa_kelurahan ?? '-')}, Kec. ${escapeHTML(o.kecamatan)}</p>
+      </div>
+
+      <div class="kv-table">
+        <div class="kv-row">
+          <span>Kategori</span>
+          <strong>${escapeHTML(cat.label)}</strong>
+        </div>
+        <div class="kv-row">
+          <span>Koordinat</span>
+          <strong class="kv-mono">${coordsStr}</strong>
+        </div>
+      </div>
+
+      ${o.keterangan ? `<p class="detail-text">${escapeHTML(o.keterangan)}</p>` : ''}
+
+      ${
+        hasCoords
+          ? `<div class="action-row">
+              <button type="button" class="btn-secondary" id="copy-fish-coords-btn">Salin koordinat</button>
+              <a class="btn-secondary" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Buka di Maps</a>
+            </div>`
+          : ''
+      }
+
+      ${o.sumber ? `<small class="data-source"><strong>Sumber data:</strong> ${escapeHTML(o.sumber)}</small>` : ''}
+      ${o.koordinat_sumber ? `<small class="data-source"><strong>Sumber koordinat:</strong> ${escapeHTML(o.koordinat_sumber)}</small>` : ''}
+    </div>
+  `;
+
+  document.getElementById('inspector-fish-back-btn')?.addEventListener('click', () => {
+    selectedFisheryObject = null;
+    selectDistrict(o.kecamatan, { zoom: false, popup: false, openInfo: true });
+  });
+
+  const copyBtn = document.getElementById('copy-fish-coords-btn');
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(coordsStr);
+      copyBtn.textContent = 'Tersalin';
+      setTimeout(() => { copyBtn.textContent = 'Salin koordinat'; }, 1500);
+    } catch {
+      copyBtn.textContent = coordsStr;
+    }
+  });
+}
+
 function renderGeologyObjectInspector(o) {
   infoDot.hidden = false;
   const cat = GEOLOGY_OBJECT_CATEGORIES[o.kategori] || { color: '#7c4a1e', label: 'Geologi' };
+  const statusLabel = GEOLOGY_STATUS_LABELS[o.status_pemanfaatan];
   const hasCoords = geology.hasCoordinates(o);
   const coordsStr = hasCoords ? `${Number(o.lat).toFixed(6)}, ${Number(o.lng).toFixed(6)}` : '-';
   const gmapsUrl = hasCoords
@@ -2289,6 +2894,14 @@ function renderGeologyObjectInspector(o) {
           <span>Formasi</span>
           <strong>${escapeHTML(o.formasi ?? '-')}</strong>
         </div>
+        ${
+          statusLabel
+            ? `<div class="kv-row">
+                <span>Status Pemanfaatan</span>
+                <strong>${escapeHTML(statusLabel)}</strong>
+              </div>`
+            : ''
+        }
         <div class="kv-row">
           <span>Koordinat</span>
           <strong class="kv-mono">${coordsStr}</strong>
@@ -2568,6 +3181,7 @@ function selectDistrict(name, { zoom = true, popup = true, openInfo = false } = 
   selectedDestination = null;
   selectedIndustryObject = null;
   selectedGeologyObject = null;
+  selectedFisheryObject = null;
   const previous = selectedLayer;
   selectedLayer = layer;
 
@@ -2606,6 +3220,7 @@ function focusDestination(o, { zoom = true, popup = true } = {}) {
   selectedDestination = o;
   selectedIndustryObject = null;
   selectedGeologyObject = null;
+  selectedFisheryObject = null;
 
   // Tandai kecamatan tempat destinasi berada
   const distLayer = findDistrictLayer(o.kecamatan);
@@ -2630,6 +3245,47 @@ function focusDestination(o, { zoom = true, popup = true } = {}) {
   searchInput.value = o.nama;
   searchClear.hidden = false;
   renderDestinationInspector(o);
+  setActiveTab('info');
+}
+
+function focusFisheryObject(o, { zoom = true, popup = true } = {}) {
+  if (!fishery.active && fishery.loaded) {
+    setActiveSector('fishery');
+  }
+
+  if (!fisheryPointsVisible) {
+    fisheryPointsVisible = true;
+    if (toggleFisheryPointsInput) toggleFisheryPointsInput.checked = true;
+  }
+  fishery.syncPointsVisibility();
+
+  selectedFisheryObject = o;
+  selectedGeologyObject = null;
+  selectedIndustryObject = null;
+  selectedDestination = null;
+
+  const distLayer = findDistrictLayer(o.kecamatan);
+  if (distLayer) {
+    const previous = selectedLayer;
+    selectedLayer = distLayer;
+    if (previous && previous !== distLayer) applyLayerStyle(previous);
+    applyLayerStyle(distLayer);
+  }
+
+  if (fishery.hasCoordinates(o)) {
+    const latlng = [Number(o.lat), Number(o.lng)];
+    if (zoom) {
+      map.setView(latlng, Math.max(map.getZoom(), 13), { animate: !isLiteMode });
+    }
+    const marker = fisheryMarkerMap.get(o.id);
+    if (marker && popup) {
+      marker.openPopup();
+    }
+  }
+
+  searchInput.value = o.nama;
+  searchClear.hidden = false;
+  renderFisheryObjectInspector(o);
   setActiveTab('info');
 }
 
@@ -2732,6 +3388,7 @@ function clearSelection() {
   selectedDestination = null;
   selectedIndustryObject = null;
   selectedGeologyObject = null;
+  selectedFisheryObject = null;
 
   if (previous) applyLayerStyle(previous);
 
@@ -2793,17 +3450,28 @@ function setActiveSector(activeKey) {
 
   if (selectedDestination && activeKey === 'tourism') {
     renderDestinationInspector(selectedDestination);
+  } else if (selectedFisheryObject && activeKey === 'fishery') {
+    renderFisheryObjectInspector(selectedFisheryObject);
   } else if (selectedGeologyObject && activeKey === 'geology') {
     renderGeologyObjectInspector(selectedGeologyObject);
   } else if (selectedIndustryObject && activeKey === 'industry') {
     renderIndustryObjectInspector(selectedIndustryObject);
   } else if (selectedLayer) {
     renderDistrictInspector();
+  } else if (activeKey === 'agriculture' && agriculture.loaded) {
+    renderAgricultureOverview();
+    setActiveTab('info');
+  } else if (activeKey === 'fishery' && fishery.loaded) {
+    renderFisheryOverview();
+    setActiveTab('info');
   } else if (activeKey === 'geology' && geology.loaded) {
     renderGeologyOverview();
     setActiveTab('info');
   } else if (activeKey === 'industry' && industry.loaded) {
     renderIndustryOverview();
+    setActiveTab('info');
+  } else if (activeKey === 'tourism' && tourism.loaded) {
+    renderTourismOverview();
     setActiveTab('info');
   } else {
     renderEmptyState();
@@ -2914,7 +3582,24 @@ function renderSearchDropdown(query) {
         }))
     : [];
 
-  currentSearchItems = [...matchedDistricts, ...matchedGeology, ...matchedIndustry, ...matchedDest];
+  const matchedFishery = fishery.loaded
+    ? fishery.coastalObjects
+        .filter(
+          (o) =>
+            normalizeName(o.nama).includes(q) ||
+            normalizeName(o.desa_kelurahan).includes(q)
+        )
+        .slice(0, 5)
+        .map((o) => ({
+          type: 'fishery',
+          label: o.nama,
+          sub: `${o.desa_kelurahan ?? '-'}, Kec. ${o.kecamatan}`,
+          tag: FISHERY_COASTAL_CATEGORIES[o.kategori]?.label || 'Pesisir',
+          data: o,
+        }))
+    : [];
+
+  currentSearchItems = [...matchedDistricts, ...matchedFishery, ...matchedGeology, ...matchedIndustry, ...matchedDest];
   searchActiveIndex = -1;
 
   if (currentSearchItems.length === 0) {
@@ -2936,6 +3621,20 @@ function renderSearchDropdown(query) {
             <span class="search-option-sub">${escapeHTML(item.sub)}</span>
           </span>
           <span class="search-option-tag">Kecamatan</span>
+        </button>`;
+    });
+  }
+
+  if (matchedFishery.length > 0) {
+    html += `<div class="search-group-label">Perikanan Tangkap &amp; Pesisir</div>`;
+    matchedFishery.forEach((item) => {
+      html += `
+        <button type="button" class="search-option" role="option" data-search-idx="${idx++}">
+          <span class="search-option-main">
+            <span class="search-option-title">${escapeHTML(item.label)}</span>
+            <span class="search-option-sub">${escapeHTML(item.sub)}</span>
+          </span>
+          <span class="search-option-tag tag-fishery">${escapeHTML(item.tag)}</span>
         </button>`;
     });
   }
@@ -2999,6 +3698,8 @@ function pickSearchItem(item) {
 
   if (item.type === 'district') {
     selectDistrict(item.data, { zoom: true, popup: true, openInfo: true });
+  } else if (item.type === 'fishery') {
+    focusFisheryObject(item.data, { zoom: true, popup: true });
   } else if (item.type === 'geology') {
     focusGeologyObject(item.data, { zoom: true, popup: true });
   } else if (item.type === 'industry') {
@@ -3074,6 +3775,7 @@ showAllButton.addEventListener('click', () => {
 resetButton.addEventListener('click', () => {
   geologyCategoryFilter = 'semua';
   industryCategoryFilter = 'semua';
+  tourismClusterFilter = 'semua';
   clearSelection();
   setActiveSector(null);
   setLabelsVisible(false);
@@ -3136,6 +3838,12 @@ async function applyPerformanceMode(pref, { reloadGeo = true, rebuildMarkers = t
       tourism.markers?.remove();
       tourism.buildMarkers();
       if (wasShowing) tourism.syncPointsVisibility();
+    }
+    if (fishery.loaded) {
+      const wasShowingFish = fishery.active && fisheryPointsVisible;
+      fishery.markers?.remove();
+      fishery.buildMarkers();
+      if (wasShowingFish) fishery.syncPointsVisibility();
     }
     if (geology.loaded) {
       const wasShowingGeo = geology.active && geologyPointsVisible;
