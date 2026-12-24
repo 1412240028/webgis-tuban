@@ -470,23 +470,52 @@ const FISHERY_COASTAL_CATEGORIES = {
 };
 
 const GEOLOGY_STATUS_LABELS = {
-  kawasan_konservasi_karst: 'Konservasi air & karst',
-  tambang_rakyat_dan_potensi: 'Tambang rakyat & potensi',
-  potensi_bahan_galian: 'Potensi bahan galian',
+  prioritas_konservasi_ekologis: 'Bernilai konservasi (bukan penetapan KBAK resmi)',
+  rekomendasi_wpr_esdm: 'Rekomendasi WPR (kajian Tekmira ESDM)',
+  tidak_layak_wpr_rtrw: 'Tambang rakyat (tidak layak WPR menurut RTRW/ESDM)',
+  tambang_lokal_dan_prospek: 'Aktivitas tambang lokal & prospek',
+  prospek_konseptual_kecamatan: 'Prospek konseptual kecamatan (bukan IUP)',
+};
+
+const GEOLOGY_SUBTYPE_LABELS = {
+  mata_air: 'Mata air',
+  sungai_bawah_tanah: 'Sungai bawah tanah',
+  air_terjun: 'Air terjun',
+  mata_air_hangat: 'Mata air hangat',
+  gua_karst: 'Gua karst',
+  tebing_singkapan: 'Tebing singkapan',
+  puncak_karst: 'Puncak karst',
+  pasir_kuarsa: 'Pasir kuarsa',
+  dolomit: 'Dolomit',
+  batugamping_kalsit: 'Batugamping & kalsit',
+};
+
+const COORD_PRECISION_LABELS = {
+  titik_lokasi: 'Titik lokasi / POI',
+  pendekatan_desa: 'Pendekatan desa',
+  pendekatan_desa_atau_area: 'Pendekatan desa / area / Plus Code',
+  centroid_kecamatan: 'Centroid kecamatan (bukan lokasi presisi)',
+  belum_terverifikasi_sumber: 'Belum terverifikasi sumber publik',
 };
 
 const TOURISM_CLUSTERS = {
   religi: { color: '#6d28d9', label: 'Religi' },
   pesisir: { color: '#0284c7', label: 'Pesisir & Bahari' },
-  alam_karst: { color: '#059669', label: 'Alam & Perbukitan Kapur' },
+  alam_karst: { color: '#0f766e', label: 'Alam Karst, Gua & Air Terjun' },
+  alam_lainnya: { color: '#65a30d', label: 'Alam Lainnya & Air Hangat' },
   buatan: { color: '#d97706', label: 'Wisata Buatan' },
   agro_budaya: { color: '#be185d', label: 'Agro, Budaya & Edukasi' },
 };
 
+// Pemetaan karakteristik objek (bukan sekadar jenis 'Wisata Alam')
+const NON_KARST_NATURE_NOS = new Set([12, 16, 28, 31, 32, 55, 76]);
+
 function tourismClusterOf(o) {
   if (o.jenis === 'Wisata Religi') return 'religi';
   if (/pantai|pasir putih/i.test(o.nama)) return 'pesisir';
-  if (o.jenis === 'Wisata Alam') return 'alam_karst';
+  if (o.jenis === 'Wisata Alam') {
+    return NON_KARST_NATURE_NOS.has(Number(o.no)) ? 'alam_lainnya' : 'alam_karst';
+  }
   if (o.jenis === 'Wisata Buatan') return 'buatan';
   return 'agro_budaya';
 }
@@ -821,7 +850,7 @@ const GEOLOGY_ZONES = {
 };
 
 const GEOLOGY_OBJECT_CATEGORIES = {
-  mata_air_karst: { color: '#0284c7', label: 'Mata air & sungai karst' },
+  hidrogeologi: { color: '#0284c7', label: 'Hidrogeologi' },
   fitur_karst_gua: { color: '#78350f', label: 'Fitur karst & gua' },
   potensi_mineral: { color: '#b45309', label: 'Prospek mineral' },
 };
@@ -834,8 +863,8 @@ const geology = {
   hoverColor: '#5c3415',
   legend: {
     title: 'Geologi & Pertambangan',
-    description: 'Zona Pegunungan Kapur Utara (Zona Rembang), prospek mineral, fitur karst/gua, dan mata air terverifikasi.',
-    note: 'Pewarnaan poligon menunjukkan karakteristik dominan tingkat kecamatan, BUKAN batas formasi batuan geologi detail. Tidak memuat estimasi tonase atau IUP fiktif.',
+    description: 'Zona Pegunungan Kapur Utara (Zona Rembang), hidrogeologi, fitur karst/gua, dan prospek mineral.',
+    note: 'Poligon = karakteristik dominan kecamatan (bukan batas formasi detail). Titik bergaris putus-putus = centroid kecamatan konseptual, bukan lokasi tambang/IUP terukur.',
   },
 
   active: false,
@@ -921,22 +950,27 @@ const geology = {
           color: '#7c4a1e',
           label: 'Geologi',
         };
-        const radius = o.kategori === 'mata_air_karst' && o.debit_l_detik ? 7.5 : o.kategori === 'potensi_mineral' ? 6.5 : 6;
+        const isCentroid = o.presisi_koordinat === 'centroid_kecamatan';
+        const isVillage = o.presisi_koordinat === 'pendekatan_desa';
+        const radius = o.kategori === 'hidrogeologi' && o.debit_l_detik ? 7.5 : o.kategori === 'potensi_mineral' ? 6.5 : 6;
 
         const marker = L.circleMarker([Number(o.lat), Number(o.lng)], {
           renderer,
           pane: 'geology-points',
           radius,
-          color: '#ffffff',
-          weight: isLiteMode ? 1.2 : 1.8,
+          color: isCentroid ? '#1e293b' : '#ffffff',
+          weight: isCentroid ? 1.5 : isLiteMode ? 1.2 : 1.8,
+          dashArray: isCentroid ? '3 3' : null,
           fillColor: cat.color,
-          fillOpacity: 0.94,
+          fillOpacity: isCentroid ? 0.62 : isVillage ? 0.85 : 0.96,
         });
 
         if (!isLiteMode) {
+          const subLabel = GEOLOGY_SUBTYPE_LABELS[o.subtipe] || cat.label;
+          const precTag = isCentroid ? ' · centroid' : isVillage ? ' · desa' : '';
           const extra = o.debit_l_detik ? ` · ${o.debit_l_detik}` : '';
           marker.bindTooltip(
-            `${escapeHTML(o.nama)}<span class="district-tooltip-val">${escapeHTML(cat.label)}${escapeHTML(extra)}</span>`,
+            `${escapeHTML(o.nama)}<span class="district-tooltip-val">${escapeHTML(subLabel)}${escapeHTML(extra)}${precTag}</span>`,
             { direction: 'top', offset: [0, -radius], className: 'district-tooltip' }
           );
         }
@@ -1002,8 +1036,9 @@ const geology = {
       );
 
     const priorityCount = [...this.items.values()].filter((i) => i.prioritas_dokumen).length;
-    const springCount = this.objects.filter((o) => o.kategori === 'mata_air_karst').length;
+    const hydroCount = this.objects.filter((o) => o.kategori === 'hidrogeologi').length;
     const mineralCount = this.objects.filter((o) => o.kategori === 'potensi_mineral').length;
+    const centroidCount = this.objects.filter((o) => o.presisi_koordinat === 'centroid_kecamatan').length;
 
     return `
       ${areaRows.join('')}
@@ -1012,6 +1047,10 @@ const geology = {
           ? `<div class="legend-section-gap">
               <span class="legend-summary-label">Titik Objek (${this.objects.length})</span>
               <div class="legend-items" style="margin-top:4px">${pointRows.join('')}</div>
+              <div class="potential-legend-item" style="margin-top:5px">
+                <span class="legend-marker-dot" style="background:rgba(180,83,9,0.62);border:1.5px dashed #1e293b;box-shadow:none"></span>
+                <span>Centroid kec. (${formatNumber(centroidCount)})</span>
+              </div>
             </div>`
           : ''
       }
@@ -1022,14 +1061,14 @@ const geology = {
           <strong>${formatNumber(priorityCount)} kec.</strong>
         </div>
         <div class="legend-summary-row">
-          <span>Mata air / sumber karst</span>
-          <strong>${formatNumber(springCount)} titik</strong>
+          <span>Objek hidrogeologi</span>
+          <strong>${formatNumber(hydroCount)} titik</strong>
         </div>
         <div class="legend-summary-row">
           <span>Prospek mineral</span>
           <strong>${formatNumber(mineralCount)} titik</strong>
         </div>
-        <small class="data-source">Sumber: Badan Geologi ESDM, BRIN, Pringgoprawiro (1983), RTRW Kab. Tuban &amp; literatur akademik.</small>
+        <small class="data-source">Sumber: Rahmadi (2002), Neliti, PDAM Tuban, Tekmira/Badan Geologi ESDM, UNSOED/BRIN &amp; Pringgoprawiro (1983).</small>
       </div>
     `;
   },
@@ -2082,6 +2121,7 @@ function buildDistrictPopup(layer) {
 
 function buildFisheryObjectPopup(o) {
   const cat = FISHERY_COASTAL_CATEGORIES[o.kategori] || { label: 'Pesisir' };
+  const precLabel = COORD_PRECISION_LABELS[o.presisi_koordinat];
   const coordsText = fishery.hasCoordinates(o)
     ? `${Number(o.lat).toFixed(5)}, ${Number(o.lng).toFixed(5)}`
     : '-';
@@ -2092,6 +2132,7 @@ function buildFisheryObjectPopup(o) {
       <h3>${escapeHTML(o.nama)}</h3>
       <div class="popup-divider"></div>
       <p><strong>Lokasi:</strong> ${escapeHTML(o.desa_kelurahan ?? '-')}, Kec. ${escapeHTML(o.kecamatan)}</p>
+      ${precLabel ? `<p><strong>Presisi titik:</strong> ${escapeHTML(precLabel)}</p>` : ''}
       ${o.keterangan ? `<p>${escapeHTML(o.keterangan)}</p>` : ''}
       <p><strong>Koordinat:</strong> <span class="kv-mono">${coordsText}</span></p>
       ${o.sumber ? `<small>Sumber: ${escapeHTML(o.sumber)}</small>` : ''}
@@ -2101,19 +2142,22 @@ function buildFisheryObjectPopup(o) {
 
 function buildGeologyObjectPopup(o) {
   const cat = GEOLOGY_OBJECT_CATEGORIES[o.kategori] || { label: 'Geologi' };
+  const subLabel = GEOLOGY_SUBTYPE_LABELS[o.subtipe];
   const statusLabel = GEOLOGY_STATUS_LABELS[o.status_pemanfaatan];
+  const precLabel = COORD_PRECISION_LABELS[o.presisi_koordinat];
   const coordsText = geology.hasCoordinates(o)
     ? `${Number(o.lat).toFixed(5)}, ${Number(o.lng).toFixed(5)}`
     : '-';
 
   return `
     <div class="map-popup">
-      <span class="popup-label is-geology">${escapeHTML(cat.label)}</span>
+      <span class="popup-label is-geology">${escapeHTML(subLabel || cat.label)}</span>
       <h3>${escapeHTML(o.nama)}</h3>
       <div class="popup-divider"></div>
       <p><strong>Fitur/Komoditas:</strong> ${escapeHTML(o.komoditas_fitur ?? '-')}</p>
       <p><strong>Formasi:</strong> ${escapeHTML(o.formasi ?? '-')}</p>
       ${statusLabel ? `<p><strong>Status:</strong> ${escapeHTML(statusLabel)}</p>` : ''}
+      ${precLabel ? `<p><strong>Presisi titik:</strong> ${escapeHTML(precLabel)}</p>` : ''}
       ${o.debit_l_detik ? `<p><strong>Debit:</strong> ${escapeHTML(o.debit_l_detik)}</p>` : ''}
       <p><strong>Lokasi:</strong> ${escapeHTML(o.desa_kelurahan ?? '-')}, Kec. ${escapeHTML(o.kecamatan)}</p>
       <p><strong>Koordinat:</strong> <span class="kv-mono">${coordsText}</span></p>
@@ -2389,9 +2433,10 @@ function renderGeologyOverview() {
   const strata = Array.isArray(framework.stratigrafi_utama) ? framework.stratigrafi_utama : [];
   const reg = geology.meta.regulasi_dan_isu || {};
   const priorityCount = [...geology.items.values()].filter((i) => i.prioritas_dokumen).length;
-  const springCount = geology.objects.filter((o) => o.kategori === 'mata_air_karst').length;
+  const hydroCount = geology.objects.filter((o) => o.kategori === 'hidrogeologi').length;
   const mineralCount = geology.objects.filter((o) => o.kategori === 'potensi_mineral').length;
   const caveCount = geology.objects.filter((o) => o.kategori === 'fitur_karst_gua').length;
+  const refs = Array.isArray(geology.meta.sumber_referensi) ? geology.meta.sumber_referensi : [];
 
   const filtered = geology.filteredObjects();
   const catPills = [
@@ -2422,9 +2467,9 @@ function renderGeologyOverview() {
           <span class="kpi-tile-sub">20/20 kecamatan dipetakan</span>
         </div>
         <div class="kpi-tile">
-          <span class="kpi-tile-label">Mata Air Karst</span>
-          <strong class="kpi-tile-value">${formatNumber(springCount)}</strong>
-          <span class="kpi-tile-sub">Termasuk Goa Ngerong &amp; Beron</span>
+          <span class="kpi-tile-label">Hidrogeologi</span>
+          <strong class="kpi-tile-value">${formatNumber(hydroCount)}</strong>
+          <span class="kpi-tile-sub">Mata air, sungai, terjun, hangat</span>
         </div>
         <div class="kpi-tile">
           <span class="kpi-tile-label">Prospek Mineral</span>
@@ -2495,6 +2540,28 @@ function renderGeologyOverview() {
                   ? `<ul class="compact-list">${reg.isu_strategis.map((i) => `<li>${escapeHTML(i)}</li>`).join('')}</ul>`
                   : ''
               }
+            </div>`
+          : ''
+      }
+
+      ${
+        refs.length
+          ? `<div class="sector-block">
+              <div class="sector-block-title"><span>Referensi Primer (${refs.length})</span></div>
+              <div class="strata-list">
+                ${refs
+                  .map(
+                    (r) => `
+                      <div class="strata-item">
+                        <div class="strata-head">
+                          <strong>${escapeHTML(r.id || 'REF')}</strong>
+                          <span>${escapeHTML((r.tingkat_verifikasi || '').replace(/_/g, ' '))}</span>
+                        </div>
+                        <small>${escapeHTML(r.rujukan)} <em>(${escapeHTML(r.cakupan)})</em></small>
+                      </div>`
+                  )
+                  .join('')}
+              </div>
             </div>`
           : ''
       }
@@ -2890,6 +2957,14 @@ function renderGeologyObjectInspector(o) {
           <span>Fitur / Komoditas</span>
           <strong>${escapeHTML(o.komoditas_fitur ?? '-')}</strong>
         </div>
+        ${
+          GEOLOGY_SUBTYPE_LABELS[o.subtipe]
+            ? `<div class="kv-row">
+                <span>Subtipe</span>
+                <strong>${escapeHTML(GEOLOGY_SUBTYPE_LABELS[o.subtipe])}</strong>
+              </div>`
+            : ''
+        }
         <div class="kv-row">
           <span>Formasi</span>
           <strong>${escapeHTML(o.formasi ?? '-')}</strong>
@@ -2899,6 +2974,14 @@ function renderGeologyObjectInspector(o) {
             ? `<div class="kv-row">
                 <span>Status Pemanfaatan</span>
                 <strong>${escapeHTML(statusLabel)}</strong>
+              </div>`
+            : ''
+        }
+        ${
+          COORD_PRECISION_LABELS[o.presisi_koordinat]
+            ? `<div class="kv-row">
+                <span>Presisi Koordinat</span>
+                <strong>${escapeHTML(COORD_PRECISION_LABELS[o.presisi_koordinat])}</strong>
               </div>`
             : ''
         }
@@ -3050,9 +3133,21 @@ function renderDestinationInspector(o) {
           <strong>${escapeHTML(o.jenis ?? '-')}</strong>
         </div>
         <div class="kv-row">
+          <span>Klaster</span>
+          <strong>${escapeHTML(TOURISM_CLUSTERS[tourismClusterOf(o)]?.label ?? '-')}</strong>
+        </div>
+        <div class="kv-row">
           <span>Pengelola</span>
           <strong>${escapeHTML(o.status_pengelola ?? 'Belum terdata')}</strong>
         </div>
+        ${
+          COORD_PRECISION_LABELS[o.presisi_koordinat]
+            ? `<div class="kv-row">
+                <span>Presisi Koordinat</span>
+                <strong>${escapeHTML(COORD_PRECISION_LABELS[o.presisi_koordinat])}</strong>
+              </div>`
+            : ''
+        }
         <div class="kv-row">
           <span>Koordinat</span>
           <strong class="kv-mono">${coordsStr}</strong>
@@ -3214,8 +3309,14 @@ function focusDestination(o, { zoom = true, popup = true } = {}) {
   if (!tourismPointsVisible) {
     tourismPointsVisible = true;
     toggleTourismPointsInput.checked = true;
-    tourism.syncPointsVisibility();
   }
+
+  if (tourismClusterFilter !== 'semua' && tourismClusterFilter !== tourismClusterOf(o)) {
+    tourismClusterFilter = 'semua';
+    tourism.markers?.remove();
+    tourism.buildMarkers();
+  }
+  tourism.syncPointsVisibility();
 
   selectedDestination = o;
   selectedIndustryObject = null;
@@ -3773,9 +3874,36 @@ showAllButton.addEventListener('click', () => {
 });
 
 resetButton.addEventListener('click', () => {
+  const geoFiltered = geologyCategoryFilter !== 'semua';
+  const indFiltered = industryCategoryFilter !== 'semua';
+  const tourFiltered = tourismClusterFilter !== 'semua';
+
   geologyCategoryFilter = 'semua';
   industryCategoryFilter = 'semua';
   tourismClusterFilter = 'semua';
+
+  fisheryPointsVisible = true;
+  geologyPointsVisible = true;
+  industryPointsVisible = true;
+  tourismPointsVisible = true;
+  if (toggleFisheryPointsInput) toggleFisheryPointsInput.checked = true;
+  if (toggleGeologyPointsInput) toggleGeologyPointsInput.checked = true;
+  if (toggleIndustryPointsInput) toggleIndustryPointsInput.checked = true;
+  if (toggleTourismPointsInput) toggleTourismPointsInput.checked = true;
+
+  if (geoFiltered && geology.loaded) {
+    geology.markers?.remove();
+    geology.buildMarkers();
+  }
+  if (indFiltered && industry.loaded) {
+    industry.markers?.remove();
+    industry.buildMarkers();
+  }
+  if (tourFiltered && tourism.loaded) {
+    tourism.markers?.remove();
+    tourism.buildMarkers();
+  }
+
   clearSelection();
   setActiveSector(null);
   setLabelsVisible(false);

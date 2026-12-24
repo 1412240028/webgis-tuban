@@ -42,7 +42,7 @@ Struktur layer aplikasi mengacu pada dokumen *INFORMASI PETA DIGITAL TEMATIK POT
 | **01. Pesisir, Industri & Pelabuhan** | Bancar, Tambakboyo, Jenu, Tuban, Palang | `Industri & IKM` + `Perikanan & Pesisir` | 20/20 kec., 28 objek industri, 5 titik TPI/pelabuhan/pesisir, data budidaya (2021), kisaran tangkap (kab.) & tanah Regosol/Aluvial (RTRW). |
 | **02. Geologi & Pertambangan** | Singgahan, Kerek, Montong, Merakurak, Rengel, Soko | `Geologi & Pertambangan` | 20/20 kec. (dominan tingkat kecamatan), kerangka 11 formasi stratigrafi Zona Rembang, 28 titik karst/mata air/mineral dengan `status_pemanfaatan`. |
 | **03. Pertanian & Lahan Pangan** | Widang, Plumpang, Soko, Rengel, Parengan | `Pertanian & Pangan` | Produksi padi 2024 (20/20 kec.), total & klaster jagung (2024), hortikultura kualitatif, koridor Bengawan Solo & jenis tanah RTRW. |
-| **04. Pariwisata (Religi, Alam & Budaya)** | Tuban, Semanding, Singgahan | `Pariwisata` | 84/84 destinasi berkoordinat, 12 data kunjungan (2024), serta **5 klaster visual** dengan filter interaktif. |
+| **04. Pariwisata (Religi, Alam & Budaya)** | Tuban, Semanding, Singgahan | `Pariwisata` | 84/84 destinasi berkoordinat, 12 data kunjungan (2024), serta **6 klaster berbasis karakteristik objek** dengan filter interaktif. |
 
 ---
 
@@ -53,7 +53,7 @@ Struktur layer aplikasi mengacu pada dokumen *INFORMASI PETA DIGITAL TEMATIK POT
 | **Antarmuka GIS** | *Full-bleed workspace* | Top bar ramping, sidebar docked *collapsible* (`Layer` / `Informasi`), legenda mengambang yang bisa dilipat, serta drawer responsif untuk mobile. |
 | **Pencarian Terpadu** | Autocomplete lintas 5 layer | Cari **kecamatan**, **TPI/pelabuhan pesisir**, **mata air/karst/prospek mineral**, **industri & sentra IKM**, maupun **destinasi wisata** dengan navigasi keyboard (`↑`, `↓`, `Enter`, `Esc`). |
 | **Visualisasi Tematik** | Choropleth + *point overlay* | Kuantil padi & perikanan budidaya, zona fisiografi geologi, klasifikasi zonasi industri, serta marker interaktif pada 4 layer (`fishery`, `geology`, `industry`, `tourism`). |
-| **Filter & Inspektor** | Panel ringkasan kontekstual | Dashboard ringkasan per layer aktif, filter kategori **Geologi** (3 kategori) & **Industri** (5 kategori), filter **Klaster Pariwisata** (5 klaster), **Salin koordinat**, dan **Buka di Maps**. |
+| **Filter & Inspektor** | Panel ringkasan kontekstual | Dashboard ringkasan per layer aktif, filter kategori **Geologi** (3 kategori) & **Industri** (5 kategori), filter **Klaster Pariwisata** (6 klaster), **Salin koordinat**, dan **Buka di Maps**. |
 | **Peta Dasar** | 4 pilihan bebas API key | **Bersih** (Esri World Light Gray Canvas), **OSM** (OpenStreetMap), **Satelit** (Esri World Imagery), dan **Topografi** (OpenTopoMap) dengan penyesuaian kontras batas otomatis. |
 | **Kontrol & Telemetri** | Bar informasi langsung | Koordinat kursor (`WGS 84 / EPSG:4326`), tingkat zoom (`Z`), skala metrik Leaflet, atribusi peta dinamis, dan toggle label nama kecamatan. |
 | **Performa** | Mode `Otomatis` / `Standar` / `Ringan` | Deteksi CPU/RAM/hemat data otomatis, GeoJSON tereduksi **94,7%**, serta opsi **Sembunyikan peta dasar** untuk menghemat RAM dan kuota. |
@@ -70,7 +70,7 @@ Seluruh data tematik disimpan sebagai JSON statis di `public/data/potensi/` dan 
 | **Perikanan & Pesisir** | `perikanan.json` | 2021–2024 | 20/20 kec. + **5 titik** | Budidaya **44.167,8 ton** (2021) · Tangkap kab. **33.170–34.043 ton/th** · PPP Bulu & TPI Karangagung |
 | **Geologi & Pertambangan** | `geologi.json` | Regional / 2024 | 20/20 kec. + **28 titik** | Zona Rembang · **11 formasi stratigrafi** · 6 kec. prioritas · 13 mata air, 5 karst/gua, 10 mineral |
 | **Industri & IKM** | `industri.json` | 2017–2024 | 20/20 kec. + **28 titik** | PDRB pengolahan **30,69%** · **7.567 IKM** (2024) · Perda No. 2/2023 |
-| **Pariwisata** | `pariwisata.json` | 2024–2025 | 19/20 kec. + **84/84 titik** | **6.041.253** kunjungan kab. (2024) · **5 klaster visual** interaktif |
+| **Pariwisata** | `pariwisata.json` | 2024–2025 | 19/20 kec. + **84/84 titik** | **6.041.253** kunjungan kab. (2024) · **6 klaster** berbasis karakteristik |
 
 <details>
 <summary><strong>🌾 Detail Pertanian &amp; Lahan Pangan (2024)</strong></summary>
@@ -99,11 +99,12 @@ Seluruh data tematik disimpan sebagai JSON statis di `public/data/potensi/` dan 
 - **Kerangka fisiografi:** **Zona Rembang / Pegunungan Kapur Utara (Antiklinorium Rembang)** pada Cekungan Jawa Timur Utara, mencakup **11 formasi stratigrafi utama** (`Formasi Ngimbang` → `Kujung` → `Prupuh` → `Tuban` → `Tawun/Anggota Ngrayong` → `Bulu` → `Wonocolo` → `Ledok` → `Mundu` → `Paciran` → `Lidah & Endapan Aluvium`).
 - **6 Kecamatan prioritas dokumen:** `Singgahan`, `Kerek`, `Montong`, `Merakurak`, `Rengel`, dan `Soko`.
 - **5 Zona dominan tingkat kecamatan:** Karst &amp; tambang prioritas (`6 kec.`), Karst/batugamping/dolomit sekunder (`4 kec.`), Pesisir &amp; pasir kuarsa (`4 kec.`), Perbukitan transisi Rembang (`4 kec.`), dan Endapan aluvium Bengawan Solo (`2 kec.`).
-- **28 Titik `objek_geologi` tervalidasi poligon GeoJSON (3 kategori):**
-  - `mata_air_karst` (**13**): Goa Ngerong (`573,7 – 980 L/detik`), Sendang Beron (`±458 L/detik`), Sendang Bektiharjo (`580 – 1.123 L/detik`), Sumber Mata Air Krawak, Sendang Maibit, Silowo, Sendang Wangi, Sendang Asmoro, Sumber Ngipeng, Nglirip, Sumber Air Jegulo, Air Hangat Prataan, dan Air Hangat Sumber Beji.
-  - `fitur_karst_gua` (**5**): Goa Akbar, Goa Suci, Tebing Pelangi, Bukit Karst Ngandong, dan Puncak Rengit.
-  - `potensi_mineral` (**10**): Blok Pasir Kuarsa Bancar (Latsari &amp; Bulujowo), Dolomit Palang (Leran Wetan &amp; Wangun), serta prospek batugamping kristalin/kalsit/pasir kuarsa di Montong, Kerek, Rengel, Soko, Singgahan, dan Merakurak.
-- **Status pemanfaatan (`status_pemanfaatan`):** Membedakan `kawasan_konservasi_karst` (18), `tambang_rakyat_dan_potensi` (4), dan `potensi_bahan_galian` (6).
+- **28 Titik `objek_geologi` tervalidasi poligon GeoJSON (3 kategori netral):**
+  - `hidrogeologi` (**13**): dipisahkan tegas per `subtipe` — `mata_air` (**9**: Sendang Beron `±458 L/detik`, Sendang Bektiharjo `580 – 1.123 L/detik`, Sumber Krawak, Sendang Maibit, Silowo, Sendang Wangi, Sendang Asmoro, Sumber Ngipeng, Sumber Air Jegulo), `sungai_bawah_tanah` (**1**: Goa Ngerong `573,7 L/detik`), `air_terjun` (**1**: Air Terjun Nglirip), dan `mata_air_hangat` (**2**: Prataan, Sumber Beji).
+  - `fitur_karst_gua` (**5**): `gua_karst` (Goa Akbar, Goa Suci), `tebing_singkapan` (Tebing Pelangi), dan `puncak_karst` (Bukit Karst Ngandong, Puncak Rengit).
+  - `potensi_mineral` (**10**): `pasir_kuarsa` (Bancar Latsari &amp; Bulujowo), `dolomit` (Palang Leran Wetan &amp; Wangun), dan `batugamping_kalsit` (Montong, Kerek, Rengel, Soko, Singgahan, Merakurak).
+- **Status pemanfaatan (non-legalistik):** `prioritas_konservasi_ekologis` (**18**, *bukan* penetapan KBAK resmi), `rekomendasi_wpr_esdm` (**1**, Leran Wetan — kajian Tekmira ESDM), `tidak_layak_wpr_rtrw` (**1**, Wangun — dekat permukiman &amp; situs Goa Suci), `tambang_lokal_dan_prospek` (**2**, Bancar), dan `prospek_konseptual_kecamatan` (**6**, bukan lokasi IUP terukur).
+- **Presisi koordinat (`presisi_koordinat`):** `titik_lokasi` (**16**), `pendekatan_desa` (**6**), dan `centroid_kecamatan` (**6**, digambar dengan garis putus-putus pada peta).
 - **Catatan status KBAK:** Segmen barat Pegunungan Kapur Utara telah memiliki KBAK Sukolilo (*Kepmen ESDM No. 2641 K/40/MEM/2014*); di Kabupaten Tuban status formal KBAK merujuk kajian inventarisasi Badan Geologi &amp; zonasi RTRW daerah di bawah Permen ESDM No. 17/2012.
 
 </details>
@@ -122,14 +123,15 @@ Seluruh data tematik disimpan sebagai JSON statis di `public/data/potensi/` dan 
 <summary><strong>🗺️ Detail Pariwisata (2024–2025)</strong></summary>
 
 - **Cakupan destinasi:** **84/84** destinasi berkoordinat `lat`/`lng` valid di **19 kecamatan** (Kecamatan Widang tidak memiliki destinasi pada daftar sumber 2025).
-- **5 Klaster visual interaktif (dihitung dinamis tanpa mengubah file data sumber):**
+- **6 Klaster visual berbasis karakteristik objek (bukan sekadar label `Wisata Alam`):**
   - **Wisata Buatan** (non-pesisir): **29**
   - **Religi**: **19**
-  - **Alam &amp; Perbukitan Kapur** (non-pesisir): **17**
   - **Pesisir &amp; Bahari**: **11**
+  - **Alam Karst, Gua &amp; Air Terjun**: **10** (Banyu Langse, Ngandong, Goa Akbar, Bongok, Silowo, Nglirip, Watu Ondo, Gunung Dingklik, Goa Suci, Gajahan)
+  - **Alam Lainnya &amp; Air Hangat**: **7** (Air Panas Nganget, Gunung Uceng, Negeri Atas Air, Air Hangat Prataan, Agro Park Klumpit, Nganget Singgahan, Suruan Eco Park)
   - **Agro, Budaya &amp; Edukasi** (`Wisata Agro`, `Budaya`, `Event`, `Edukasi`): **8**
 - **Data kunjungan 2024 (RPJMD 2025–2029):** Total kabupaten **`6.041.253`** (`6.041.169` nusantara, `84` mancanegara). Rincian tersedia untuk **12 destinasi** (**5.277.242 kunjungan**, ±87% total kabupaten). Ukuran marker berskala akar kuadrat terhadap kunjungan 2024.
-- **Catatan sumber koordinat:** **35** destinasi mencatat `koordinat_sumber` secara eksplisit. `#21 Tebing Pelangi` (`Tuwiri Kulon`) disesuaikan ke `Merakurak`; `#59 Makam Pangeran Atasangin` digeser ±21 m dari `#83 Makam Brawijaya Pamungkas` agar dapat diklik terpisah.
+- **Provenance & presisi koordinat (`presisi_koordinat`):** Seluruh **84/84** destinasi kini mencatat status sumber koordinat secara eksplisit: **35** memiliki rujukan eksternal (**19** `titik_lokasi` + **16** `pendekatan_desa_atau_area` termasuk Plus Code) dan **49** ditandai `belum_terverifikasi_sumber` (tanpa mengarang sumber). `#21 Tebing Pelangi` (`Tuwiri Kulon`) disesuaikan ke `Merakurak`; `#59 Makam Pangeran Atasangin` digeser ±21 m dari `#83 Makam Brawijaya Pamungkas` agar dapat diklik terpisah.
 
 </details>
 
@@ -273,7 +275,7 @@ npm run preview
 - **Batas Administrasi:** GeoJSON 20 kecamatan Kabupaten Tuban (`public/data/administrasi/`).
 - **Pertanian & Lahan Pangan:** BPS Kabupaten Tuban / Dinas Pertanian dan Ketahanan Pangan (padi 2024), LKjIP / DKP2P Kabupaten Tuban 2024 (total jagung), olahan BPS / `tubankab.go.id` (klaster jagung), dan RTRW Kabupaten Tuban (hortikultura, agropolitan & sebaran jenis tanah).
 - **Perikanan & Pesisir:** BPS (2022) Tabel 4.8 hlm. 69 (budidaya 2021), LKjIP Kabupaten Tuban & kajian Unigoro (kisaran tangkap), UPT PPP Bulu / DKP Prov. Jawa Timur, dan RTRW Kabupaten Tuban.
-- **Geologi & Pertambangan:** Badan Geologi Kementerian ESDM (pasir kuarsa Formasi Ngrayong, dolomit Palang, kerangka KBAK), BRIN & jurnal akademik (UGM, Unsoed, UINSA, UB, Neliti), Harsono Pringgoprawiro (1983), serta RTRW Kabupaten Tuban / BPK.
+- **Geologi & Pertambangan (`REF-01` s.d. `REF-08`):** Rahmadi (2002 / LIPI, repositori UINSA — debit Goa Ngerong `573,7 L/detik`), artikel Neliti *"Valuasi Ekonomi Kebutuhan Air di Kecamatan Semanding Kabupaten Tuban..."* (debit Bektiharjo `580–1.123 L/detik`), inventarisasi Perumda Air Minum Tirta Lestari / PDAM Tuban (Beron `±458 L/detik`), *Jurnal Teknologi Mineral dan Batubara* Tekmira ESDM (WPR dolomit Kec. Palang: Leran Wetan layak, Wangun tidak layak), laporan pasir kuarsa Formasi Ngrayong Badan Geologi ESDM, studi Formasi Paciran Sumberarum Kerek (UNSOED/BRIN), Pringgoprawiro (1983), serta Permen ESDM No. 17/2012.
 - **Industri & IKM:** Perda No. 2/2023, RPJMD 2025–2029, LKjIP 2024, *Kajian Pengembangan Kompetensi Industri* (2024), Disnakerin, SINFRA Jatim, serta situs resmi perusahaan (`sig.id`, `solusibangunindonesia.com`, `utsg.co.id`, `kig.co.id`, `tppi.co.id`, `iksg.co.id`, `plnnusantarapower.co.id`, `pertamina.com`, `variabeton.com`).
 - **Pariwisata:** Data terbuka *Destinasi Wisata di Tuban Tahun 2025* & RPJMD Kabupaten Tuban 2025–2029 (kunjungan 2024).
 

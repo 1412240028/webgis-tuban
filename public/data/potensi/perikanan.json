@@ -15,7 +15,13 @@
     "url": "https://siseva.tubankab.go.id/penelitian/laporan-kajian-model-pengelolaan-bumdes-dalam-membangun-perekonomian-desa-di-kabupaten-tuban-1699413524.pdf"
   },
   "catatan": "Choropleth tetap menampilkan data kuantitatif produksi perikanan budidaya tahun 2021 per kecamatan (BPS, 2022). Informasi perikanan tangkap dan pelabuhan/TPI pesisir (2023–2024) ditambahkan sebagai sublayer terpisah agar tidak mencampur data budidaya dan tangkap.",
-  "kecamatan_pesisir_prioritas": ["Bancar", "Tambakboyo", "Jenu", "Tuban", "Palang"],
+  "kecamatan_pesisir_prioritas": [
+    "Bancar",
+    "Tambakboyo",
+    "Jenu",
+    "Tuban",
+    "Palang"
+  ],
   "perikanan_tangkap": {
     "volume_kabupaten_kisaran_ton": "33.170 – 34.043 ton/tahun",
     "catatan_status": "Data volume absolut per kecamatan untuk perikanan tangkap belum tersedia terbuka; angka total kabupaten bersumber dari LKjIP & publikasi akademik (Unigoro / Pemkab Tuban), ditambah potensi bioekonomi ikan tembang di PPP Bulu.",
@@ -31,7 +37,8 @@
         "lng": 111.725344,
         "keterangan": "Pelabuhan perikanan pantai utama di Tuban barat. Kajian bioekonomi ikan tembang mencatat potensi MSY ±2.486 ton dan JTB ±2.238 ton.",
         "sumber": "UPT PPP Bulu / DKP Prov. Jawa Timur",
-        "koordinat_sumber": "Koordinat UPT PPP Bulu (Jl. Raya Tuban–Semarang KM 45, Bulumeduro)"
+        "koordinat_sumber": "Koordinat UPT PPP Bulu (Jl. Raya Tuban–Semarang KM 45, Bulumeduro)",
+        "presisi_koordinat": "titik_lokasi"
       },
       {
         "id": "PIK-TPI-02",
@@ -43,7 +50,8 @@
         "lng": 112.1694,
         "keterangan": "Salah satu sentra pendaratan dan pelelangan ikan tangkap terbesar di Kabupaten Tuban (koridor pesisir Palang).",
         "sumber": "Kajian perikanan tangkap Tuban (Unigoro) & Wikimapia",
-        "koordinat_sumber": "Titik TPI/PPI Karangagung (6°53′51″S 112°10′10″E, Wikimapia)"
+        "koordinat_sumber": "Titik TPI/PPI Karangagung (6°53′51″S 112°10′10″E, Wikimapia)",
+        "presisi_koordinat": "titik_lokasi"
       },
       {
         "id": "PIK-TPI-03",
@@ -55,7 +63,8 @@
         "lng": 112.0528594,
         "keterangan": "Sentra pengolahan dan pemasaran hasil perikanan tangkap pesisir Kota Tuban (referensi silang industri.json).",
         "sumber": "Data industri.json & Pemkab Tuban",
-        "koordinat_sumber": "Titik Plaza Ikan Karangsari tervalidasi pada industri.json"
+        "koordinat_sumber": "Titik Plaza Ikan Karangsari tervalidasi pada industri.json",
+        "presisi_koordinat": "titik_lokasi"
       },
       {
         "id": "PIK-TPI-04",
@@ -67,7 +76,8 @@
         "lng": 111.83666,
         "keterangan": "Sentra pengolahan hasil laut/kerupuk ikan pesisir Tambakboyo (referensi silang industri.json).",
         "sumber": "Data industri.json & kajian desa pesisir",
-        "koordinat_sumber": "Titik Desa Pabeyan tervalidasi pada industri.json"
+        "koordinat_sumber": "Titik Desa Pabeyan tervalidasi pada industri.json",
+        "presisi_koordinat": "pendekatan_desa"
       },
       {
         "id": "PIK-TPI-05",
@@ -79,135 +89,185 @@
         "lng": 111.8975,
         "keterangan": "Infrastruktur pelabuhan industri utama pada koridor Pesisir, Industri & Pelabuhan (referensi silang industri.json).",
         "sumber": "PT Semen Indonesia (Persero) Tbk & industri.json",
-        "koordinat_sumber": "Titik Tersus SIG tervalidasi pada industri.json"
+        "koordinat_sumber": "Titik Tersus SIG tervalidasi pada industri.json",
+        "presisi_koordinat": "titik_lokasi"
       }
-    ]
+    ],
+    "tahun_referensi": "2023–2024",
+    "satuan": "ton/tahun"
   },
   "data": [
     {
       "kecamatan": "Kenduruan",
-      "produksi_perikanan_budidaya_ton": 113.90,
+      "produksi_perikanan_budidaya_ton": 113.9,
       "pesisir_prioritas": false,
-      "jenis_tanah_pesisir": ["Regosol"]
+      "jenis_tanah_pesisir": [
+        "Regosol"
+      ]
     },
     {
       "kecamatan": "Bangilan",
       "produksi_perikanan_budidaya_ton": 439.27,
       "pesisir_prioritas": false,
-      "jenis_tanah_pesisir": ["Regosol"]
+      "jenis_tanah_pesisir": [
+        "Regosol"
+      ]
     },
     {
       "kecamatan": "Senori",
       "produksi_perikanan_budidaya_ton": 341.34,
       "pesisir_prioritas": false,
-      "jenis_tanah_pesisir": ["Regosol"]
+      "jenis_tanah_pesisir": [
+        "Regosol"
+      ]
     },
     {
       "kecamatan": "Singgahan",
-      "produksi_perikanan_budidaya_ton": 684.70,
+      "produksi_perikanan_budidaya_ton": 684.7,
       "pesisir_prioritas": false,
-      "jenis_tanah_pesisir": ["Regosol"]
+      "jenis_tanah_pesisir": [
+        "Regosol"
+      ]
     },
     {
       "kecamatan": "Montong",
       "produksi_perikanan_budidaya_ton": 475.55,
       "pesisir_prioritas": false,
-      "jenis_tanah_pesisir": ["Regosol"]
+      "jenis_tanah_pesisir": [
+        "Regosol"
+      ]
     },
     {
       "kecamatan": "Parengan",
-      "produksi_perikanan_budidaya_ton": 300.80,
+      "produksi_perikanan_budidaya_ton": 300.8,
       "pesisir_prioritas": false,
-      "jenis_tanah_pesisir": ["Aluvial", "Regosol"]
+      "jenis_tanah_pesisir": [
+        "Aluvial",
+        "Regosol"
+      ]
     },
     {
       "kecamatan": "Soko",
-      "produksi_perikanan_budidaya_ton": 1460.70,
+      "produksi_perikanan_budidaya_ton": 1460.7,
       "pesisir_prioritas": false,
-      "jenis_tanah_pesisir": ["Aluvial", "Regosol"]
+      "jenis_tanah_pesisir": [
+        "Aluvial",
+        "Regosol"
+      ]
     },
     {
       "kecamatan": "Rengel",
       "produksi_perikanan_budidaya_ton": 3213.92,
       "pesisir_prioritas": false,
-      "jenis_tanah_pesisir": ["Aluvial", "Regosol"]
+      "jenis_tanah_pesisir": [
+        "Aluvial",
+        "Regosol"
+      ]
     },
     {
       "kecamatan": "Grabagan",
       "produksi_perikanan_budidaya_ton": 76.94,
       "pesisir_prioritas": false,
-      "jenis_tanah_pesisir": ["Aluvial"]
+      "jenis_tanah_pesisir": [
+        "Aluvial"
+      ]
     },
     {
       "kecamatan": "Plumpang",
       "produksi_perikanan_budidaya_ton": 6985.02,
       "pesisir_prioritas": false,
-      "jenis_tanah_pesisir": ["Aluvial"]
+      "jenis_tanah_pesisir": [
+        "Aluvial"
+      ]
     },
     {
       "kecamatan": "Widang",
-      "produksi_perikanan_budidaya_ton": 9226.80,
+      "produksi_perikanan_budidaya_ton": 9226.8,
       "pesisir_prioritas": false,
-      "jenis_tanah_pesisir": ["Aluvial", "Regosol"]
+      "jenis_tanah_pesisir": [
+        "Aluvial",
+        "Regosol"
+      ]
     },
     {
       "kecamatan": "Palang",
       "produksi_perikanan_budidaya_ton": 5213.02,
       "pesisir_prioritas": true,
       "peran_pesisir": "Sentra perikanan tangkap (TPI Karangagung), pesisir & pengolahan hasil laut",
-      "jenis_tanah_pesisir": ["Aluvial", "Regosol"]
+      "jenis_tanah_pesisir": [
+        "Aluvial",
+        "Regosol"
+      ]
     },
     {
       "kecamatan": "Semanding",
-      "produksi_perikanan_budidaya_ton": 730.00,
+      "produksi_perikanan_budidaya_ton": 730,
       "pesisir_prioritas": false,
-      "jenis_tanah_pesisir": ["Aluvial", "Regosol"]
+      "jenis_tanah_pesisir": [
+        "Aluvial",
+        "Regosol"
+      ]
     },
     {
       "kecamatan": "Tuban",
-      "produksi_perikanan_budidaya_ton": 565.00,
+      "produksi_perikanan_budidaya_ton": 565,
       "pesisir_prioritas": true,
       "peran_pesisir": "Pusat kota pesisir, pengolahan ikan asap (Karangsari) & wisata pantai",
-      "jenis_tanah_pesisir": ["Aluvial"]
+      "jenis_tanah_pesisir": [
+        "Aluvial"
+      ]
     },
     {
       "kecamatan": "Jenu",
       "produksi_perikanan_budidaya_ton": 7395.08,
       "pesisir_prioritas": true,
       "peran_pesisir": "Koridor pelabuhan industri (Tersus SIG), KIT, energi & perikanan budidaya tambak",
-      "jenis_tanah_pesisir": ["Aluvial"]
+      "jenis_tanah_pesisir": [
+        "Aluvial"
+      ]
     },
     {
       "kecamatan": "Merakurak",
-      "produksi_perikanan_budidaya_ton": 2243.00,
+      "produksi_perikanan_budidaya_ton": 2243,
       "pesisir_prioritas": false,
-      "jenis_tanah_pesisir": ["Aluvial"]
+      "jenis_tanah_pesisir": [
+        "Aluvial"
+      ]
     },
     {
       "kecamatan": "Kerek",
-      "produksi_perikanan_budidaya_ton": 458.00,
+      "produksi_perikanan_budidaya_ton": 458,
       "pesisir_prioritas": false,
-      "jenis_tanah_pesisir": ["Regosol"]
+      "jenis_tanah_pesisir": [
+        "Regosol"
+      ]
     },
     {
       "kecamatan": "Tambakboyo",
       "produksi_perikanan_budidaya_ton": 1599.52,
       "pesisir_prioritas": true,
       "peran_pesisir": "Koridor pesisir barat, industri semen & sentra pengolahan ikan (Pabeyan)",
-      "jenis_tanah_pesisir": ["Regosol"]
+      "jenis_tanah_pesisir": [
+        "Regosol"
+      ]
     },
     {
       "kecamatan": "Jatirogo",
-      "produksi_perikanan_budidaya_ton": 58.50,
+      "produksi_perikanan_budidaya_ton": 58.5,
       "pesisir_prioritas": false,
-      "jenis_tanah_pesisir": ["Regosol"]
+      "jenis_tanah_pesisir": [
+        "Regosol"
+      ]
     },
     {
       "kecamatan": "Bancar",
       "produksi_perikanan_budidaya_ton": 2586.74,
       "pesisir_prioritas": true,
       "peran_pesisir": "Pelabuhan Perikanan Pantai (PPP) Bulu & pendaratan ikan tangkap utama Tuban barat",
-      "jenis_tanah_pesisir": ["Mediteran Merah Kuning", "Grumusol"]
+      "jenis_tanah_pesisir": [
+        "Mediteran Merah Kuning",
+        "Grumusol"
+      ]
     }
   ]
 }
