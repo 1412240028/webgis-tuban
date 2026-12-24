@@ -115,7 +115,7 @@ Seluruh data tematik disimpan sebagai JSON statis di `public/data/potensi/` dan 
 - **Regulasi acuan:** Perda Kabupaten Tuban No. 2 Tahun 2023 (*Rencana Pembangunan Industri Kabupaten Tuban 2023–2043*).
 - **Indikator makro:** Total IKM `7.820 unit` (2023) → **`7.567 unit`** (2024, −3,2%); kontribusi PDRB pengolahan **`30,69%`**; pertumbuhan PDRB 2024 **`+5,63%`** (target RPJMD `7,53%`); UMKM makro 2023 `52.550 unit`; fasilitasi merek IKM gratis `30` (2022) → `52` (2023) → **`130`** (2024).
 - **Klasifikasi 20/20 kecamatan:** IKM kecil terbanyak 2017 (`Kerek`: `1.034`), IKM menengah terbanyak 2017 (`Plumpang`: `17`), kawasan industri strategis (`Jenu`, `Tambakboyo`, `Merakurak`), konsentrasi industri menengah (`Bancar`, `Palang`, `Semanding`, `Rengel`, `Widang`, `Grabagan`, `Jatirogo`), sentra energi/migas (`Soko`, `Senori`), sentra IKM unggulan (`Tuban`, `Parengan`, `Montong`, `Singgahan`), dan IKM mikro/pengolahan pangan (`Bangilan`, `Kenduruan`).
-- **28 titik `objek_industri`:** `industri_besar` (**8**), `kawasan_industri` (**2**), `energi_migas` (**6**), `sentra_ikm` (**11**), dan `pendukung_ikm` (**1**).
+- **28 titik `objek_industri`:** `industri_besar` (**8**), `kawasan_industri` (**2**), `energi_migas` (**6**), `sentra_ikm` (**11**), dan `pendukung_ikm` (**1**). Seluruhnya memiliki atribut `presisi_koordinat` (`titik_lokasi`: **10**, `pendekatan_area`: **2**, `pendekatan_desa`: **14**, `centroid_kawasan`: **2**).
 
 </details>
 
@@ -123,7 +123,7 @@ Seluruh data tematik disimpan sebagai JSON statis di `public/data/potensi/` dan 
 <summary><strong>🗺️ Detail Pariwisata (2024–2025)</strong></summary>
 
 - **Cakupan destinasi:** **84/84** destinasi berkoordinat `lat`/`lng` valid di **19 kecamatan** (Kecamatan Widang tidak memiliki destinasi pada daftar sumber 2025).
-- **6 Klaster visual berbasis karakteristik objek (bukan sekadar label `Wisata Alam`):**
+- **6 Klaster eksplisit (`klaster` di `pariwisata.json`, tidak bergantung nomor urut):**
   - **Wisata Buatan** (non-pesisir): **29**
   - **Religi**: **19**
   - **Pesisir &amp; Bahari**: **11**
@@ -283,7 +283,7 @@ npm run preview
 - **Geologi (batas poligon):** Pewarnaan poligon `geologi.json` ditempelkan pada **batas administrasi kecamatan** (karakteristik dominan tingkat kecamatan), **bukan** batas poligon formasi batuan geologi skala detail. Tidak memuat estimasi tonase cadangan atau nomor IUP fiktif.
 - **Pendekatan koordinat:** Titik tanpa pin GPS publik menggunakan pendekatan koordinat pusat desa (BIG/Wikipedia), *Plus Code*, atau *centroid* kecamatan (khusus sebagian prospek mineral) dan dicatat eksplisit pada `koordinat_sumber`.
 - **Angka per kecamatan yang belum dirilis terbuka:** Rincian absolut 20 kecamatan belum tersedia dalam satu tabel terbuka untuk: (a) unit IKM terbaru (hanya sorotan peta 2017 pada `Kerek` & `Plumpang`), (b) produksi jagung & hortikultura 2024 per kecamatan, dan (c) volume perikanan tangkap per kecamatan.
-- **Titik pesisir/lepas pantai:** Beberapa titik dermaga/pesisir berada ≤ 500 m dari tepi poligon administrasi akibat reklamasi atau generalisasi garis pantai (`Tersus SIG` berjarak ±357 m dari tepi poligon `Jenu`).
+- **Titik pesisir/batas wilayah:** Beberapa titik berada ≤ 500 m di luar tepi poligon administrasi akibat reklamasi, generalisasi garis pantai, atau batas kawasan hutan (`Tersus SIG` ±357 m di lepas pantai `Jenu`; `Pantai Boom` ±177 m di `Tuban`; `Pantai Klero` ±10 m di `Palang`; `#12 Pemandian Air Panas Nganget` ±199 m di sisi `Bangilan` namun tercatat Desa Sidorejo, `Kenduruan` / wilayah hutan Perhutani KPH Jatirogo–BKPH Bangilan).
 - **Kunjungan pariwisata:** Data kunjungan per objek 2024 baru tersedia untuk 12 dari 84 destinasi (±87% total kunjungan kabupaten).
 
 </details>

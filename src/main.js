@@ -492,8 +492,10 @@ const GEOLOGY_SUBTYPE_LABELS = {
 
 const COORD_PRECISION_LABELS = {
   titik_lokasi: 'Titik lokasi / POI',
+  pendekatan_area: 'Pendekatan area / kawasan',
   pendekatan_desa: 'Pendekatan desa',
   pendekatan_desa_atau_area: 'Pendekatan desa / area / Plus Code',
+  centroid_kawasan: 'Centroid kawasan / kecamatan (bukan pin gedung)',
   centroid_kecamatan: 'Centroid kecamatan (bukan lokasi presisi)',
   belum_terverifikasi_sumber: 'Belum terverifikasi sumber publik',
 };
@@ -507,15 +509,12 @@ const TOURISM_CLUSTERS = {
   agro_budaya: { color: '#be185d', label: 'Agro, Budaya & Edukasi' },
 };
 
-// Pemetaan karakteristik objek (bukan sekadar jenis 'Wisata Alam')
-const NON_KARST_NATURE_NOS = new Set([12, 16, 28, 31, 32, 55, 76]);
-
+// Menggunakan field eksplisit `klaster` dari pariwisata.json agar tidak rentan perubahan nomor urut
 function tourismClusterOf(o) {
+  if (o.klaster && TOURISM_CLUSTERS[o.klaster]) return o.klaster;
   if (o.jenis === 'Wisata Religi') return 'religi';
   if (/pantai|pasir putih/i.test(o.nama)) return 'pesisir';
-  if (o.jenis === 'Wisata Alam') {
-    return NON_KARST_NATURE_NOS.has(Number(o.no)) ? 'alam_lainnya' : 'alam_karst';
-  }
+  if (o.jenis === 'Wisata Alam') return 'alam_karst';
   if (o.jenis === 'Wisata Buatan') return 'buatan';
   return 'agro_budaya';
 }
@@ -2168,6 +2167,7 @@ function buildGeologyObjectPopup(o) {
 
 function buildIndustryObjectPopup(o) {
   const cat = INDUSTRY_OBJECT_CATEGORIES[o.kategori] || { label: 'Industri' };
+  const precLabel = COORD_PRECISION_LABELS[o.presisi_koordinat];
   const coordsText = industry.hasCoordinates(o)
     ? `${Number(o.lat).toFixed(5)}, ${Number(o.lng).toFixed(5)}`
     : '-';
@@ -2181,6 +2181,7 @@ function buildIndustryObjectPopup(o) {
       <p><strong>Lokasi:</strong> ${escapeHTML(o.desa_kelurahan ?? '-')}, Kec. ${escapeHTML(o.kecamatan)}</p>
       ${o.kapasitas_skala ? `<p><strong>Skala/Kapasitas:</strong> ${escapeHTML(o.kapasitas_skala)}</p>` : ''}
       ${o.status ? `<p><strong>Status:</strong> ${escapeHTML(o.status)}</p>` : ''}
+      ${precLabel ? `<p><strong>Presisi titik:</strong> ${escapeHTML(precLabel)}</p>` : ''}
       <p><strong>Koordinat:</strong> <span class="kv-mono">${coordsText}</span></p>
       ${o.sumber ? `<small>Sumber: ${escapeHTML(o.sumber)}</small>` : ''}
     </div>
@@ -2367,7 +2368,7 @@ function renderTourismOverview() {
           <span class="inspector-kicker is-tourism">Pariwisata &middot; Klaster</span>
         </div>
         <h3>Klaster Destinasi Tuban</h3>
-        <p class="inspector-sub">Pengelompokan visual religi, pesisir/bahari, alam karst, buatan &amp; agro/budaya.</p>
+        <p class="inspector-sub">6 klaster: religi, pesisir/bahari, alam karst, alam lainnya &amp; air hangat, buatan, serta agro/budaya.</p>
       </div>
 
       <div class="kpi-grid-2">
@@ -3065,6 +3066,14 @@ function renderIndustryObjectInspector(o) {
               </div>`
             : ''
         }
+        ${
+          COORD_PRECISION_LABELS[o.presisi_koordinat]
+            ? `<div class="kv-row">
+                <span>Presisi Koordinat</span>
+                <strong>${escapeHTML(COORD_PRECISION_LABELS[o.presisi_koordinat])}</strong>
+              </div>`
+            : ''
+        }
         <div class="kv-row">
           <span>Koordinat</span>
           <strong class="kv-mono">${coordsStr}</strong>
@@ -3163,6 +3172,7 @@ function renderDestinationInspector(o) {
           : ''
       }
 
+      ${o.catatan_batas ? `<p class="detail-text"><strong>Catatan batas:</strong> ${escapeHTML(o.catatan_batas)}</p>` : ''}
       ${o.koordinat_sumber ? `<small class="data-source"><strong>Sumber koordinat:</strong> ${escapeHTML(o.koordinat_sumber)}</small>` : ''}
     </div>
   `;

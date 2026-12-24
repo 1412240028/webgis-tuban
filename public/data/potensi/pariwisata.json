@@ -36,7 +36,8 @@
    "lat": -7.0165125,
    "lng": 111.9336094,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "agro_budaya"
   },
   {
    "no": 2,
@@ -48,7 +49,8 @@
    "lat": -6.919945,
    "lng": 112.00352,
    "koordinat_sumber": "OpenStreetMap node/9707428048 (\"Air Terjun Banyulangse\", skor nama 1.00); titik di dalam batas kecamatan Semanding",
-   "presisi_koordinat": "titik_lokasi"
+   "presisi_koordinat": "titik_lokasi",
+   "klaster": "alam_karst"
   },
   {
    "no": 3,
@@ -60,7 +62,8 @@
    "lat": -6.900612,
    "lng": 112.055484,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "religi"
   },
   {
    "no": 4,
@@ -72,7 +75,8 @@
    "lat": -6.766045,
    "lng": 111.968873,
    "koordinat_sumber": "Langkah Anak Desa, artikel Pantai Pasir Putih Remen (10 April 2015), mencantumkan koordinat -6.766045,111.968873; lokasi Desa Remen, Jenu dikonfirmasi Disbudporapar Kabupaten Tuban. Kandidat titik POI; tetap disarankan pemeriksaan visual peta.",
-   "presisi_koordinat": "titik_lokasi"
+   "presisi_koordinat": "titik_lokasi",
+   "klaster": "pesisir"
   },
   {
    "no": 5,
@@ -84,7 +88,8 @@
    "lat": -7.014862,
    "lng": 112.011828,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "alam_karst"
   },
   {
    "no": 6,
@@ -96,7 +101,8 @@
    "lat": -6.939438,
    "lng": 111.687203,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "buatan"
   },
   {
    "no": 7,
@@ -108,7 +114,8 @@
    "lat": -7.0778125,
    "lng": 111.9252031,
    "koordinat_sumber": "Pendekatan Plus Code Google Maps WWCG+V3G (6P4HWWCG+V3G, maptons.com) untuk Wisata Puri Perwitasari / Sendang Dalwo, Desa Prambontergayang, Soko; titik di dalam batas kecamatan Soko. Disarankan verifikasi visual peta.",
-   "presisi_koordinat": "pendekatan_desa_atau_area"
+   "presisi_koordinat": "pendekatan_desa_atau_area",
+   "klaster": "buatan"
   },
   {
    "no": 8,
@@ -121,7 +128,8 @@
    "lat": -6.905437,
    "lng": 112.060563,
    "koordinat_sumber": "Wikivoyage \"Tuban\" (Akbar Cave, Wikidata Q56392360); titik di dalam batas Kecamatan Semanding",
-   "presisi_koordinat": "titik_lokasi"
+   "presisi_koordinat": "titik_lokasi",
+   "klaster": "alam_karst"
   },
   {
    "no": 9,
@@ -133,7 +141,8 @@
    "lat": -6.922087,
    "lng": 112.057953,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "religi"
   },
   {
    "no": 10,
@@ -146,7 +155,8 @@
    "lat": -6.940512,
    "lng": 112.049422,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "buatan"
   },
   {
    "no": 11,
@@ -158,7 +168,8 @@
    "lat": -7.068371,
    "lng": 111.979145,
    "koordinat_sumber": "OpenStreetMap node/8928281108 (\"Sendang Lanjar Maibit Bumi Perkemahan\", skor nama 0.90); titik di dalam batas kecamatan Rengel",
-   "presisi_koordinat": "titik_lokasi"
+   "presisi_koordinat": "titik_lokasi",
+   "klaster": "buatan"
   },
   {
    "no": 12,
@@ -170,7 +181,9 @@
    "lat": -6.955265,
    "lng": 111.681857,
    "koordinat_sumber": "OpenStreetMap node/10831496627 (\"Pemandian Air Panas Nganget\", skor nama 1.00); titik 199 m dari batas kecamatan (tepi/pesisir) Kenduruan",
-   "presisi_koordinat": "titik_lokasi"
+   "presisi_koordinat": "titik_lokasi",
+   "klaster": "alam_lainnya",
+   "catatan_batas": "Berada ±199 m di dalam poligon Bangilan pada batas Kenduruan–Bangilan. Secara administratif sumber & media lokal mencatat Desa Sidorejo, Kec. Kenduruan (kawasan hutan Perhutani KPH Jatirogo / BKPH Bangilan). Perlu verifikasi batas persil bila tersedia peta skala desa."
   },
   {
    "no": 13,
@@ -182,7 +195,8 @@
    "lat": -6.9679875,
    "lng": 111.7933906,
    "koordinat_sumber": "Plus Code Google Maps 2QJV+R92 (6P5H2QJV+R92, uinsa.ac.id/blogspot.com) untuk Makam Mbah Jabar / Syekh Abdul Jabar, Mulyoagung, Singgahan (~67 m dari Air Terjun Nglirip); titik di dalam batas kecamatan Singgahan. Disarankan verifikasi visual peta.",
-   "presisi_koordinat": "pendekatan_desa_atau_area"
+   "presisi_koordinat": "pendekatan_desa_atau_area",
+   "klaster": "religi"
   },
   {
    "no": 14,
@@ -194,7 +208,9 @@
    "lat": -6.902487,
    "lng": 112.125047,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "pesisir",
+   "catatan_batas": "Berada ±10 m di luar garis pantai poligon Palang (titik pesisir)."
   },
   {
    "no": 15,
@@ -206,7 +222,8 @@
    "lat": -7.061313,
    "lng": 111.818328,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "agro_budaya"
   },
   {
    "no": 16,
@@ -218,7 +235,8 @@
    "lat": -6.9135,
    "lng": 111.6548,
    "koordinat_sumber": "Pendekatan titik pusat Desa Bendonglateng, Kecamatan Kenduruan (ipostalcode.com), bukan titik puncak Gunung Uceng spesifik; titik di dalam batas kecamatan Kenduruan.",
-   "presisi_koordinat": "pendekatan_desa_atau_area"
+   "presisi_koordinat": "pendekatan_desa_atau_area",
+   "klaster": "alam_lainnya"
   },
   {
    "no": 17,
@@ -230,7 +248,8 @@
    "lat": -7.050937,
    "lng": 112.023641,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "buatan"
   },
   {
    "no": 18,
@@ -242,7 +261,8 @@
    "lat": -6.974088,
    "lng": 112.123391,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "religi"
   },
   {
    "no": 19,
@@ -254,7 +274,8 @@
    "lat": -7.0603,
    "lng": 111.9597,
    "koordinat_sumber": "Pendekatan titik pusat Desa Gununganyar, Kecamatan Soko (Wikipedia), bukan titik objek wisata spesifik; titik di dalam batas kecamatan Soko.",
-   "presisi_koordinat": "pendekatan_desa_atau_area"
+   "presisi_koordinat": "pendekatan_desa_atau_area",
+   "klaster": "buatan"
   },
   {
    "no": 20,
@@ -266,7 +287,8 @@
    "lat": -6.798662,
    "lng": 111.824234,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "pesisir"
   },
   {
    "no": 21,
@@ -278,7 +300,8 @@
    "lat": -6.8928069,
    "lng": 111.9683329,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "buatan"
   },
   {
    "no": 22,
@@ -290,7 +313,8 @@
    "lat": -7.029913,
    "lng": 111.803391,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "buatan"
   },
   {
    "no": 23,
@@ -302,7 +326,8 @@
    "lat": -6.848864,
    "lng": 112.02013,
    "koordinat_sumber": "OpenStreetMap relation/13584366 (\"Pantai Cemara\", skor nama 1.00); titik di dalam batas kecamatan Jenu",
-   "presisi_koordinat": "titik_lokasi"
+   "presisi_koordinat": "titik_lokasi",
+   "klaster": "pesisir"
   },
   {
    "no": 24,
@@ -314,7 +339,8 @@
    "lat": -6.984522,
    "lng": 111.9394,
    "koordinat_sumber": "Koordinat dipublikasikan pada sumber perjalanan lokal (2015) untuk Air Terjun Bongok; lokasi kawasan dikonfirmasi portal Ayo Ning Tuban di Kebonagung, Desa Jetak, Montong. Kandidat titik POI; verifikasi visual peta tetap disarankan.",
-   "presisi_koordinat": "titik_lokasi"
+   "presisi_koordinat": "titik_lokasi",
+   "klaster": "alam_karst"
   },
   {
    "no": 25,
@@ -326,7 +352,8 @@
    "lat": -6.884938,
    "lng": 111.982859,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "buatan"
   },
   {
    "no": 26,
@@ -338,7 +365,8 @@
    "lat": -6.928413,
    "lng": 112.050766,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "religi"
   },
   {
    "no": 27,
@@ -350,7 +378,8 @@
    "lat": -6.8852997,
    "lng": 111.9849015,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "buatan"
   },
   {
    "no": 28,
@@ -362,7 +391,8 @@
    "lat": -7.1636625,
    "lng": 111.9823594,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "alam_lainnya"
   },
   {
    "no": 29,
@@ -374,7 +404,8 @@
    "lat": -7.035493,
    "lng": 111.868471,
    "koordinat_sumber": "Pendekatan titik Kantor Kepala Desa Wukirharjo, Kecamatan Parengan (BIG/toponim), bukan titik Bukit Surotongko spesifik; titik di dalam batas kecamatan Parengan.",
-   "presisi_koordinat": "pendekatan_desa_atau_area"
+   "presisi_koordinat": "pendekatan_desa_atau_area",
+   "klaster": "buatan"
   },
   {
    "no": 30,
@@ -386,7 +417,8 @@
    "lat": -6.8804625,
    "lng": 111.9849844,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "buatan"
   },
   {
    "no": 31,
@@ -399,7 +431,8 @@
    "lat": -7.0358903,
    "lng": 111.8558125,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "alam_lainnya"
   },
   {
    "no": 32,
@@ -411,7 +444,8 @@
    "lat": -7.0339014,
    "lng": 111.9266554,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "alam_lainnya"
   },
   {
    "no": 33,
@@ -423,7 +457,8 @@
    "lat": -6.787987,
    "lng": 111.900422,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "pesisir"
   },
   {
    "no": 34,
@@ -435,7 +470,8 @@
    "lat": -6.913088,
    "lng": 112.066109,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "religi"
   },
   {
    "no": 35,
@@ -447,7 +483,8 @@
    "lat": -6.882237,
    "lng": 111.988609,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "alam_karst"
   },
   {
    "no": 36,
@@ -459,7 +496,8 @@
    "lat": -7.0647715,
    "lng": 111.6973962,
    "koordinat_sumber": "maptons.com (BUPER & WISATA kampung londo, Plus Code WMPW+3XR) di Desa Banyuurip, Senori; titik di dalam batas kecamatan Senori.",
-   "presisi_koordinat": "pendekatan_desa_atau_area"
+   "presisi_koordinat": "pendekatan_desa_atau_area",
+   "klaster": "buatan"
   },
   {
    "no": 37,
@@ -472,7 +510,8 @@
    "lat": -6.9943098,
    "lng": 112.0654694,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "buatan"
   },
   {
    "no": 38,
@@ -484,7 +523,8 @@
    "lat": -7.092637,
    "lng": 111.979953,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "buatan"
   },
   {
    "no": 39,
@@ -496,7 +536,8 @@
    "lat": -6.851838,
    "lng": 112.018141,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "buatan"
   },
   {
    "no": 40,
@@ -509,7 +550,8 @@
    "lat": -6.968333,
    "lng": 111.793889,
    "koordinat_sumber": "Koordinat GPS 6°58'6\"S 111°47'38\"E yang dipublikasikan untuk Air Terjun Nglirip, dikonfirmasi lokasinya di Dusun Jojogan, Desa Mulyoagung, Singgahan oleh sumber pariwisata dan pemerintah daerah.",
-   "presisi_koordinat": "titik_lokasi"
+   "presisi_koordinat": "titik_lokasi",
+   "klaster": "alam_karst"
   },
   {
    "no": 41,
@@ -521,7 +563,8 @@
    "lat": -6.895088,
    "lng": 112.065234,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "buatan"
   },
   {
    "no": 42,
@@ -533,7 +576,8 @@
    "lat": -6.8948247,
    "lng": 111.8614073,
    "koordinat_sumber": "SIDITA Disbudpar Provinsi Jawa Timur (Desa Wisata Margorejo, Kerek); titik di dalam batas kecamatan Kerek.",
-   "presisi_koordinat": "titik_lokasi"
+   "presisi_koordinat": "titik_lokasi",
+   "klaster": "agro_budaya"
   },
   {
    "no": 43,
@@ -545,7 +589,8 @@
    "lat": -6.9803375,
    "lng": 112.0302344,
    "koordinat_sumber": "Plus Code Google Maps 229J+V39 (6P5J229J+V39, jawapos.com) untuk Wisata Tebing Watu Ondo, Dusun Bogor, Desa Bektiharjo, Semanding; titik di dalam batas kecamatan Semanding. Disarankan verifikasi visual peta.",
-   "presisi_koordinat": "pendekatan_desa_atau_area"
+   "presisi_koordinat": "pendekatan_desa_atau_area",
+   "klaster": "alam_karst"
   },
   {
    "no": 44,
@@ -557,7 +602,8 @@
    "lat": -7.0746984,
    "lng": 111.8318634,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "buatan"
   },
   {
    "no": 45,
@@ -569,7 +615,8 @@
    "lat": -6.968397,
    "lng": 112.145217,
    "koordinat_sumber": "OpenStreetMap node/13596327010 (\"Gunung Dingklik\", skor nama 1.00); titik di dalam batas kecamatan Palang",
-   "presisi_koordinat": "titik_lokasi"
+   "presisi_koordinat": "titik_lokasi",
+   "klaster": "alam_karst"
   },
   {
    "no": 46,
@@ -582,7 +629,8 @@
    "lat": -6.775962,
    "lng": 111.769516,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "pesisir"
   },
   {
    "no": 47,
@@ -594,7 +642,8 @@
    "lat": -6.8925,
    "lng": 112.0081,
    "koordinat_sumber": "Pendekatan titik pusat Desa Sumurgung, Kecamatan Tuban (Wikipedia), bukan titik sanggar batik spesifik; titik di dalam batas kecamatan Tuban.",
-   "presisi_koordinat": "pendekatan_desa_atau_area"
+   "presisi_koordinat": "pendekatan_desa_atau_area",
+   "klaster": "buatan"
   },
   {
    "no": 48,
@@ -606,7 +655,8 @@
    "lat": -6.984763,
    "lng": 111.939922,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "religi"
   },
   {
    "no": 49,
@@ -618,7 +668,8 @@
    "lat": -6.8872349,
    "lng": 111.9759725,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "buatan"
   },
   {
    "no": 50,
@@ -630,7 +681,8 @@
    "lat": -6.880872,
    "lng": 112.015882,
    "koordinat_sumber": "Pendekatan titik pusat Desa Sugihan, Kecamatan Merakurak (Wikipedia), bukan titik kebun spesifik; titik di dalam batas kecamatan Merakurak.",
-   "presisi_koordinat": "pendekatan_desa_atau_area"
+   "presisi_koordinat": "pendekatan_desa_atau_area",
+   "klaster": "agro_budaya"
   },
   {
    "no": 51,
@@ -643,7 +695,8 @@
    "lat": -6.894588,
    "lng": 112.063308,
    "koordinat_sumber": "OpenStreetMap way/982058420 (\"Makam Sunan Bonang\", skor nama 1.00); titik di dalam batas kecamatan Tuban",
-   "presisi_koordinat": "titik_lokasi"
+   "presisi_koordinat": "titik_lokasi",
+   "klaster": "religi"
   },
   {
    "no": 52,
@@ -655,7 +708,8 @@
    "lat": -6.8939176,
    "lng": 112.0605549,
    "koordinat_sumber": "maptons.com (Makam Ronggolawe / Kompleks Astana Kajongan, Sidomulyo, Tuban); titik di dalam batas kecamatan Tuban.",
-   "presisi_koordinat": "titik_lokasi"
+   "presisi_koordinat": "titik_lokasi",
+   "klaster": "religi"
   },
   {
    "no": 53,
@@ -667,7 +721,8 @@
    "lat": -6.895813,
    "lng": 112.104672,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "religi"
   },
   {
    "no": 54,
@@ -679,7 +734,8 @@
    "lat": -6.7748,
    "lng": 111.95575,
    "koordinat_sumber": "Laporan Pemantauan Keanekaragaman Hayati 2024 Pantai Panduri mencantumkan koordinat area 06°46.488'S 111°57.345'E di Desa Tasikharjo, Jenu. Koordinat merepresentasikan area pemantauan (2,5 ha), bukan jaminan titik pintu masuk wisata.",
-   "presisi_koordinat": "titik_lokasi"
+   "presisi_koordinat": "titik_lokasi",
+   "klaster": "pesisir"
   },
   {
    "no": 55,
@@ -691,7 +747,8 @@
    "lat": -7.0022145,
    "lng": 111.8000247,
    "koordinat_sumber": "SIDITA Disbudpar Provinsi Jawa Timur (Pemandian Air Panas Nganget Kedungjambe, Singgahan); titik di dalam batas kecamatan Singgahan.",
-   "presisi_koordinat": "titik_lokasi"
+   "presisi_koordinat": "titik_lokasi",
+   "klaster": "alam_lainnya"
   },
   {
    "no": 56,
@@ -703,7 +760,8 @@
    "lat": -6.909388,
    "lng": 112.075328,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "buatan"
   },
   {
    "no": 57,
@@ -715,7 +773,8 @@
    "lat": -7.091313,
    "lng": 112.126797,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "buatan"
   },
   {
    "no": 58,
@@ -727,7 +786,8 @@
    "lat": -7.0522,
    "lng": 112.0017,
    "koordinat_sumber": "Pendekatan titik pusat Desa Rengel, Kecamatan Rengel (Wikipedia), karena destinasi berbasis event desa; titik di dalam batas kecamatan Rengel.",
-   "presisi_koordinat": "pendekatan_desa_atau_area"
+   "presisi_koordinat": "pendekatan_desa_atau_area",
+   "klaster": "agro_budaya"
   },
   {
    "no": 59,
@@ -739,7 +799,8 @@
    "lat": -6.9092175,
    "lng": 112.0679156,
    "koordinat_sumber": "Satu kompleks dengan Makam Brawijaya Pamungkas (Kompleks Makam Keramat Atas Angin, Gedongombo, Semanding; Plus Code 33R9+746, maptons.com). Titik digeser tipis ~21 m dari #83 agar kedua penanda terlihat terpisah dan dapat diklik di peta.",
-   "presisi_koordinat": "pendekatan_desa_atau_area"
+   "presisi_koordinat": "pendekatan_desa_atau_area",
+   "klaster": "religi"
   },
   {
    "no": 60,
@@ -752,7 +813,8 @@
    "lat": -7.060887,
    "lng": 112.006797,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "buatan"
   },
   {
    "no": 61,
@@ -764,7 +826,8 @@
    "lat": -6.9297,
    "lng": 112.0331,
    "koordinat_sumber": "Pendekatan titik pusat Desa Prunggahan Kulon, Kecamatan Semanding (Wikipedia), bukan titik objek spesifik; titik di dalam batas kecamatan Semanding.",
-   "presisi_koordinat": "pendekatan_desa_atau_area"
+   "presisi_koordinat": "pendekatan_desa_atau_area",
+   "klaster": "buatan"
   },
   {
    "no": 62,
@@ -776,7 +839,8 @@
    "lat": -6.9024875,
    "lng": 112.0929531,
    "koordinat_sumber": "Plus Code Google Maps 33XV+254 (6P5J33XV+254, trip.com) untuk kawasan Perkebunan Belimbing Tasikmadu, Palang; titik di dalam batas kecamatan Palang. Disarankan verifikasi visual peta.",
-   "presisi_koordinat": "pendekatan_desa_atau_area"
+   "presisi_koordinat": "pendekatan_desa_atau_area",
+   "klaster": "agro_budaya"
   },
   {
    "no": 63,
@@ -788,7 +852,8 @@
    "lat": -6.8554875,
    "lng": 111.6183906,
    "koordinat_sumber": "Plus Code Google Maps 4JV9+R92 (6P5H4JV9+R92, trip.com) untuk Kebun Durian Sumber Green, Jatirogo; titik di dalam batas kecamatan Jatirogo. Disarankan verifikasi visual peta.",
-   "presisi_koordinat": "pendekatan_desa_atau_area"
+   "presisi_koordinat": "pendekatan_desa_atau_area",
+   "klaster": "agro_budaya"
   },
   {
    "no": 64,
@@ -800,7 +865,8 @@
    "lat": -6.778437,
    "lng": 111.923437,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "pesisir"
   },
   {
    "no": 65,
@@ -812,7 +878,8 @@
    "lat": -6.8782412,
    "lng": 111.8952723,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "buatan"
   },
   {
    "no": 66,
@@ -824,7 +891,9 @@
    "lat": -6.886973,
    "lng": 112.067982,
    "koordinat_sumber": "OpenStreetMap node/10009722908 (\"Ujung Pantai Boom\", skor nama 0.90); titik 177 m dari batas kecamatan (tepi/pesisir) Tuban",
-   "presisi_koordinat": "titik_lokasi"
+   "presisi_koordinat": "titik_lokasi",
+   "klaster": "pesisir",
+   "catatan_batas": "Berada ±177 m di luar tepi pantai poligon Tuban (ujung dermaga/reklamasi Pantai Boom, OSM node/10009722908)."
   },
   {
    "no": 67,
@@ -836,7 +905,8 @@
    "lat": -7.0148125,
    "lng": 112.0118906,
    "koordinat_sumber": "Plus Code Google Maps X2P6+3QC (6P4JX2P6+3QC, trip.com) untuk Puncak Tapan Andongsari / petilasan Mbok Ngandong, Grabagan (~9 m dari Bukit Wisata Ngandong); titik di dalam batas kecamatan Grabagan. Disarankan verifikasi visual peta.",
-   "presisi_koordinat": "pendekatan_desa_atau_area"
+   "presisi_koordinat": "pendekatan_desa_atau_area",
+   "klaster": "religi"
   },
   {
    "no": 68,
@@ -848,7 +918,8 @@
    "lat": -6.8956875,
    "lng": 112.0876719,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "religi"
   },
   {
    "no": 69,
@@ -860,7 +931,8 @@
    "lat": -6.896053,
    "lng": 112.064221,
    "koordinat_sumber": "OpenStreetMap way/962999469 (\"Museum Kambang Putih\", skor nama 1.00); titik di dalam batas kecamatan Tuban",
-   "presisi_koordinat": "titik_lokasi"
+   "presisi_koordinat": "titik_lokasi",
+   "klaster": "agro_budaya"
   },
   {
    "no": 70,
@@ -873,7 +945,8 @@
    "lat": -6.914262,
    "lng": 112.061828,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "religi"
   },
   {
    "no": 71,
@@ -885,7 +958,8 @@
    "lat": -7.027271,
    "lng": 111.94942,
    "koordinat_sumber": "OpenStreetMap node/13641607318 (\"Puncak Rengit\", skor nama 1.00); titik di dalam batas kecamatan Grabagan",
-   "presisi_koordinat": "titik_lokasi"
+   "presisi_koordinat": "titik_lokasi",
+   "klaster": "buatan"
   },
   {
    "no": 72,
@@ -897,7 +971,8 @@
    "lat": -6.769238,
    "lng": 111.975141,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "pesisir"
   },
   {
    "no": 73,
@@ -910,7 +985,8 @@
    "lat": -6.9055398,
    "lng": 112.1276273,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "religi"
   },
   {
    "no": 74,
@@ -922,7 +998,8 @@
    "lat": -6.9081128,
    "lng": 112.0029514,
    "koordinat_sumber": "Pendekatan area Desa Tegalrejo, Kecamatan Merakurak (maptons.com), bukan titik Kedung Semurup spesifik; titik di dalam batas kecamatan Merakurak.",
-   "presisi_koordinat": "pendekatan_desa_atau_area"
+   "presisi_koordinat": "pendekatan_desa_atau_area",
+   "klaster": "buatan"
   },
   {
    "no": 75,
@@ -934,7 +1011,8 @@
    "lat": -6.89726,
    "lng": 111.88966,
    "koordinat_sumber": "worldplaces.me (Gunung Tugel / Mbah Buyut Sumber Banyu, Mliwang, Kerek); titik di dalam batas kecamatan Kerek. Disarankan verifikasi visual peta.",
-   "presisi_koordinat": "titik_lokasi"
+   "presisi_koordinat": "titik_lokasi",
+   "klaster": "religi"
   },
   {
    "no": 76,
@@ -946,7 +1024,8 @@
    "lat": -6.8815102,
    "lng": 111.9843838,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "alam_lainnya"
   },
   {
    "no": 77,
@@ -958,7 +1037,8 @@
    "lat": -7.0684875,
    "lng": 111.9417344,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "buatan"
   },
   {
    "no": 78,
@@ -971,7 +1051,8 @@
    "lat": -6.918162,
    "lng": 112.059141,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "religi"
   },
   {
    "no": 79,
@@ -984,7 +1065,8 @@
    "lat": -6.934639,
    "lng": 112.158818,
    "koordinat_sumber": "OpenStreetMap node/13608309395 (\"Gunung Goa Suci\", skor nama 0.90); titik di dalam batas kecamatan Palang",
-   "presisi_koordinat": "titik_lokasi"
+   "presisi_koordinat": "titik_lokasi",
+   "klaster": "alam_karst"
   },
   {
    "no": 80,
@@ -996,7 +1078,8 @@
    "lat": -6.883538,
    "lng": 111.773922,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "alam_karst"
   },
   {
    "no": 81,
@@ -1008,7 +1091,8 @@
    "lat": -6.8875125,
    "lng": 111.9817344,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "buatan"
   },
   {
    "no": 82,
@@ -1020,7 +1104,8 @@
    "lat": -7.026417,
    "lng": 111.890037,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "religi"
   },
   {
    "no": 83,
@@ -1032,7 +1117,8 @@
    "lat": -6.9093375,
    "lng": 112.0677656,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "religi"
   },
   {
    "no": 84,
@@ -1044,7 +1130,8 @@
    "lat": -6.89613,
    "lng": 112.089161,
    "presisi_koordinat": "belum_terverifikasi_sumber",
-   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM)."
+   "koordinat_sumber": "Belum ada rujukan publik individual (input data awal/kandidat; disarankan verifikasi lapangan atau OSM).",
+   "klaster": "pesisir"
   }
  ]
 }
